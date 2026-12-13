@@ -1,0 +1,16 @@
+{
+  "task_id": "triangleType",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 109.5,
+      "prompt_tokens": 2064,
+      "output_tokens": 470,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 109.5
+}

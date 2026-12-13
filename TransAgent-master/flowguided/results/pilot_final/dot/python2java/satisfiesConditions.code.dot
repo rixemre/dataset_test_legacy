@@ -1,0 +1,18 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def satisfiesConditions( grid: List[List[int]]) -\> bool:"];
+  BLOCK_1 [shape=diamond, label="for i, row in enumerate(grid):"];
+  BLOCK_2 [shape=diamond, label="for j, x in enumerate(row):"];
+  BLOCK_3 [shape=diamond, label="if j and x == row[j - 1] or i and x != grid[i - 1][j]:"];
+  BLOCK_4 [shape=box, label="return False"];
+  BLOCK_5 [shape=box, label="return True"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2 [label="yes"];
+  BLOCK_1 -> BLOCK_5 [label="no"];
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_1 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> END;
+  BLOCK_5 -> END;
+}

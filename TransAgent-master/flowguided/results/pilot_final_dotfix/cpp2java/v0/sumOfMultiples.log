@@ -1,0 +1,82 @@
+# cpp2java v0 sumOfMultiples: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+int sumOfMultiples(int n) {
+        int res = 0;
+        for (int i = 1; i <= n; i++) {
+            if (i % 3 == 0 || i % 5 == 0 || i % 7 == 0) {
+                res += i;
+            }
+        }
+        return res;
+    }
+
+Given the Test Cases:
+input1: n=0
+output1: 0
+
+input2: n=15
+output2: 81
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``sumOfMultiples`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+static int sumOfMultiples(int n) {
+        int res = 0;
+        for (int i = 1; i <= n; i++) {
+            if (i % 3 == 0 || i % 5 == 0 || i % 7 == 0) {
+                res += i;
+            }
+        }
+        return res;
+    }
+```
+
+
+===== EXTRACTED CODE =====
+static int sumOfMultiples(int n) {
+        int res = 0;
+        for (int i = 1; i <= n; i++) {
+            if (i % 3 == 0 || i % 5 == 0 || i % 7 == 0) {
+                res += i;
+            }
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":81}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":845988921}
+--------
+Expect_output:{"FINAL":0}

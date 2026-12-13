@@ -1,0 +1,36 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `numberOfSubstrings` with parameter `s` (a string of '0's and '1's) -> int"];
+  BLOCK_1  [shape=box, label="Calculate the length of `s` and assign it to `n`"];
+  BLOCK_2  [shape=box, label="Create a list `a` of indices where `s` contains '0's; append `n` to `a`"];
+  BLOCK_3  [shape=box, label="Calculate `n` minus the length of `a` and assign it to `tot1`; initialize `ans`, `i` to 0"];
+  BLOCK_4  [shape=diamond, label="Iterate over each character `b` in `s` along with its index `left`"];
+  BLOCK_5  [shape=diamond, label="Check if `b` is '1'"];
+  BLOCK_6  [shape=box, label="Add `a[i]` minus `left` to `ans`"];
+  BLOCK_7  [shape=diamond, label="Iterate over each index `k` in the range from `i` to `len(a) - 1`"];
+  BLOCK_8  [shape=box, label="Calculate `k` minus `i` plus 1 and assign it to `cnt0`"];
+  BLOCK_9  [shape=diamond, label="Check if `cnt0` squared is greater than `tot1`"];
+  BLOCK_10 [shape=box, label="Calculate `a[k]` minus `left` minus `(k - i)` and assign it to `cnt1`;\n\nAdd to `ans` the maximum of `a[k + 1]` minus `a[k]` minus the maximum of `cnt0` squared minus `cnt1`, 0, and 0"];
+  BLOCK_11 [shape=diamond, label="Check if `b` is '0'"];
+  BLOCK_12 [shape=box, label="Increment `i` by 1"];
+  BLOCK_13 [shape=box, label="Return `ans`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3;
+  BLOCK_3  -> BLOCK_4;
+  BLOCK_4  -> BLOCK_5  [label="yes"];
+  BLOCK_4  -> BLOCK_13  [label="no"];
+  BLOCK_5  -> BLOCK_6  [label="yes"];
+  BLOCK_5  -> BLOCK_7  [label="no"];
+  BLOCK_6  -> BLOCK_7;
+  BLOCK_7  -> BLOCK_8  [label="yes"];
+  BLOCK_7  -> BLOCK_11  [label="no"];
+  BLOCK_8  -> BLOCK_9;
+  BLOCK_9  -> BLOCK_10  [label="yes"];
+  BLOCK_9  -> BLOCK_11  [label="no"];
+  BLOCK_10 -> BLOCK_7;
+  BLOCK_11 -> BLOCK_12  [label="yes"];
+  BLOCK_11 -> BLOCK_4  [label="no"];
+  BLOCK_12 -> BLOCK_4;
+  BLOCK_13 -> END;
+}

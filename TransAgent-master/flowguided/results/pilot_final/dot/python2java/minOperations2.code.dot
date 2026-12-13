@@ -1,0 +1,17 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minOperations2( nums: List[int]) -\> int:"];
+  BLOCK_1 [shape=box, label="ans = 0"];
+  BLOCK_2 [shape=diamond, label="for i in range(len(nums) - 2):"];
+  BLOCK_3 [shape=diamond, label="if nums[i] == 0:"];
+  BLOCK_4 [shape=box, label="nums[i + 1] ^= 1\nnums[i + 2] ^= 1\nans += 1"];
+  BLOCK_5 [shape=box, label="return ans if nums[-2] and nums[-1] else -1"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_2;
+  BLOCK_5 -> END;
+}

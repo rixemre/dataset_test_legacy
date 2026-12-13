@@ -1,0 +1,26 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `ForYou` with parameters `n` (an integer), `arr` (a list of integers), `m` (an integer), and `order` (a list of lists of integers)"];
+  BLOCK_1 [shape=box, label="Initialize a list `diff` of size `n + 1` with all elements set to 0"];
+  BLOCK_2 [shape=diamond, label="Iterate through the list `order`"];
+  BLOCK_3 [shape=box, label="Increment the element at index `it[0] - 1` of `diff` by 1\nDecrement the element at index `it[1]` of `diff` by 1"];
+  BLOCK_4 [shape=diamond, label="Iterate from 1 to `n`"];
+  BLOCK_5 [shape=box, label="Add the element at index `i - 1` of `diff` to the element at index `i` of `diff`"];
+  BLOCK_6 [shape=box, label="Remove the last element of `diff`\nSort `diff` in ascending order\nSort `arr` in ascending order\nInitialize `ans` to 0\nSet `mod` to 10^9 + 7"];
+  BLOCK_7 [shape=diamond, label="Iterate from 0 to `n - 1`"];
+  BLOCK_8 [shape=box, label="Add the product of the element at index `i` of `diff` and the element at index `i` of `arr` to `ans`\nTake `ans` modulo `mod`"];
+  BLOCK_9 [shape=box, label="Return `ans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> BLOCK_2;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_4;
+  BLOCK_6 -> BLOCK_7;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_9 [label="no"];
+  BLOCK_8 -> BLOCK_7;
+  BLOCK_9 -> END;
+}

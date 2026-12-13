@@ -1,0 +1,23 @@
+{
+  "task_id": "resultArray",
+  "blocks": 5,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "loop_nodes": [],
+  "edges": 6,
+  "diamonds": 1,
+  "branches_labelled": 1,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/cpp2java/resultArray_1797083906536",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 22.2,
+  "status": "ok"
+}

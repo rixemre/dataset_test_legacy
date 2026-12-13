@@ -1,0 +1,42 @@
+{
+  "direction": "python2java",
+  "variant": "v1",
+  "task_id": "distMoney",
+  "source_Lan": "python###distMoney.py",
+  "pass": true,
+  "error_type": "pass",
+  "testResult": 1,
+  "compileResult": 1,
+  "state": "Correct",
+  "iof": "",
+  "prompt_tokens": 1243,
+  "output_tokens": 158,
+  "seconds": 658.2,
+  "done_reason": "stop",
+  "prompt_chars": 3239,
+  "near_ctx_limit": false,
+  "num_ctx": 8192,
+  "model": "deepseek-coder:6.7b-instruct",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "found": [
+      0,
+      1,
+      3,
+      4,
+      6
+    ],
+    "extra": [],
+    "compliance": 0.714
+  },
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-11 19:34:46"
+}

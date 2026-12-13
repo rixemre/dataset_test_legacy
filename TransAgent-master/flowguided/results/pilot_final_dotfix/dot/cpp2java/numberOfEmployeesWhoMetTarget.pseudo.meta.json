@@ -1,0 +1,16 @@
+{
+  "task_id": "numberOfEmployeesWhoMetTarget",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 70.4,
+      "prompt_tokens": 1921,
+      "output_tokens": 308,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 70.4
+}

@@ -1,0 +1,28 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `candyShop` with parameters `n` (an integer) and `candies` (a list of integers)"];
+  BLOCK_1 [shape=box, label="Create a set `s` of unique elements in `candies`"];
+  BLOCK_2 [shape=box, label="Initialize a counter `t`, variable `l` as 0, `p` as 0 and `ans` as infinity"];
+  BLOCK_3 [shape=diamond, label="Iterate through each element `el` in `candies`"];
+  BLOCK_4 [shape=box, label="Add `el` to `p` and increment the count of `el` in `t`"];
+  BLOCK_5 [shape=diamond, label="While the length of `t` equals the length of `s`"];
+  BLOCK_6 [shape=box, label="Update `ans` as the minimum of `ans` and `p`\nDecrement the count of `candies[l]` in `t` and subtract `candies[l]` from `p`"];
+  BLOCK_7 [shape=diamond, label="If the count of `candies[l]` in `t` equals 0"];
+  BLOCK_8 [shape=box, label="Remove `candies[l]` from `t`"];
+  BLOCK_9 [shape=box, label="Increment `l`"];
+  BLOCK_10 [shape=box, label="Return `ans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_10 [label="no"];
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_3 [label="no"];
+  BLOCK_6 -> BLOCK_7;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_9 [label="no"];
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_5;
+  BLOCK_10 -> END;
+}

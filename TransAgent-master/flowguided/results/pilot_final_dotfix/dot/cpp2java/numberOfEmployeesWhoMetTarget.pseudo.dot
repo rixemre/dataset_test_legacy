@@ -1,0 +1,17 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int numberOfEmployeesWhoMetTarget(vector\<int\>& hours, int target) \{"];
+  BLOCK_1 [shape=box, label="int ans = 0;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i \< hours.size(); i++) \{"];
+  BLOCK_3 [shape=diamond, label="if (hours[i] \>= target) \{"];
+  BLOCK_4 [shape=box, label="ans++;"];
+  BLOCK_5 [shape=box, label="return ans;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_2;
+  BLOCK_5 -> END;
+}

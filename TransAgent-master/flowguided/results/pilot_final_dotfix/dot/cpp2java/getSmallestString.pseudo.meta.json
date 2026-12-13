@@ -1,0 +1,16 @@
+{
+  "task_id": "getSmallestString",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 150.1,
+      "prompt_tokens": 1973,
+      "output_tokens": 358,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 150.1
+}

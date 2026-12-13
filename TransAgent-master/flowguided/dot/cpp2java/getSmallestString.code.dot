@@ -1,0 +1,19 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="string getSmallestString(string s, int k) \{"];
+  BLOCK_1 [shape=diamond, label="for (int i = 0; i \< s.length(); i++) \{"];
+  BLOCK_2 [shape=box, label="int dis = min(s[i] - 'a', 'z' - s[i] + 1);"];
+  BLOCK_3 [shape=diamond, label="if (dis \> k) \{"];
+  BLOCK_4 [shape=box, label="s[i] -= k;"];
+  BLOCK_5 [shape=box, label="s[i] = 'a';\nk -= dis;"];
+  BLOCK_6 [shape=box, label="return s;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2 [label="yes"];
+  BLOCK_1 -> BLOCK_6 [label="no"];
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_6;
+  BLOCK_5 -> BLOCK_1;
+  BLOCK_6 -> END;
+}

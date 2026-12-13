@@ -1,0 +1,203 @@
+# python2java v1 numberOfSubstrings: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def numberOfSubstrings( s: str) -> int:
+        n = len(s)
+        a = [i for i, b in enumerate(s) if b == '0']
+        tot1 = n - len(a)
+        a.append(n)  
+        ans = i = 0  
+        for left, b in enumerate(s):
+            if b == '1':
+                ans += a[i] - left  
+            for k in range(i, len(a) - 1):
+                cnt0 = k - i + 1
+                if cnt0 * cnt0 > tot1:
+                    break
+                cnt1 = a[k] - left - (k - i)
+                
+                ans += max(a[k + 1] - a[k] - max(cnt0 * cnt0 - cnt1, 0), 0)
+            if b == '0':
+                i += 1  
+        return ans
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def numberOfSubstrings( s: str) -\> int:"];
+  BLOCK_1 [shape=box, label="n = len(s)"];
+  BLOCK_2 [shape=box, label="a = [i for i, b in enumerate(s) if b == '0']"];
+  BLOCK_3 [shape=box, label="tot1 = n - len(a)\na.append(n)\nans = i = 0"];
+  BLOCK_4 [shape=diamond, label="for left, b in enumerate(s):"];
+  BLOCK_5 [shape=diamond, label="if b == '1':"];
+  BLOCK_6 [shape=box, label="ans += a[i] - left"];
+  BLOCK_7 [shape=diamond, label="for k in range(i, len(a) - 1):"];
+  BLOCK_8 [shape=box, label="cnt0 = k - i + 1"];
+  BLOCK_9 [shape=diamond, label="if cnt0 * cnt0 \> tot1:"];
+  BLOCK_10 [shape=box, label="cnt1 = a[k] - left - (k - i)\n\nans += max(a[k + 1] - a[k] - max(cnt0 * cnt0 - cnt1, 0), 0)"];
+  BLOCK_11 [shape=diamond, label="if b == '0':"];
+  BLOCK_12 [shape=box, label="i += 1"];
+  BLOCK_13 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_13 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_7 [label="no"];
+  BLOCK_6 -> BLOCK_7;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_11 [label="no"];
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_11 [label="yes"];
+  BLOCK_9 -> BLOCK_10 [label="no"];
+  BLOCK_10 -> BLOCK_7;
+  BLOCK_11 -> BLOCK_12 [label="yes"];
+  BLOCK_11 -> BLOCK_4 [label="no"];
+  BLOCK_12 -> BLOCK_4;
+  BLOCK_13 -> END;
+}
+```
+
+Given the Test Cases:
+input1: s="111111"
+output1: 21
+
+input2: s="000000"
+output2: 0
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``numberOfSubstrings`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+// BLOCK_0
+public static int numberOfSubstrings(String s) {
+  // BLOCK_1
+  int n = s.length();
+  ArrayList<Integer> a = new ArrayList<>();
+  for (int i = 0; i < n; i++) {
+    if (s.charAt(i) == '0') {
+      a.add(i);
+    }
+  }
+  int tot1 = n - a.size();
+  a.add(n);
+  int ans = 0, i = 0;
+  for (int left = 0; left < n; left++) {
+    // BLOCK_5
+    if (s.charAt(left) == '1') {
+      // BLOCK_6
+      ans += a.get(i) - left;
+    }
+    for (int k = i; k < a.size() - 1; k++) {
+      // BLOCK_8
+      int cnt0 = k - i + 1;
+      // BLOCK_9
+      if (cnt0 * cnt0 > tot1) {
+        break;
+      }
+      int cnt1 = a.get(k) - left - (k - i);
+      // BLOCK_10
+      ans += Math.max(a.get(k + 1) - a.get(k) - Math.max(cnt0 * cnt0 - cnt1, 0), 0);
+    }
+    // BLOCK_11
+    if (s.charAt(left) == '0') {
+      i += 1;
+    }
+  }
+  // BLOCK_13
+  return ans;
+}
+```
+
+Please note that Java does not support the same syntax as Python for list comprehension, so we use a for loop to populate the list `a`. Also, Java does not support the `enumerate` function, so we use a for loop to iterate over the string `s`.
+
+
+===== EXTRACTED CODE =====
+public static int numberOfSubstrings(String s) {
+  
+  int n = s.length();
+  ArrayList<Integer> a = new ArrayList<>();
+  for (int i = 0; i < n; i++) {
+    if (s.charAt(i) == '0') {
+      a.add(i);
+    }
+  }
+  int tot1 = n - a.size();
+  a.add(n);
+  int ans = 0, i = 0;
+  for (int left = 0; left < n; left++) {
+    
+    if (s.charAt(left) == '1') {
+      
+      ans += a.get(i) - left;
+    }
+    for (int k = i; k < a.size() - 1; k++) {
+      
+      int cnt0 = k - i + 1;
+      
+      if (cnt0 * cnt0 > tot1) {
+        break;
+      }
+      int cnt1 = a.get(k) - left - (k - i);
+      
+      ans += Math.max(a.get(k + 1) - a.get(k) - Math.max(cnt0 * cnt0 - cnt1, 0), 0);
+    }
+    
+    if (s.charAt(left) == '0') {
+      i += 1;
+    }
+  }
+  
+  return ans;
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":21}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":10}
+--------
+Expect_output:{"FINAL":49}
+--------
+Expect_output:{"FINAL":0}

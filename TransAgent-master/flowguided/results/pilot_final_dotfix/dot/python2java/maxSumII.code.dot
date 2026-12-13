@@ -1,0 +1,28 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def maxSumII( n, arr, brr):"];
+  BLOCK_1 [shape=box, label="ans = [0] * n\nma = 0\nbrr.reverse()\nv = [0] * n\nvp = [0,0] * n\nfans = []"];
+  BLOCK_2 [shape=diamond, label="for i in brr:"];
+  BLOCK_3 [shape=box, label="fans.append(ma)\nb = i - 1\ntemp = arr[b]\nleft = b\nright = b"];
+  BLOCK_4 [shape=diamond, label="if b - 1 \>= 0 and v[b - 1] != 0:"];
+  BLOCK_5 [shape=box, label="temp += ans[b - 1]\nleft = min(left, vp[b - 1][0])"];
+  BLOCK_6 [shape=diamond, label="if b + 1 \< n and v[b + 1] != 0:"];
+  BLOCK_7 [shape=box, label="temp += ans[b + 1]\nright = max(right, vp[b + 1][1])"];
+  BLOCK_8 [shape=box, label="v[b] = arr[b]"];
+  BLOCK_9 [shape=box, label="ans[left] = temp\nans[right] = temp\nvp[left] = (left, right)\nvp[right] = (left, right)\nma = max(temp, ma)"];
+  BLOCK_10 [shape=box, label="fans.reverse()\nreturn fans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_10 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_8 [label="no"];
+  BLOCK_7 -> BLOCK_8;
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_2;
+  BLOCK_10 -> END;
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "checkIfPrerequisite",
+  "blocks": 17,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "edges": 25,
+  "diamonds": 8,
+  "branches_labelled": 5,
+  "branches_unlabelled": 3,
+  "entry_block": 0,
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/cpp2java/checkIfPrerequisite_1797003129072",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 7.5,
+  "status": "ok"
+}

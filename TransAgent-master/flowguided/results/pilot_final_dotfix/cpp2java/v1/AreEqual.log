@@ -1,0 +1,159 @@
+# cpp2java v1 AreEqual: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int f_gold ( int x ) \{"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) );"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    bool AreEqual(string a, string b) {
+        int n = a.length();
+        bool flag = false;
+        for (int i = 0; i < n - 1; i++) {
+            if (a[i] == '0' && b[i + 1] == '1') {
+                if (a[i] == b[i] && a[i + 1] == b[i + 1]) {
+                    flag = true;
+                }
+            }
+        }
+        return flag;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="bool AreEqual(string a, string b) \{"];
+  BLOCK_1 [shape=box, label="int n = a.length();\nbool flag = false;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i \< n - 1; i++) \{"];
+  BLOCK_3 [shape=diamond, label="if (a[i] == '0' && b[i + 1] == '1') \{"];
+  BLOCK_4 [shape=diamond, label="if (a[i] == b[i] && a[i + 1] == b[i + 1]) \{"];
+  BLOCK_5 [shape=box, label="flag = true;"];
+  BLOCK_6 [shape=box, label="return flag;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> BLOCK_2;
+  BLOCK_6 -> END;
+}
+```
+
+Given the Test Cases:
+input1: a="01", b="10"
+output1: false
+
+input2: a="101", b="010"
+output2: false
+
+input3: a="0000", b="0000"
+output3: false
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``AreEqual`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+// BLOCK_0
+import java.lang.String;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(AreEqual("01", "10")); // false
+        System.out.println(AreEqual("101", "010")); // false
+        System.out.println(AreEqual("0000", "0000")); // false
+    }
+
+    // BLOCK_0
+    static boolean AreEqual(String a, String b) {
+        // BLOCK_1
+        int n = a.length();
+        boolean flag = false;
+
+        // BLOCK_2
+        for (int i = 0; i < n - 1; i++) {
+            // BLOCK_3
+            if (a.charAt(i) == '0' && b.charAt(i + 1) == '1') {
+                // BLOCK_4
+                if (a.charAt(i) == b.charAt(i) && a.charAt(i + 1) == b.charAt(i + 1)) {
+                    // BLOCK_5
+                    flag = true;
+                }
+            }
+        }
+
+        // BLOCK_6
+        return flag;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static boolean AreEqual(String a, String b) {
+        
+        int n = a.length();
+        boolean flag = false;
+
+        
+        for (int i = 0; i < n - 1; i++) {
+            
+            if (a.charAt(i) == '0' && b.charAt(i + 1) == '1') {
+                
+                if (a.charAt(i) == b.charAt(i) && a.charAt(i + 1) == b.charAt(i + 1)) {
+                    
+                    flag = true;
+                }
+            }
+        }
+
+        
+        return flag;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":false}
+--------
+Expect_output:{"FINAL":false}
+--------
+Expect_output:{"FINAL":false}
+--------
+Expect_output:{"FINAL":false}
+--------
+Expect_output:{"FINAL":false}

@@ -1,0 +1,183 @@
+# cpp2java v1 triangleType: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int f_gold ( int x ) \{"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) );"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    string triangleType(vector<int> &nums) {
+        sort(nums.begin(), nums.end());
+        int x = nums[0], y = nums[1], z = nums[2];
+        if (x + y <= z) { 
+            return "none";
+        }
+        if (x == z) { 
+            return "equilateral";
+        }
+        if (x == y || y == z) {
+            return "isosceles";
+        }
+        return "scalene";
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="string triangleType(vector\<int\> &nums) \{"];
+  BLOCK_1 [shape=box, label="sort(nums.begin(), nums.end());\nint x = nums[0], y = nums[1], z = nums[2];"];
+  BLOCK_2 [shape=diamond, label="if (x + y \<= z) \{"];
+  BLOCK_3 [shape=box, label="return \"none\";"];
+  BLOCK_4 [shape=diamond, label="if (x == z) \{"];
+  BLOCK_5 [shape=box, label="return \"equilateral\";"];
+  BLOCK_6 [shape=diamond, label="if (x == y \|\| y == z) \{"];
+  BLOCK_7 [shape=box, label="return \"isosceles\";"];
+  BLOCK_8 [shape=box, label="return \"scalene\";"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> END;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> END;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_8 [label="no"];
+  BLOCK_7 -> END;
+  BLOCK_8 -> END;
+}
+```
+
+Given the Test Cases:
+input1: nums={3, 3, 3}
+output1: equilateral
+
+input2: nums={3, 4, 5}
+output2: scalene
+
+input3: nums={3, 3, 4}
+output3: isosceles
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``triangleType`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(triangleType(Arrays.asList(3, 3, 3))); // equilateral
+        System.out.println(triangleType(Arrays.asList(3, 4, 5))); // scalene
+        System.out.println(triangleType(Arrays.asList(3, 3, 4))); // isosceles
+    }
+
+    // BLOCK_0
+    static String triangleType(List<Integer> nums) {
+        // BLOCK_1
+        nums.sort(Integer::compareTo);
+        int x = nums.get(0), y = nums.get(1), z = nums.get(2);
+
+        // BLOCK_2
+        if (x + y <= z) { 
+            // BLOCK_3
+            return "none";
+        }
+
+        // BLOCK_4
+        if (x == z) { 
+            // BLOCK_5
+            return "equilateral";
+        }
+
+        // BLOCK_6
+        if (x == y || y == z) {
+            // BLOCK_7
+            return "isosceles";
+        }
+
+        // BLOCK_8
+        return "scalene";
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static String triangleType(List<Integer> nums) {
+        
+        nums.sort(Integer::compareTo);
+        int x = nums.get(0), y = nums.get(1), z = nums.get(2);
+
+        
+        if (x + y <= z) { 
+            
+            return "none";
+        }
+
+        
+        if (x == z) { 
+            
+            return "equilateral";
+        }
+
+        
+        if (x == y || y == z) {
+            
+            return "isosceles";
+        }
+
+        
+        return "scalene";
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to List<Integer>
+--- marked function ---
+     static String triangleType(List<Integer> nums) { // <Buggy Line>
+         nums.sort(Integer::compareTo);
+         int x = nums.get(0), y = nums.get(1), z = nums.get(2);
+         if (x + y <= z) { 
+             return "none";
+         }
+         if (x == z) { 
+             return "equilateral";
+         }
+         if (x == y || y == z) {
+             return "isosceles";
+         }
+         return "scalene";
+     }

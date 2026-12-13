@@ -1,0 +1,7 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minimumPushes2( word: str) -\> int:"];
+  BLOCK_1 [shape=box, label="k, rem = divmod(len(word), 8)\nreturn (k * 4 + rem) * (k + 1)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}

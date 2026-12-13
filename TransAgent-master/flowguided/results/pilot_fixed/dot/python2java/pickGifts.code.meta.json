@@ -1,0 +1,24 @@
+{
+  "task_id": "pickGifts",
+  "blocks": 6,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "loop_nodes": [],
+  "edges": 7,
+  "diamonds": 1,
+  "branches_labelled": 1,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/python2java/pickGifts_1797017901477",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 6.9,
+  "status": "ok"
+}

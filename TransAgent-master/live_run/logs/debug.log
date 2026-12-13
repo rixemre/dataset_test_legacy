@@ -1,0 +1,36 @@
+
+===== java2python :: inputOutput_runCheckTestFG_Refine =====
+  0%|          | 0/8 [00:00<?, ?it/s]java###sumDigitDifferences_Test.java
+iterative_count:  0
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin`
+[ollama] 60s  in=819 out=320
+/home/uraldagistan/transagent/venv/lib/python3.14/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.
+  warn("{} is deprecated. Use {} instead.".format(old, new), FutureWarning)
+Traceback (most recent call last):
+  File "/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/main_run_repair_testInputs.py", line 685, in mainStart
+    STATE, Group, blockNumber, InputOutput_function, _, _, _,trans_message,expectedActual = compileRun.mainStart(Data, "runRepair",isOur=True)
+                                                                                            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py", line 50, in mainStart
+    trans_InctructCode = self.startInstruction(trans_functionCode, self.target_lang)
+  File "/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py", line 343, in startInstruction
+    InstrumentLine = self.Instrumentation(LineCode, BlockNumber, tree.root_node)
+  File "/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py", line 1032, in Instrumentation
+    bodyRemovedCode = self.removeBody(code)
+  File "/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py", line 1444, in removeBody
+    if key_indent > indent_list[j]:
+       ^^^^^^^^^^
+NameError: name 'key_indent' is not defined. Did you mean: 'key_index'?
+100%|██████████| 8/8 [01:10<00:00,  8.85s/it]100%|██████████| 8/8 [01:10<00:00,  8.85s/it]
+===== done inputOutput_runCheckTestFG_Refine in 71s =====

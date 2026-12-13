@@ -1,0 +1,180 @@
+# python2java v2 carPooling: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` with parameter `x`"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def carPooling( trips: List[List[int]], capacity: int) -> bool:
+        to_max = max(trip[2] for trip in trips)
+        diff = [0] * (to_max + 1)
+        for num_i, from_i, to_i in trips:
+            diff[from_i] += num_i
+            diff[to_i] -= num_i
+        count = 0
+        for i in range(to_max + 1):
+            count += diff[i]
+            if count > capacity:
+                return False
+        return True
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `carPooling` with parameters `trips` (a list of lists of integers) and `capacity` (an integer) -> bool"];
+  BLOCK_1  [shape=box, label="Find the maximum value in the third element of each sublist in `trips` (`to_max`) using `max(trip[2] for trip in trips)`"];
+  BLOCK_2  [shape=box, label="Initialize a list `diff` of size `(to_max + 1)` with all elements as 0"];
+  BLOCK_3  [shape=diamond, label="Iterate through each sublist `num_i, from_i, to_i` in `trips`"];
+  BLOCK_4  [shape=box, label="Increment `diff[from_i]` by `num_i` and decrement `diff[to_i]` by `num_i`"];
+  BLOCK_5  [shape=box, label="Initialize `count` to 0"];
+  BLOCK_6  [shape=diamond, label="Iterate through the range from 0 to `to_max`"];
+  BLOCK_7  [shape=box, label="Increment `count` by `diff[i]`"];
+  BLOCK_8  [shape=diamond, label="If `count` exceeds `capacity`"];
+  BLOCK_9  [shape=box, label="Return False"];
+  BLOCK_10 [shape=box, label="Return True"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3;
+  BLOCK_3  -> BLOCK_4  [label="yes"];
+  BLOCK_3  -> BLOCK_5  [label="no"];
+  BLOCK_4  -> BLOCK_3;
+  BLOCK_5  -> BLOCK_6;
+  BLOCK_6  -> BLOCK_7  [label="yes"];
+  BLOCK_6  -> BLOCK_10  [label="no"];
+  BLOCK_7  -> BLOCK_8;
+  BLOCK_8  -> BLOCK_9  [label="yes"];
+  BLOCK_8  -> BLOCK_6  [label="no"];
+  BLOCK_9  -> END;
+  BLOCK_10 -> END;
+}
+```
+
+Given the Test Cases:
+input1: trips=[[2, 1, 5], [3, 2, 7]], capacity=5
+output1: False
+
+input2: trips=[[2, 1, 5], [3, 5, 7]], capacity=5
+output2: True
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``carPooling`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+// BLOCK_0
+public boolean carPooling(int[][] trips, int capacity) {
+    // BLOCK_1
+    int to_max = 0;
+    for (int[] trip : trips) {
+        to_max = Math.max(to_max, trip[2]);
+    }
+
+    // BLOCK_2
+    int[] diff = new int[to_max + 1];
+
+    // BLOCK_3
+    for (int[] trip : trips) {
+        // BLOCK_4
+        diff[trip[1]] += trip[0];
+        // BLOCK_5
+        diff[trip[2]] -= trip[0];
+    }
+
+    // BLOCK_6
+    int count = 0;
+
+    // BLOCK_7
+    for (int i = 0; i <= to_max; i++) {
+        // BLOCK_8
+        count += diff[i];
+        // BLOCK_9
+        if (count > capacity) {
+            return false;
+        }
+    }
+
+    // BLOCK_10
+    return true;
+}
+```
+
+
+===== EXTRACTED CODE =====
+public static boolean carPooling(int[][] trips, int capacity) {
+    
+    int to_max = 0;
+    for (int[] trip : trips) {
+        to_max = Math.max(to_max, trip[2]);
+    }
+
+    
+    int[] diff = new int[to_max + 1];
+
+    
+    for (int[] trip : trips) {
+        
+        diff[trip[1]] += trip[0];
+        
+        diff[trip[2]] -= trip[0];
+    }
+
+    
+    int count = 0;
+
+    
+    for (int i = 0; i <= to_max; i++) {
+        
+        count += diff[i];
+        
+        if (count > capacity) {
+            return false;
+        }
+    }
+
+    
+    return true;
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":true}
+--------
+Expect_output:{"FINAL":true}
+--------
+Expect_output:{"FINAL":true}
+--------
+Expect_output:{"FINAL":true}
+--------
+Expect_output:{"FINAL":false}

@@ -1,0 +1,16 @@
+{
+  "task_id": "countTestedDevices",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 102.8,
+      "prompt_tokens": 2054,
+      "output_tokens": 441,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 102.8
+}

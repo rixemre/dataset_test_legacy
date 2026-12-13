@@ -1,0 +1,102 @@
+# cpp2java v0 triangleType: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    string triangleType(vector<int> &nums) {
+        sort(nums.begin(), nums.end());
+        int x = nums[0], y = nums[1], z = nums[2];
+        if (x + y <= z) { 
+            return "none";
+        }
+        if (x == z) { 
+            return "equilateral";
+        }
+        if (x == y || y == z) {
+            return "isosceles";
+        }
+        return "scalene";
+    }
+
+Given the Test Cases:
+input1: nums={3, 3, 3}
+output1: equilateral
+
+input2: nums={3, 4, 5}
+output2: scalene
+
+input3: nums={3, 3, 4}
+output3: isosceles
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``triangleType`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+
+static String triangleType(int[] nums) {
+    Arrays.sort(nums);
+    int x = nums[0], y = nums[1], z = nums[2];
+    if (x + y <= z) { 
+        return "none";
+    }
+    if (x == z) { 
+        return "equilateral";
+    }
+    if (x == y || y == z) {
+        return "isosceles";
+    }
+    return "scalene";
+}
+```
+
+
+===== EXTRACTED CODE =====
+static String triangleType(int[] nums) {
+    Arrays.sort(nums);
+    int x = nums[0], y = nums[1], z = nums[2];
+    if (x + y <= z) { 
+        return "none";
+    }
+    if (x == z) { 
+        return "equilateral";
+    }
+    if (x == y || y == z) {
+        return "isosceles";
+    }
+    return "scalene";
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":"equilateral"}
+--------
+Expect_output:{"FINAL":"scalene"}
+--------
+Expect_output:{"FINAL":"isosceles"}
+--------
+Expect_output:{"FINAL":"none"}
+--------
+Expect_output:{"FINAL":"isosceles"}

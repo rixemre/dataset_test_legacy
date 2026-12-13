@@ -1,0 +1,83 @@
+# cpp2java v0 countDigits: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+int countDigits(int num) {
+        int t = num, res = 0;
+        while (t) {
+            if (num % (t % 10) == 0) {
+                res += 1;
+            }
+            t /= 10;
+        }
+        return res;
+    }
+
+Given the Test Cases:
+input1: num=0
+output1: 0
+
+input2: num=-123456
+output2: 5
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``countDigits`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.lang.Math;
+
+static int countDigits(int num) {
+        int t = num, res = 0;
+        while (t != 0) {
+            if (num % (t % 10) == 0) {
+                res += 1;
+            }
+            t /= 10;
+        }
+        return res;
+    }
+```
+
+
+===== EXTRACTED CODE =====
+static int countDigits(int num) {
+        int t = num, res = 0;
+        while (t != 0) {
+            if (num % (t % 10) == 0) {
+                res += 1;
+            }
+            t /= 10;
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":5}
+--------
+Expect_output:{"FINAL":2}

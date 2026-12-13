@@ -1,0 +1,127 @@
+# python2java v0 numFactoredBinaryTrees: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def numFactoredBinaryTrees( arr: List[int]) -> int:
+        n = len(arr)
+        arr = sorted(arr)
+        dp = [1] * n
+        res, mod = 0, 10**9 + 7
+        for i in range(n):
+            left, right = 0, i - 1
+            while left <= right:
+                while right >= left and arr[left] * arr[right] > arr[i]:
+                    right -= 1
+                if right >= left and arr[left] * arr[right] == arr[i]:
+                    if right != left:
+                        dp[i] = (dp[i] + dp[left] * dp[right] * 2) % mod
+                    else:
+                        dp[i] = (dp[i] + dp[left] * dp[right]) % mod
+                left += 1
+            res = (res + dp[i]) % mod
+        return res
+
+Given the Test Cases:
+input1: arr=[]
+output1: 0
+
+input2: arr=[1]
+output2: 1
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``numFactoredBinaryTrees`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(numFactoredBinaryTrees(new int[]{})); // 0
+        System.out.println(numFactoredBinaryTrees(new int[]{1})); // 1
+    }
+
+    static int numFactoredBinaryTrees(int[] arr) {
+        int n = arr.length;
+        Arrays.sort(arr);
+        int[] dp = new int[n];
+        Arrays.fill(dp, 1);
+        int res = 0, mod = (int)Math.pow(10, 9) + 7;
+        for (int i = 0; i < n; i++) {
+            int left = 0, right = i - 1;
+            while (left <= right) {
+                while (right >= left && arr[left] * arr[right] > arr[i])
+                    right--;
+                if (right >= left && arr[left] * arr[right] == arr[i]) {
+                    if (right != left)
+                        dp[i] = (dp[i] + dp[left] * dp[right] * 2) % mod;
+                    else
+                        dp[i] = (dp[i] + dp[left] * dp[right]) % mod;
+                }
+                left++;
+            }
+            res = (res + dp[i]) % mod;
+        }
+        return res;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int numFactoredBinaryTrees(int[] arr) {
+        int n = arr.length;
+        Arrays.sort(arr);
+        int[] dp = new int[n];
+        Arrays.fill(dp, 1);
+        int res = 0, mod = (int)Math.pow(10, 9) + 7;
+        for (int i = 0; i < n; i++) {
+            int left = 0, right = i - 1;
+            while (left <= right) {
+                while (right >= left && arr[left] * arr[right] > arr[i])
+                    right--;
+                if (right >= left && arr[left] * arr[right] == arr[i]) {
+                    if (right != left)
+                        dp[i] = (dp[i] + dp[left] * dp[right] * 2) % mod;
+                    else
+                        dp[i] = (dp[i] + dp[left] * dp[right]) % mod;
+                }
+                left++;
+            }
+            res = (res + dp[i]) % mod;
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":4}
+--------
+Expect_output:{"FINAL":9}
+--------
+Expect_output:{"FINAL":24}

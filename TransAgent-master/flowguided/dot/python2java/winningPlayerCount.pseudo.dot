@@ -1,0 +1,24 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `winningPlayerCount` with parameters `n` (an integer) and `pick` (a list of lists of integers)"];
+  BLOCK_1  [shape=box, label="Initialize a 2D list `cnts` of size `n` by 11, filled with zeros"];
+  BLOCK_2  [shape=diamond, label="Iterate through each pair `x, y` in `pick`"];
+  BLOCK_3  [shape=box, label="Increment the count at `cnts[x][y]` by 1"];
+  BLOCK_4  [shape=box, label="Initialize `ans` to 0"];
+  BLOCK_5  [shape=diamond, label="Iterate through each index `i` and count `cnt` in `cnts`"];
+  BLOCK_6  [shape=diamond, label="Check if any count `c` in `cnt` is greater than `i`"];
+  BLOCK_7  [shape=box, label="Increment `ans` by 1"];
+  BLOCK_8  [shape=box, label="Return `ans`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3  [label="yes"];
+  BLOCK_2  -> BLOCK_4  [label="no"];
+  BLOCK_3  -> BLOCK_2;
+  BLOCK_4  -> BLOCK_5;
+  BLOCK_5  -> BLOCK_6  [label="yes"];
+  BLOCK_5  -> BLOCK_8  [label="no"];
+  BLOCK_6  -> BLOCK_7  [label="yes"];
+  BLOCK_6  -> BLOCK_5  [label="no"];
+  BLOCK_7  -> BLOCK_5;
+  BLOCK_8  -> END;
+}

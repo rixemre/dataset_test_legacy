@@ -1,0 +1,115 @@
+# python2java v0 maximumSum: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def maximumSum( nums: List[int]) -> int:
+        d = defaultdict(int)
+        res = -1
+        for i in nums:
+            digitsSum = sum(int(c) for c in str(i))
+            if digitsSum in d:
+                res = max(res, d[digitsSum] + i)
+                d[digitsSum] = max(d[digitsSum], i)
+            else:
+                d[digitsSum] = i
+        return res
+
+Given the Test Cases:
+input1: nums=[1, 2, 3, 4, 5]
+output1: -1
+
+input2: nums=[12, 21, 33, 24]
+output2: 57
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``maximumSum`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.HashMap;
+import java.util.List;
+
+public class Main {
+    public static int maximumSum(List<Integer> nums) {
+        HashMap<Integer, Integer> d = new HashMap<>();
+        int res = -1;
+        for (int i : nums) {
+            int digitsSum = 0;
+            for (char c : Integer.toString(i).toCharArray()) {
+                digitsSum += Character.getNumericValue(c);
+            }
+            if (d.containsKey(digitsSum)) {
+                res = Math.max(res, d.get(digitsSum) + i);
+                d.put(digitsSum, Math�.max(d.get(digitsSum), i));
+            } else {
+                d.put(digitsSum, i);
+            }
+        }
+        return res;
+    }
+}
+```
+
+This Java code uses a HashMap to store the sum of digits as keys and the maximum number with that sum as values. It iterates over the input list of numbers, calculates the sum of digits for each number, and updates the maximum sum of digits pair if a pair with the same sum of digits is found. If no such pair is found, it returns -1.
+
+
+===== EXTRACTED CODE =====
+    public static int maximumSum(List<Integer> nums) {
+        HashMap<Integer, Integer> d = new HashMap<>();
+        int res = -1;
+        for (int i : nums) {
+            int digitsSum = 0;
+            for (char c : Integer.toString(i).toCharArray()) {
+                digitsSum += Character.getNumericValue(c);
+            }
+            if (d.containsKey(digitsSum)) {
+                res = Math.max(res, d.get(digitsSum) + i);
+                d.put(digitsSum, Math�.max(d.get(digitsSum), i));
+            } else {
+                d.put(digitsSum, i);
+            }
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+errors=2
+ illegal character: '\ufffd'
+--- marked function ---
+     public static int maximumSum(List<Integer> nums) {
+         HashMap<Integer, Integer> d = new HashMap<>();
+         int res = -1;
+         for (int i : nums) {
+             int digitsSum = 0;
+             for (char c : Integer.toString(i).toCharArray()) {
+                 digitsSum += Character.getNumericValue(c);
+             }
+             if (d.containsKey(digitsSum)) {
+                 res = Math.max(res, d.get(digitsSum) + i);
+                 d.put(digitsSum, Math�.max(d.get(digitsSum), i)); // <Buggy Line>
+             } else {
+                 d.put(digitsSum, i);
+             }
+         }
+         return res;
+     }

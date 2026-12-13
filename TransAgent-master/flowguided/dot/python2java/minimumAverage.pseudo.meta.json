@@ -1,0 +1,16 @@
+{
+  "task_id": "minimumAverage",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 159.7,
+      "prompt_tokens": 1760,
+      "output_tokens": 285,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 159.7
+}

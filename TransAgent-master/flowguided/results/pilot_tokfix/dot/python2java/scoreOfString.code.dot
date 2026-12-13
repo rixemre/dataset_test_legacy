@@ -1,0 +1,7 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def scoreOfString( s: str) -\> int:"];
+  BLOCK_1 [shape=box, label="return sum(abs(x - y) for x, y in pairwise(map(ord, s)))"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}

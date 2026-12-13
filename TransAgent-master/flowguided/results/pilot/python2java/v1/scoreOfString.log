@@ -1,0 +1,121 @@
+# python2java v1 scoreOfString: other (testResult=INST_ERROR)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def scoreOfString( s: str) -> int:
+    return sum(abs(x - y) for x, y in pairwise(map(ord, s)))
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def scoreOfString( s: str) -\> int:"];
+  BLOCK_1 [shape=box, label="return sum(abs(x - y) for x, y in pairwise(map(ord, s)))"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+input1: s=""
+output1: 0
+
+input2: s="a"
+output2: 0
+
+input3: s="abc"
+output3: 2
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``scoreOfString`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(scoreOfString("")); // 0
+        System.out.println(scoreOfString("a")); // 0
+        System.out.println(scoreOfString("abc")); // 2
+    }
+
+    // BLOCK_0
+    static int scoreOfString(String s) {
+        List<Integer> ords = new ArrayList<>();
+        for (char c : s.toCharArray()) {
+            ords.add((int) c);
+        }
+        int sum = 0;
+        for (int i = 0; i < ords.size() - 1; i++) {
+            sum += Math.abs(ords.get(i) - ords.get(i + 1));
+        }
+        // BLOCK_1
+        return sum;
+    }
+}
+```
+
+In this Java code, we first convert the input string to a list of ASCII values using the `scoreOfString` method. Then we calculate the sum of absolute differences between consecutive ASCII values using a for loop. The result is returned as the output.
+
+
+===== EXTRACTED CODE =====
+    static int scoreOfString(String s) {
+        List<Integer> ords = new ArrayList<>();
+        for (char c : s.toCharArray()) {
+            ords.add((int) c);
+        }
+        int sum = 0;
+        for (int i = 0; i < ords.size() - 1; i++) {
+            sum += Math.abs(ords.get(i) - ords.get(i + 1));
+        }
+        
+        return sum;
+    }
+
+===== EVALUATION =====
+STATE=Others IOF=INST_ERROR
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":6}

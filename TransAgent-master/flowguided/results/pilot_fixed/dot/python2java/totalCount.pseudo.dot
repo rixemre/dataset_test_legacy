@@ -1,0 +1,17 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `totalCount` with parameters `n` (an integer) and `s` (a string) of type `int` and `str` respectively"];
+  BLOCK_1 [shape=box, label="Set `mod` to `10**9+7` and `ans` to 0"];
+  BLOCK_2 [shape=diamond, label="Iterate through the range of `n`"];
+  BLOCK_3 [shape=diamond, label="Check if the `i`th character of `s` is equal to the first character of `s`"];
+  BLOCK_4 [shape=box, label="Add `n - i` to `ans` and take modulo `mod` of `ans`"];
+  BLOCK_5 [shape=box, label="Return `ans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_2;
+  BLOCK_5 -> END;
+}

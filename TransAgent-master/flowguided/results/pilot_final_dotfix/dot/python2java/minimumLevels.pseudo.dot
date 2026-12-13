@@ -1,0 +1,19 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `minimumLevels` with parameter `possible` (a list of integers) -> int"];
+  BLOCK_1 [shape=box, label="Calculate `s` as the sum of `possible` (multiplied by 2) minus the length of `possible`; set `pre` to 0"];
+  BLOCK_2 [shape=diamond, label="Iterate through each index `i` and value `x` of `possible` excluding the last element"];
+  BLOCK_3 [shape=box, label="If `x` is true, add 2 to `pre`; otherwise, subtract 2 from `pre`"];
+  BLOCK_4 [shape=diamond, label="Check if `pre` is greater than `s`"];
+  BLOCK_5 [shape=box, label="Return `i + 1`"];
+  BLOCK_6 [shape=box, label="Return `-1`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> END;
+  BLOCK_6 -> END;
+}

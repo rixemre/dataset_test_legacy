@@ -1,0 +1,52 @@
+{
+  "direction": "python2java",
+  "variant": "v2",
+  "task_id": "maxSumII",
+  "source_Lan": "python###maxSumII.py",
+  "pass": false,
+  "error_type": "wrong_output",
+  "testResult": 0,
+  "compileResult": 1,
+  "state": "LogicERROR",
+  "iof": "ERROR",
+  "prompt_tokens": 2084,
+  "output_tokens": 748,
+  "seconds": 581.3,
+  "done_reason": "stop",
+  "prompt_chars": 4963,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "extra": [],
+    "compliance": 1.0
+  },
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-12 14:52:25"
+}

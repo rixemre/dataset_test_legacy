@@ -1,0 +1,20 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="bool AreEqual(string a, string b) \{"];
+  BLOCK_1 [shape=box, label="int n = a.length();\nbool flag = false;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i \< n - 1; i++) \{"];
+  BLOCK_3 [shape=diamond, label="if (a[i] == '0' && b[i + 1] == '1') \{"];
+  BLOCK_4 [shape=diamond, label="if (a[i] == b[i] && a[i + 1] == b[i + 1]) \{"];
+  BLOCK_5 [shape=box, label="flag = true;"];
+  BLOCK_6 [shape=box, label="return flag;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> BLOCK_2;
+  BLOCK_6 -> END;
+}

@@ -1,0 +1,87 @@
+# cpp2java v0 resultArray: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    vector<int> resultArray(vector<int> &nums) {
+        vector<int> a{nums[0]}, b{nums[1]};
+        for (int i = 2; i < nums.size(); i++) {
+            (a.back() > b.back() ? a : b).push_back(nums[i]);
+        }
+        a.insert(a.end(), b.begin(), b.end());
+        return a;
+    }
+
+Given the Test Cases:
+input1: nums=[1, 2]
+output1: [1, 2]
+
+input2: nums=[2, 1]
+output2: [2, 1]
+
+input3: nums=[1, 1]
+output3: [1, 1]
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``resultArray`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+static ArrayList<Integer> resultArray(ArrayList<Integer> nums) {
+    ArrayList<Integer> a = new ArrayList<Integer>(Collections.nCopies(1, nums.get(0)));
+    ArrayList<Integer> b = new ArrayList<Integer>(Collections.nCopies(1, nums.get(1)));
+    for (int i = 2; i < nums.size(); i++) {
+        (a.get(a.size() - 1) > b.get(b.size() - 1) ? a : b).add(nums.get(i));
+    }
+    a.addAll(b);
+    return a;
+}
+```
+
+
+===== EXTRACTED CODE =====
+static ArrayList<Integer> resultArray(ArrayList<Integer> nums) {
+    ArrayList<Integer> a = new ArrayList<Integer>(Collections.nCopies(1, nums.get(0)));
+    ArrayList<Integer> b = new ArrayList<Integer>(Collections.nCopies(1, nums.get(1)));
+    for (int i = 2; i < nums.size(); i++) {
+        (a.get(a.size() - 1) > b.get(b.size() - 1) ? a : b).add(nums.get(i));
+    }
+    a.addAll(b);
+    return a;
+}
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to ArrayList<Integer>
+--- marked function ---
+ static ArrayList<Integer> resultArray(ArrayList<Integer> nums) { // <Buggy Line>
+     ArrayList<Integer> a = new ArrayList<Integer>(Collections.nCopies(1, nums.get(0)));
+     ArrayList<Integer> b = new ArrayList<Integer>(Collections.nCopies(1, nums.get(1)));
+     for (int i = 2; i < nums.size(); i++) {
+         (a.get(a.size() - 1) > b.get(b.size() - 1) ? a : b).add(nums.get(i));
+     }
+     a.addAll(b);
+     return a;
+ }

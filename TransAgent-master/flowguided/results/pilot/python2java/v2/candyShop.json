@@ -1,0 +1,51 @@
+{
+  "direction": "python2java",
+  "variant": "v2",
+  "task_id": "candyShop",
+  "source_Lan": "python###candyShop.py",
+  "pass": false,
+  "error_type": "compile_error",
+  "testResult": 0,
+  "compileResult": 0,
+  "state": null,
+  "iof": null,
+  "prompt_tokens": 1636,
+  "output_tokens": 520,
+  "seconds": 856.9,
+  "done_reason": "stop",
+  "prompt_chars": 4174,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "extra": [],
+    "compliance": 0.909
+  },
+  "paper_ict_testResult": 0,
+  "finished_at": "2026-12-12 15:19:08"
+}

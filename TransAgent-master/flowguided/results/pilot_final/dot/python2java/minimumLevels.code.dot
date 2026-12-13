@@ -1,0 +1,19 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minimumLevels( possible: List[int]) -\> int:"];
+  BLOCK_1 [shape=box, label="s = sum(possible) * 2 - len(possible)\npre = 0"];
+  BLOCK_2 [shape=diamond, label="for i, x in enumerate(possible[:-1]):"];
+  BLOCK_3 [shape=box, label="pre += 2 if x else -2"];
+  BLOCK_4 [shape=diamond, label="if pre \> s:"];
+  BLOCK_5 [shape=box, label="return i + 1"];
+  BLOCK_6 [shape=box, label="return -1"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> END;
+  BLOCK_6 -> END;
+}

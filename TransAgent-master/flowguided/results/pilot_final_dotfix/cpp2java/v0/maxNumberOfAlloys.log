@@ -1,0 +1,171 @@
+# cpp2java v0 maxNumberOfAlloys: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int maxNumberOfAlloys(int n, int k, int budget, vector<vector<int>>& composition, vector<int>& stock, vector<int>& cost) {
+        int left = 1, right = 2e8, ans = 0;
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            bool valid = false;
+            for (int i = 0; i < k; ++i) {
+                long long spend = 0;
+                for (int j = 0; j < n; ++j) {
+                    spend += max(static_cast<long long>(composition[i][j]) * mid - stock[j], 0LL) * cost[j];
+                }
+                if (spend <= budget) {
+                    valid = true;
+                    break;
+                }
+            }
+            if (valid) {
+                ans = mid;
+                left = mid + 1;
+            }
+            else {
+                right = mid - 1;
+            }
+        }
+        return ans;
+    }
+
+Given the Test Cases:
+input1: n=3, k=2, budget=1000, composition1=[[3, 2, 1], [2, 1, 3]], stock1=[5, 5, 5], cost1=[10, 20, 30]
+output1: 13
+
+input2: n=2, k=2, budget=500, composition2=[[2, 1], [1, 2]], stock2=[10, 10], cost2=[100, 200]
+output2: 7
+
+input3: n=1, k=1, budget=100, composition3=[[1]], stock3=[5], cost3=[10]
+output3: 15
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``maxNumberOfAlloys`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[][] composition1 = {{3, 2, 1}, {2, 1, 3}};
+        int[] stock1 = {5, 5, 5};
+        int[] cost1 = {10, 20, 30};
+        System.out.println(maxNumberOfAlloys(3, 2, 1000, composition1, stock1, cost1)); // 13
+
+        int[][] composition2 = {{2, 1}, {1, 2}};
+        int[] stock2 = {10, 10};
+        int[] cost2 = {100, 200};
+        System.out.println(maxNumberOfAlloys(2, 2, 500, composition2, stock2, cost2)); // 7
+
+        int[][] composition3 = {{1}};
+        int[] stock3 = {5};
+        int[] cost3 = {10};
+        System.out.println(maxNumberOfAlloys(1, 1, 100, composition3, stock3, cost3)); // 15
+    }
+
+    static int maxNumberOfAlloys(int n, int k, int budget, int[][] composition, int[] stock, int[] cost) {
+        int left = 1, right = 2000000000, ans = 0;
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            boolean valid = false;
+            for (int i = 0; i < k; ++i) {
+                long spend = 0;
+                for (int j = 0; j < n; ++j) {
+                    spend += Math.max((long)composition[i][j] * mid - stock[j], 0) * cost[j];
+                }
+                if (spend <= budget) {
+                    valid = true;
+                    break;
+                }
+            }
+            if (valid) {
+                ans = mid;
+                left = mid + 1;
+            }
+            else {
+                right = mid - 1;
+            }
+        }
+        return ans;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int maxNumberOfAlloys(int n, int k, int budget, int[][] composition, int[] stock, int[] cost) {
+        int left = 1, right = 2000000000, ans = 0;
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            boolean valid = false;
+            for (int i = 0; i < k; ++i) {
+                long spend = 0;
+                for (int j = 0; j < n; ++j) {
+                    spend += Math.max((long)composition[i][j] * mid - stock[j], 0) * cost[j];
+                }
+                if (spend <= budget) {
+                    valid = true;
+                    break;
+                }
+            }
+            if (valid) {
+                ans = mid;
+                left = mid + 1;
+            }
+            else {
+                right = mid - 1;
+            }
+        }
+        return ans;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: List<List<Integer>> cannot be converted to int[][]
+--- marked function ---
+     static int maxNumberOfAlloys(int n, int k, int budget, int[][] composition, int[] stock, int[] cost) { // <Buggy Line>
+         int left = 1, right = 2000000000, ans = 0;
+         while (left <= right) {
+             int mid = (left + right) / 2;
+             boolean valid = false;
+             for (int i = 0; i < k; ++i) {
+                 long spend = 0;
+                 for (int j = 0; j < n; ++j) {
+                     spend += Math.max((long)composition[i][j] * mid - stock[j], 0) * cost[j];
+                 }
+                 if (spend <= budget) {
+                     valid = true;
+                     break;
+                 }
+             }
+             if (valid) {
+                 ans = mid;
+                 left = mid + 1;
+             }
+             else {
+                 right = mid - 1;
+             }
+         }
+         return ans;
+     }

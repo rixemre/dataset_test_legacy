@@ -1,0 +1,27 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `minLength` returning an integer, with parameter `s` (a string, passed by value, so the caller's string is not changed)"];
+  LOOP_9 [shape=diamond, label="Iterate character `c` in `s`"];
+  BLOCK_1 [shape=box, label="Add `c` to the end of the local copy `st`"];
+  BLOCK_2 [shape=box, label="Assign the size of `st` to `m`"];
+  BLOCK_3 [shape=diamond, label="Check if `m` is greater than or equal to 2 and"];
+  BLOCK_4 [shape=box, label="`st[m - 2]` is 'A' and `st[m - 1]` is 'B' or"];
+  BLOCK_5 [shape=box, label="`st[m - 2]` is 'C' and `st[m - 1]` is 'D'"];
+  BLOCK_6 [shape=box, label="Remove the last element from `st`"];
+  BLOCK_7 [shape=box, label="Remove the last element from `st`"];
+  BLOCK_8 [shape=box, label="Return the size of `st`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> LOOP_9;
+  LOOP_9 -> BLOCK_1 [label="yes"];
+  LOOP_9 -> BLOCK_8 [label="no"];
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> LOOP_9;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_3 -> BLOCK_6;
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_4;
+  BLOCK_6 -> BLOCK_7;
+  BLOCK_7 -> LOOP_9;
+  BLOCK_8 -> END;
+}

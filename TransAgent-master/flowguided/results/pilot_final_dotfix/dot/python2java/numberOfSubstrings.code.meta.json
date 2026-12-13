@@ -1,0 +1,34 @@
+{
+  "task_id": "numberOfSubstrings",
+  "blocks": 14,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "loop_nodes": [],
+  "edges": 19,
+  "diamonds": 5,
+  "branches_labelled": 5,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [
+    "break"
+  ],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/python2java/numberOfSubstrings_1797106947155",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 5.1,
+  "status": "ok"
+}

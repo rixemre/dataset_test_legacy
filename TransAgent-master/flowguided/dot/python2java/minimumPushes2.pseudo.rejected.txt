@@ -1,0 +1,9 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `minimumPushes2` with parameter `word` of type `str` -> `int`:"];
+  BLOCK_1  [shape=box, label="Calculate the quotient and remainder of the length of `word` divided by 8 using the `divmod` function; assign the quotient to `k` and the remainder to `rem`"];
+  BLOCK_2  [shape=box, label="Return the product of `(k * 4 + rem)` and `(k + 1)`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> END;
+}

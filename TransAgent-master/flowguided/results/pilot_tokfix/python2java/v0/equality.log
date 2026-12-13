@@ -1,0 +1,99 @@
+# python2java v0 equality: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def equality( A, B):
+    if A > B:
+        return 0
+    if A == B:
+        return 1
+    if B % 2 == 0:
+        return 1
+    return 0
+
+Given the Test Cases:
+input1: A=1, B=1
+output1: 1
+
+input2: A=0, B=0
+output2: 1
+
+input3: A=-1, B=-1
+output3: 1
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``equality`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+static int equality(int A, int B) {
+    if (A > B) {
+        return 0;
+    }
+    if (A == B) {
+        return 1;
+    }
+    if (B % 2 == 0) {
+        return 1;
+    }
+    return 0;
+}
+```
+
+
+===== EXTRACTED CODE =====
+static int equality(int A, int B) {
+    if (A > B) {
+        return 0;
+    }
+    if (A == B) {
+        return 1;
+    }
+    if (B % 2 == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}

@@ -1,0 +1,31 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `sumOfPower` with parameters `nums` (a list of integers) and `k` (an integer) -> int"];
+  BLOCK_1 [shape=box, label="Set `MOD` to 1_000_000_007\nCalculate the length of `nums` and assign it to `n`"];
+  BLOCK_2 [shape=box, label="Initialize a 2D list `f` of size `k + 1` by `n + 1` with all elements set to 0"];
+  BLOCK_3 [shape=box, label="Set `f[0][0]` to 1"];
+  BLOCK_4 [shape=diamond, label="Iterate through each index-value pair `(i, x)` in `nums`"];
+  BLOCK_5 [shape=diamond, label="For each `j` from `k` to `x - 1` in reverse"];
+  BLOCK_6 [shape=diamond, label="For each `c` from `i + 1` to 1 in reverse"];
+  BLOCK_7 [shape=box, label="Add `f[j - x][c - 1]` to `f[j][c]` and assign the result modulo `MOD` to `f[j][c]`"];
+  BLOCK_8 [shape=box, label="Initialize `ans` to 0 and `pow2` to 1"];
+  BLOCK_9 [shape=diamond, label="For each `i` from `n` to 1 in reverse"];
+  BLOCK_10 [shape=box, label="Add `f[k][i] * pow2` to `ans` and assign the result modulo `MOD` to `ans`\nDouble `pow2` and assign the result modulo `MOD` to `pow2`"];
+  BLOCK_11 [shape=box, label="Return `ans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_8 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_4 [label="no"];
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_5 [label="no"];
+  BLOCK_7 -> BLOCK_6;
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_10 [label="yes"];
+  BLOCK_9 -> BLOCK_11 [label="no"];
+  BLOCK_10 -> BLOCK_9;
+  BLOCK_11 -> END;
+}

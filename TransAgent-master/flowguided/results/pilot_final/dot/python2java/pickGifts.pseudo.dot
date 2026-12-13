@@ -1,0 +1,16 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `pickGifts` with parameters `gifts` (a list of integers) and `k` (an integer)"];
+  BLOCK_1 [shape=box, label="Convert each gift in `gifts` to its negative value and store them in a list `q`"];
+  BLOCK_2 [shape=box, label="Transform `q` into a heap (a binary tree-like structure)"];
+  BLOCK_3 [shape=diamond, label="While `k` is greater than 0:"];
+  BLOCK_4 [shape=box, label="Remove the smallest value from `q` (using `heappop(q)`)\nAdd the square root of the negative of the removed value to `q` (using `heappush(q, -int(sqrt(-x)))`)\nDecrease `k` by 1"];
+  BLOCK_5 [shape=box, label="Return the sum of all values in `q`, negated (since `q` was originally a list of negated gift values)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_5 -> END;
+}

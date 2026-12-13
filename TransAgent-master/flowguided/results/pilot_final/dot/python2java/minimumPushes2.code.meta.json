@@ -1,0 +1,20 @@
+{
+  "task_id": "minimumPushes2",
+  "blocks": 2,
+  "block_ids": [
+    0,
+    1
+  ],
+  "loop_nodes": [],
+  "edges": 2,
+  "diamonds": 0,
+  "branches_labelled": 0,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/python2java/minimumPushes2_1797017827190",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 10.6,
+  "status": "ok"
+}

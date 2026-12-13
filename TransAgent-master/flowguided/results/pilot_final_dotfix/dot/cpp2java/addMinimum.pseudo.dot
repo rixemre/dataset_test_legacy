@@ -1,0 +1,19 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int addMinimum(string word) \{"];
+  BLOCK_1 [shape=box, label="int n = word.size();\nvector\<int\> d(n + 1);"];
+  BLOCK_2 [shape=diamond, label="for (int i = 1; i \<= n; i++) \{"];
+  BLOCK_3 [shape=box, label="d[i] = d[i - 1] + 2;"];
+  BLOCK_4 [shape=diamond, label="if (i \> 1 && word[i - 1] \> word[i - 2]) \{"];
+  BLOCK_5 [shape=box, label="d[i] = d[i - 1] - 1;"];
+  BLOCK_6 [shape=box, label="return d[n];"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> BLOCK_2;
+  BLOCK_6 -> END;
+}

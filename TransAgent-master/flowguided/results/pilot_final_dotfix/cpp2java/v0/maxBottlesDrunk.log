@@ -1,0 +1,92 @@
+# cpp2java v0 maxBottlesDrunk: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int maxBottlesDrunk(int numBottles, int numExchange) {
+        int ans = numBottles; 
+        while (numBottles >= numExchange) { 
+            ans++; 
+            numBottles += 1 - numExchange++;
+        }
+        return ans;
+    }
+
+Given the Test Cases:
+input1: numBottles=0, numExchange=0
+output1: 2
+
+input2: numBottles=10, numExchange=3
+output2: 13
+
+input3: numBottles=15, numExchange=5
+output3: 17
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``maxBottlesDrunk`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.lang.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(maxBottlesDrunk(0, 0)); // 2
+        System.out.println(maxBottlesDrunk(10, 3)); // 13
+        System.out.println(maxBottlesDrunk(15, 5)); // 17
+    }
+
+    static int maxBottlesDrunk(int numBottles, int numExchange) {
+        int ans = numBottles; 
+        while (numBottles >= numExchange) { 
+            ans++; 
+            numBottles += 1 - numExchange++;
+        }
+        return ans;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int maxBottlesDrunk(int numBottles, int numExchange) {
+        int ans = numBottles; 
+        while (numBottles >= numExchange) { 
+            ans++; 
+            numBottles += 1 - numExchange++;
+        }
+        return ans;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":13}
+--------
+Expect_output:{"FINAL":17}
+--------
+Expect_output:{"FINAL":22}
+--------
+Expect_output:{"FINAL":1}

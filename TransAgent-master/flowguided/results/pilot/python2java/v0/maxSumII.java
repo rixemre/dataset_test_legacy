@@ -1,0 +1,42 @@
+import java.util.*;
+    static int[] maxSumII(int n, int[] arr, int[] brr) {
+        int[] ans = new int[n];
+        int ma = 0;
+        Arrays.fill(ans, 0);
+        int[] v = new int[n];
+        Arrays.fill(v, 0);
+        int[][] vp = new int[n][2];
+        for (int i = 0; i < n; i++) {
+            Arrays.fill(vp[i], 0);
+        }
+        int[] fans = new int[n];
+        for (int i = 0; i < n; i++) {
+            int b = brr[i] - 1;
+            int temp = arr[b];
+            int left = b;
+            int right = b;
+            if (b - 1 >= 0 && v[b - 1] != 0) {
+                temp += ans[b - 1];
+                left = Math.min(left, vp[b - 1][0]);
+            }
+            if (b + 1 < n && v[b + 1] != 0) {
+                temp += ans[b + 1];
+                right = Math.max(right, vp[b + 1][1]);
+            }
+            v[b] = arr[b];
+            ans[left] = temp;
+            ans[right] = temp;
+            vp[left][0] = left;
+            vp[left][1] = right;
+            vp[right][0] = left;
+            vp[right][1] = right;
+            ma = Math.max(temp, ma);
+            fans[i] = ma;
+        }
+        for (int i = 0; i < n / 2; i++) {
+            int temp = fans[i];
+            fans[i] = fans[n - i - 1];
+            fans[n - i - 1] = temp;
+        }
+        return fans;
+    }

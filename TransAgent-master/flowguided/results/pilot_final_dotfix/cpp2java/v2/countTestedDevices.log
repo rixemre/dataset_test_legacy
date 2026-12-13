@@ -1,0 +1,184 @@
+# cpp2java v2 countTestedDevices: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int countTestedDevices(vector<int>& batteryPercentages) {
+        int n = batteryPercentages.size();
+        int need = 0;
+        for (int i = 0; i < n; i++) {
+            if (batteryPercentages[i] > 0) {
+                need++;
+                for (int j = i + 1; j < n; j++) {
+                    batteryPercentages[j] = max(batteryPercentages[j] - 1, 0);
+                }
+            }
+        }
+        return need;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int countTestedDevices(vector\<int\>& batteryPercentages) \{"];
+  BLOCK_1 [shape=box, label="int n = batteryPercentages.size();\nint need = 0;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i \< n; i++) \{"];
+  BLOCK_3 [shape=diamond, label="if (batteryPercentages[i] \> 0) \{"];
+  BLOCK_4 [shape=box, label="need++;"];
+  BLOCK_5 [shape=diamond, label="for (int j = i + 1; j \< n; j++) \{"];
+  BLOCK_6 [shape=box, label="batteryPercentages[j] = max(batteryPercentages[j] - 1, 0);"];
+  BLOCK_7 [shape=box, label="return need;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_7 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_2 [label="no"];
+  BLOCK_6 -> BLOCK_5;
+  BLOCK_7 -> END;
+}
+```
+
+Given the Test Cases:
+input1: batteryPercentages={100, 90, 80, 70, 60, 50}
+output1: 6
+
+input2: batteryPercentages={0, 0, 0, 0, 0, 0}
+output2: 0
+
+input3: batteryPercentages={100, 100, 100, 100, 100, 100}
+output3: 6
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``countTestedDevices`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.ArrayList;
+import java.util.Collections;
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<Integer> batteryPercentages1 = new ArrayList<>();
+        Collections.addAll(batteryPercentages1, 100, 90, 80, 70, 60, 50);
+        System.out.println(countTestedDevices(batteryPercentages1));  // 6
+
+        ArrayList<Integer> batteryPercentages2 = new ArrayList<>();
+        Collections.addAll(batteryPercentages2, 0, 0, 0, 0, 0, 0);
+        System.out.println(countTestedDevices(batteryPercentages2));  // 0
+
+        ArrayList<Integer> batteryPercentages3 = new ArrayList<>();
+        Collections.addAll(batteryPercentages3, 100, 100, 100, 100, 100, 100);
+        System.out.println(countTestedDevices(batteryPercentages3));  // 6
+    }
+
+    // BLOCK_0
+    static int countTestedDevices(ArrayList<Integer> batteryPercentages) {
+        // BLOCK_1
+        int n = batteryPercentages.size();
+        int need = 0;
+
+        // BLOCK_2
+        for (int i = 0; i < n; i++) {
+            // BLOCK_3
+            if (batteryPercentages.get(i) > 0) {
+                // BLOCK_4
+                need++;
+
+                // BLOCK_5
+                for (int j = i + 1; j < n; j++) {
+                    // BLOCK_6
+                    int newValue = Math.max(batteryPercentages.get(j) - 1, 0);
+                    batteryPercentages.set(j, newValue);
+                }
+            }
+        }
+
+        // BLOCK_7
+        return need;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int countTestedDevices(ArrayList<Integer> batteryPercentages) {
+        
+        int n = batteryPercentages.size();
+        int need = 0;
+
+        
+        for (int i = 0; i < n; i++) {
+            
+            if (batteryPercentages.get(i) > 0) {
+                
+                need++;
+
+                
+                for (int j = i + 1; j < n; j++) {
+                    
+                    int newValue = Math.max(batteryPercentages.get(j) - 1, 0);
+                    batteryPercentages.set(j, newValue);
+                }
+            }
+        }
+
+        
+        return need;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to ArrayList<Integer>
+--- marked function ---
+     static int countTestedDevices(ArrayList<Integer> batteryPercentages) { // <Buggy Line>
+         int n = batteryPercentages.size();
+         int need = 0;
+         for (int i = 0; i < n; i++) {
+             if (batteryPercentages.get(i) > 0) {
+                 need++;
+                 for (int j = i + 1; j < n; j++) {
+                     int newValue = Math.max(batteryPercentages.get(j) - 1, 0);
+                     batteryPercentages.set(j, newValue);
+                 }
+             }
+         }
+         return need;
+     }

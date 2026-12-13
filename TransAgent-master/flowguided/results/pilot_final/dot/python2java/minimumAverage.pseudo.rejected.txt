@@ -1,0 +1,11 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `minimumAverage` with parameter `nums` (a list of integers) and return type `float`"];
+  BLOCK_1 [shape=box, label="Sort the list `nums` in ascending order"];
+  BLOCK_2 [shape=box, label="Calculate the average of the minimum sum of each pair of elements from the start and end of the list"];
+  BLOCK_3 [shape=box, label="Return the calculated average"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> END;
+}

@@ -1,0 +1,123 @@
+# python2java v0 maximumSum: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def maximumSum( nums: List[int]) -> int:
+        d = defaultdict(int)
+        res = -1
+        for i in nums:
+            digitsSum = sum(int(c) for c in str(i))
+            if digitsSum in d:
+                res = max(res, d[digitsSum] + i)
+                d[digitsSum] = max(d[digitsSum], i)
+            else:
+                d[digitsSum] = i
+        return res
+
+Given the Test Cases:
+input1: nums=[1, 2, 3, 4, 5]
+output1: -1
+
+input2: nums=[12, 21, 33, 24]
+output2: 57
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``maximumSum`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.HashMap;
+import java.util.List;
+
+public class Main {
+    public static int maximumSum(List<Integer> nums) {
+        HashMap<Integer, Integer> d = new HashMap<>();
+        int res = -1;
+        for (int i : nums) {
+            int digitsSum = sumOfDigits(i);
+            if (d.containsKey(digitsSum)) {
+                res = Math.max(res, d.get(digitsSum) + i);
+                d.put(digitsSum, Math.max(d.get(digitsSum), i) : i);
+            } else {
+                d.put(digitsSum, i);
+            }
+        }
+        return res;
+    }
+
+    private static int sumOfDigits(int num) {
+        int sum = 0;
+        while (num != 0) {
+            sum += num % 10;
+            num = num / 10;
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        // Test case 1
+        List<Integer> nums1 = Arrays.asList(1, 2, 3, 4, 5);
+        System.out.println(maximumSum(nums1));  // Output: -1
+
+        // Test case 2
+        List<Integer> nums2 = Arrays.asList(12, 21, 33, 24);
+        System.out.println(maximumSum(nums2));  // Output: 57
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    public static int maximumSum(List<Integer> nums) {
+        HashMap<Integer, Integer> d = new HashMap<>();
+        int res = -1;
+        for (int i : nums) {
+            int digitsSum = sumOfDigits(i);
+            if (d.containsKey(digitsSum)) {
+                res = Math.max(res, d.get(digitsSum) + i);
+                d.put(digitsSum, Math.max(d.get(digitsSum), i) : i);
+            } else {
+                d.put(digitsSum, i);
+            }
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+errors=3
+ ')' expected
+--- marked function ---
+     public static int maximumSum(List<Integer> nums) {
+         HashMap<Integer, Integer> d = new HashMap<>();
+         int res = -1;
+         for (int i : nums) {
+             int digitsSum = sumOfDigits(i);
+             if (d.containsKey(digitsSum)) {
+                 res = Math.max(res, d.get(digitsSum) + i);
+                 d.put(digitsSum, Math.max(d.get(digitsSum), i) : i); // <Buggy Line>
+             } else {
+                 d.put(digitsSum, i);
+             }
+         }
+         return res;
+     }

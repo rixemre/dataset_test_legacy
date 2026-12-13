@@ -1,0 +1,24 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+    public static int minimumDistance(List<List<Integer>> points) {
+        List<Integer> sx = new ArrayList<>();
+        List<Integer> sy = new ArrayList<>();
+        for (List<Integer> p : points) {
+            sx.add(p.get(0) - p.get(1));
+            sy.add(p.get(0) + p.get(1));
+        }
+        Collections.sort(sx);
+        Collections.sort(sy);
+        int res = Integer.MAX_VALUE;
+        for (List<Integer> p : points) {
+            sx.remove(Integer.valueOf(p.get(0) - p.get(1)));
+            sy.remove(Integer.valueOf(p.get(0) + p.get(1)));
+            res = Math.min(res, Math.max(sx.get(sx.size() - 1) - sx.get(0), sy.get(sy.size() - 1) - sy.get(0)));
+            sx.add(p.get(0) - p.get(1));
+            sy.add(p.get(0) + p.get(1));
+            Collections.sort(sx);
+            Collections.sort(sy);
+        }
+        return res;
+    }

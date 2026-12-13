@@ -1,0 +1,18 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `satisfiesConditions` with parameter `grid` (a 2D list of integers) and return type `bool`"];
+  BLOCK_1 [shape=diamond, label="Iterate through each index `i` and value `row` of `grid`"];
+  BLOCK_2 [shape=diamond, label="Iterate through each index `j` and value `x` of `row`"];
+  BLOCK_3 [shape=diamond, label="Check if `j` is not the first element and `x` is equal to the previous element in the row (`row[j - 1]`) or if `i` is not the first element and `x` is not equal to the previous row's `j`th element (`grid[i - 1][j]`)"];
+  BLOCK_4 [shape=box, label="Return `False`"];
+  BLOCK_5 [shape=box, label="Return `True`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2 [label="yes"];
+  BLOCK_1 -> BLOCK_5 [label="no"];
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_1 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> END;
+  BLOCK_5 -> END;
+}

@@ -1,0 +1,175 @@
+# cpp2java v1 sumOfEncryptedInt: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int f_gold ( int x ) \{"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) );"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int sumOfEncryptedInt(vector<int> &nums) {
+        int ans = 0;
+        for (int x: nums) {
+            int mx = 0, base = 0;
+            for (; x; x /= 10) {
+                mx = max(mx, x % 10);
+                base = base * 10 + 1;
+            }
+            ans += mx * base;
+        }
+        return ans;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int sumOfEncryptedInt(vector\<int\> &nums) \{"];
+  BLOCK_1 [shape=box, label="int ans = 0;"];
+  LOOP_7 [shape=diamond, label="for (int x: nums) \{"];
+  BLOCK_2 [shape=box, label="int mx = 0, base = 0;"];
+  BLOCK_3 [shape=diamond, label="for (; x; x /= 10) \{"];
+  BLOCK_4 [shape=box, label="mx = max(mx, x % 10);\nbase = base * 10 + 1;"];
+  BLOCK_5 [shape=box, label="ans += mx * base;"];
+  BLOCK_6 [shape=box, label="return ans;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> LOOP_7;
+  LOOP_7 -> BLOCK_2 [label="yes"];
+  LOOP_7 -> BLOCK_6 [label="no"];
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_5 -> LOOP_7;
+  BLOCK_6 -> END;
+}
+```
+
+Given the Test Cases:
+input1: nums={0}
+output1: 0
+
+input2: nums={1, 2, 3, 4, 5}
+output2: 15
+
+input3: nums={-1, -2, -3, -4, -5}
+output3: 0
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``sumOfEncryptedInt`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Vector;
+
+public class Main {
+    public static void main(String[] args) {
+        Vector<Integer> nums = new Vector<>();
+        nums.add(0);
+        System.out.println(sumOfEncryptedInt(nums));  // output: 0
+
+        nums.clear();
+        nums.add(1);
+        nums.add(2);
+        nums.add(3);
+        nums.add(4);
+        nums.add(5);
+        System.out.println(sumOfEncryptedInt(nums));  // output: 15
+
+        nums.clear();
+        nums.add(-1);
+        nums.add(-2);
+        nums.add(-3);
+        nums.add(-4);
+        nums.add(-5);
+        System.out.println(sumOfEncryptedInt(nums));  // output: 0
+    }
+
+    // BLOCK_0
+    static int sumOfEncryptedInt(Vector<Integer> nums) {
+        int ans = 0;
+        // BLOCK_1
+        for (int x: nums) {
+            int mx = 0, base = 0;
+            // BLOCK_2
+            for (; x != 0; x /= 10) {
+                // BLOCK_3
+                mx = Math.max(mx, x % 10);
+                // BLOCK_4
+                base = base * 10 + 1;
+            }
+            // BLOCK_5
+            ans += mx * base;
+        }
+        // BLOCK_6
+        return ans;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int sumOfEncryptedInt(Vector<Integer> nums) {
+        int ans = 0;
+        
+        for (int x: nums) {
+            int mx = 0, base = 0;
+            
+            for (; x != 0; x /= 10) {
+                
+                mx = Math.max(mx, x % 10);
+                
+                base = base * 10 + 1;
+            }
+            
+            ans += mx * base;
+        }
+        
+        return ans;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to Vector<Integer>
+--- marked function ---
+     static int sumOfEncryptedInt(Vector<Integer> nums) { // <Buggy Line>
+         int ans = 0;
+         for (int x: nums) {
+             int mx = 0, base = 0;
+             for (; x != 0; x /= 10) {
+                 mx = Math.max(mx, x % 10);
+                 base = base * 10 + 1;
+             }
+             ans += mx * base;
+         }
+         return ans;
+     }

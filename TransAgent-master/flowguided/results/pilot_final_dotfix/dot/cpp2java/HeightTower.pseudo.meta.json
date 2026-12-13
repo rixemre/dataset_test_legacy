@@ -1,0 +1,16 @@
+{
+  "task_id": "HeightTower",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 126.2,
+      "prompt_tokens": 2120,
+      "output_tokens": 540,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 126.2
+}

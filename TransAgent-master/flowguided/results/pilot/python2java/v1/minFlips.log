@@ -1,0 +1,196 @@
+# python2java v1 minFlips: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def minFlips( grid: List[List[int]]) -> int:
+        diff_row = 0
+        for row in grid:
+            for j in range(len(row) // 2):
+                if row[j] != row[-1 - j]:
+                    diff_row += 1
+        diff_col = 0
+        for col in zip(*grid):
+            for i in range(len(grid) // 2):
+                if col[i] != col[-1 - i]:
+                    diff_col += 1
+        return min(diff_row, diff_col)
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minFlips( grid: List[List[int]]) -\> int:"];
+  BLOCK_1 [shape=box, label="diff_row = 0"];
+  BLOCK_2 [shape=diamond, label="for row in grid:"];
+  BLOCK_3 [shape=diamond, label="for j in range(len(row) // 2):"];
+  BLOCK_4 [shape=diamond, label="if row[j] != row[-1 - j]:"];
+  BLOCK_5 [shape=box, label="diff_row += 1"];
+  BLOCK_6 [shape=box, label="diff_col = 0"];
+  BLOCK_7 [shape=diamond, label="for col in zip(*grid):"];
+  BLOCK_8 [shape=diamond, label="for i in range(len(grid) // 2):"];
+  BLOCK_9 [shape=diamond, label="if col[i] != col[-1 - i]:"];
+  BLOCK_10 [shape=box, label="diff_col += 1"];
+  BLOCK_11 [shape=box, label="return min(diff_row, diff_col)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_3 [label="no"];
+  BLOCK_5 -> BLOCK_3;
+  BLOCK_6 -> BLOCK_7;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_11 [label="no"];
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_7 [label="no"];
+  BLOCK_9 -> BLOCK_10 [label="yes"];
+  BLOCK_9 -> BLOCK_8 [label="no"];
+  BLOCK_10 -> BLOCK_8;
+  BLOCK_11 -> END;
+}
+```
+
+Given the Test Cases:
+input1: grid=[[0, 0], [0, 0]]
+output1: 0
+
+input2: grid=[[1, 0], [0, 1]]
+output2: 2
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``minFlips`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<List<Integer>> grid1 = List.of(List.of(0, 0), List.of(0, 0));
+        List<List<Integer>> grid2 = List.of(List.of(1, 0), List.of(0, 1));
+        System.out.println(minFlips(grid1));  // 0
+        System.out.println(minFlips(grid2));  // 2
+    }
+
+    // BLOCK_0
+    static int minFlips(List<List<Integer>> grid) {
+        int diff_row = 0;
+        // BLOCK_1
+        for (List<Integer> row : grid) {
+            // BLOCK_2
+            for (int j = 0; j < row.size() / 2; j++) {
+                // BLOCK_3
+                if (!row.get(j).equals(row.get(row.size() - 1 - j))) {
+                    // BLOCK_4
+                    diff_row++;
+                }
+            }
+        }
+
+        int diff_col = 0;
+        // BLOCK_5
+        for (List<Integer> col : grid.stream().map(i -> i.get(0)).toList()) {
+            // BLOCK_6
+            for (int i = 0; i < grid.size() / 2; i++) {
+                // BLOCK_7
+                if (!col.equals(grid.get(grid.size() - 1 - i).get(0))) {
+                    // BLOCK_8
+                    diff_col++;
+               }
+                }
+            }
+        }
+
+        // BLOCK_9
+        return Math.min(diff_row, diff_col);
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int minFlips(List<List<Integer>> grid) {
+        int diff_row = 0;
+        
+        for (List<Integer> row : grid) {
+            
+            for (int j = 0; j < row.size() / 2; j++) {
+                
+                if (!row.get(j).equals(row.get(row.size() - 1 - j))) {
+                    
+                    diff_row++;
+                }
+            }
+        }
+
+        int diff_col = 0;
+        
+        for (List<Integer> col : grid.stream().map(i -> i.get(0)).toList()) {
+            
+            for (int i = 0; i < grid.size() / 2; i++) {
+                
+                if (!col.equals(grid.get(grid.size() - 1 - i).get(0))) {
+                    
+                    diff_col++;
+               }
+                }
+            }
+        }
+
+===== EVALUATION =====
+errors=11
+ incompatible types: Integer cannot be converted to List<Integer>
+--- marked function ---
+     static int minFlips(List<List<Integer>> grid) {
+         int diff_row = 0;
+         for (List<Integer> row : grid) {
+             for (int j = 0; j < row.size() / 2; j++) {
+                 if (!row.get(j).equals(row.get(row.size() - 1 - j))) {
+                     diff_row++;
+                 }
+             }
+         }
+         int diff_col = 0;
+         for (List<Integer> col : grid.stream().map(i -> i.get(0)).toList()) { // <Buggy Line>
+             for (int i = 0; i < grid.size() / 2; i++) {
+                 if (!col.equals(grid.get(grid.size() - 1 - i).get(0))) {
+                     diff_col++;
+                }
+                 }
+             }
+         }

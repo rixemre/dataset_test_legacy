@@ -1,0 +1,16 @@
+{
+  "task_id": "winningPlayerCount",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 123.7,
+      "prompt_tokens": 1951,
+      "output_tokens": 505,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 123.7
+}

@@ -1,0 +1,230 @@
+# cpp2java v2 possibleToStamp: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+bool possibleToStamp(vector<vector<int>>& grid, int stampHeight, int stampWidth) {
+        int m = grid.size(), n = grid[0].size();
+        vector<vector<int>> sum(m + 2, vector<int>(n + 2, 0));
+        vector<vector<int>> diff(m + 2, vector<int>(n + 2, 0));
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                sum[i][j] = sum[i - 1][j] + sum[i][j - 1] - sum[i - 1][j - 1] + grid[i - 1][j - 1];
+            }
+        }
+        for (int i = 1; i + stampHeight - 1 <= m; i++) {
+            for (int j = 1; j + stampWidth - 1 <= n; j++) {
+                int x = i + stampHeight - 1;
+                int y = j + stampWidth - 1;
+                if (sum[x][y] - sum[x][j - 1] - sum[i - 1][y] + sum[i - 1][j - 1] == 0) {
+                    diff[i][j]++;
+                    diff[i][y + 1]--;
+                    diff[x + 1][j]--;
+                    diff[x + 1][y + 1]++;
+                }
+            }
+        }
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                diff[i][j] += diff[i - 1][j] + diff[i][j - 1] - diff[i - 1][j - 1];
+                if (diff[i][j] == 0 && grid[i - 1][j - 1] == 0) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="bool possibleToStamp(vector\<vector\<int\>\>& grid, int stampHeight, int stampWidth) \{"];
+  BLOCK_1 [shape=box, label="Initialize `m` to the number of rows in `grid`, `n` to the number of columns in `grid`; create `sum` and `diff` as 2D vectors of size `m + 2` and `n + 2`, filled with 0s"];
+  BLOCK_2 [shape=diamond, label="Iterate `i` from 1 to `m`"];
+  BLOCK_3 [shape=diamond, label="Iterate `j` from 1 to `n`"];
+  BLOCK_4 [shape=box, label="Update `sum[i][j]` as the sum of `sum[i - 1][j]`, `sum[i][j - 1]`, `sum[i - 1][j - 1]` and `grid[i - 1][j - 1]`"];
+  BLOCK_5 [shape=diamond, label="Iterate `i` from 1 to `m - stampHeight + 1`"];
+  BLOCK_6 [shape=diamond, label="Iterate `j` from 1 to `n - stampWidth + 1`"];
+  BLOCK_7 [shape=box, label="Set `x` to `i + stampHeight - 1` and `y` to `j + stampWidth - 1`"];
+  BLOCK_8 [shape=diamond, label="Check if the sum of the submatrix from `(i, j)` to `(x, y)` in `sum` equals 0"];
+  BLOCK_9 [shape=box, label="If yes, increment `diff[i][j]`, decrement `diff[i][y + 1]`, decrement `diff[x + 1][j]` and increment `diff[x + 1][y + 1]`"];
+  BLOCK_10 [shape=diamond, label="Iterate `i` from 1 to `m`"];
+  BLOCK_11 [shape=diamond, label="Iterate `j` from 1 to `n`"];
+  BLOCK_12 [shape=box, label="Update `diff[i][j]` as the sum of `diff[i - 1][j]`, `diff[i][j - 1]`, `diff[i - 1][j - 1]`"];
+  BLOCK_13 [shape=diamond, label="Check if `diff[i][j]` equals 0 and `grid[i - 1][j - 1]` equals 0"];
+  BLOCK_14 [shape=box, label="If yes, return false"];
+  BLOCK_15 [shape=box, label="Return true"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_10 [label="no"];
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_5 [label="no"];
+  BLOCK_7 -> BLOCK_8;
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_6 [label="no"];
+  BLOCK_9 -> BLOCK_6;
+  BLOCK_10 -> BLOCK_11 [label="yes"];
+  BLOCK_10 -> BLOCK_15 [label="no"];
+  BLOCK_11 -> BLOCK_12 [label="yes"];
+  BLOCK_11 -> BLOCK_10 [label="no"];
+  BLOCK_12 -> BLOCK_13;
+  BLOCK_13 -> BLOCK_14 [label="yes"];
+  BLOCK_13 -> BLOCK_11 [label="no"];
+  BLOCK_14 -> END;
+  BLOCK_15 -> END;
+}
+```
+
+Given the Test Cases:
+input1: grid={{0}}, stampHeight=1, stampWidth=1
+output1: true
+
+input2: grid={{1}}, stampHeight=1, stampWidth=1
+output2: true
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``possibleToStamp`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[][] grid = {{0}};
+        int stampHeight = 1, stampWidth = 1;
+        System.out.println(possibleToStamp(grid, stampHeight, stampWidth));
+    }
+
+    static boolean possibleToStamp(int[][] grid, int stampHeight, int stampWidth) {
+        int m = grid.length, n = grid[0].length;
+        int[][] sum = new int[m + 2][n + 2];
+        int[][] diff = new int[m + 2][n + 2];
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                // BLOCK_4
+                sum[i][j] = sum[i - 1][j] + sum[i][j - 1] - sum[i - 1][j - 1] + grid[i - 1][j - 1];
+            }
+        }
+        for (int i = 1; i + stampHeight - 1 <= m; i++) {
+            for (int j = 1; j + stampWidth - 1 <= n; j++) {
+                int x = i + stampHeight - 1;
+                int y = j + stampWidth - 1;
+                // BLOCK_8
+                if (sum[x][y] - sum[x][j - 1] - sum[i - 1][y] + sum[i - 1][j - 1] == 0) {
+                    // BLOCK_9
+                    diff[i][j]++;
+                    diff[i][y + 1]--;
+                    diff[x + 1][j]--;
+                    diff[x + 1][y + 1]++;
+                }
+            }
+        }
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                // BLOCK_12
+                diff[i][j] += diff[i - 1][j] + diff[i][j - 1] - diff[i - 1][j - 1];
+                // BLOCK_13
+                if (diff[i][j] == 0 && grid[i - 1][j - 1] == 0) {
+                    return false;
+                }
+            }
+        }
+        // BLOCK_15
+        return true;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static boolean possibleToStamp(int[][] grid, int stampHeight, int stampWidth) {
+        int m = grid.length, n = grid[0].length;
+        int[][] sum = new int[m + 2][n + 2];
+        int[][] diff = new int[m + 2][n + 2];
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                
+                sum[i][j] = sum[i - 1][j] + sum[i][j - 1] - sum[i - 1][j - 1] + grid[i - 1][j - 1];
+            }
+        }
+        for (int i = 1; i + stampHeight - 1 <= m; i++) {
+            for (int j = 1; j + stampWidth - 1 <= n; j++) {
+                int x = i + stampHeight - 1;
+                int y = j + stampWidth - 1;
+                
+                if (sum[x][y] - sum[x][j - 1] - sum[i - 1][y] + sum[i - 1][j - 1] == 0) {
+                    
+                    diff[i][j]++;
+                    diff[i][y + 1]--;
+                    diff[x + 1][j]--;
+                    diff[x + 1][y + 1]++;
+                }
+            }
+        }
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                
+                diff[i][j] += diff[i - 1][j] + diff[i][j - 1] - diff[i - 1][j - 1];
+                
+                if (diff[i][j] == 0 && grid[i - 1][j - 1] == 0) {
+                    return false;
+                }
+            }
+        }
+        
+        return true;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":true}
+--------
+Expect_output:{"FINAL":true}
+--------
+Expect_output:{"FINAL":true}
+--------
+Expect_output:{"FINAL":true}
+--------
+Expect_output:{"FINAL":false}

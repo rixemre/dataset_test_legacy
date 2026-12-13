@@ -1,0 +1,18 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minimumDistance( points: List[List[int]]) -\> int:"];
+  BLOCK_1 [shape=box, label="sx = SortedList(p[0] - p[1] for p in points)"];
+  BLOCK_2 [shape=box, label="sy = SortedList(p[0] + p[1] for p in points)"];
+  BLOCK_3 [shape=box, label="res = float('inf')"];
+  BLOCK_4 [shape=diamond, label="for p in points:"];
+  BLOCK_5 [shape=box, label="sx.remove(p[0] - p[1])\nsy.remove(p[0] + p[1])\nres = min(res, max(sx[-1] - sx[0], sy[-1] - sy[0]))\nsx.add(p[0] - p[1])\nsy.add(p[0] + p[1])"];
+  BLOCK_6 [shape=box, label="return res"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_4;
+  BLOCK_6 -> END;
+}

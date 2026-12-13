@@ -1,0 +1,16 @@
+{
+  "task_id": "candyShop",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 459.6,
+      "prompt_tokens": 2165,
+      "output_tokens": 653,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 459.6
+}

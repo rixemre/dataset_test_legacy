@@ -1,0 +1,131 @@
+# python2java v0 carPooling: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def carPooling( trips: List[List[int]], capacity: int) -> bool:
+        to_max = max(trip[2] for trip in trips)
+        diff = [0] * (to_max + 1)
+        for num_i, from_i, to_i in trips:
+            diff[from_i] += num_i
+            diff[to_i] -= num_i
+        count = 0
+        for i in range(to_max + 1):
+            count += diff[i]
+            if count > capacity:
+                return False
+        return True
+
+Given the Test Cases:
+input1: trips=[[2, 1, 5], [3, 2, 7]], capacity=5
+output1: False
+
+input2: trips=[[2, 1, 5], [3, 5, 7]], capacity=5
+output2: True
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``carPooling`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+
+public class Main {
+    public static boolean carPooling(List<List<Integer>> trips, int capacity) {
+        int to_max = 0;
+        for (List<Integer> trip : trips) {
+            to_max = Math.max(to_max, trip.get(2));
+        }
+
+        int[] diff = new int[to_max + 1];
+        for (List<Integer> trip : trips) {
+            int num_i = trip.get(0);
+            int from_i = trip.get(1);
+            int to_i = trip.get(2);
+            diff[from_i] += num_i;
+            diff[to_i] -= num_i;
+        }
+
+        int count = 0;
+        for (int i = 0; i <= to_max; i++) {
+            count += diff[i];
+            if (count > capacity) {
+                return false;
+           }
+        return true;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    public static boolean carPooling(List<List<Integer>> trips, int capacity) {
+        int to_max = 0;
+        for (List<Integer> trip : trips) {
+            to_max = Math.max(to_max, trip.get(2));
+        }
+
+        int[] diff = new int[to_max + 1];
+        for (List<Integer> trip : trips) {
+            int num_i = trip.get(0);
+            int from_i = trip.get(1);
+            int to_i = trip.get(2);
+            diff[from_i] += num_i;
+            diff[to_i] -= num_i;
+        }
+
+        int count = 0;
+        for (int i = 0; i <= to_max; i++) {
+            count += diff[i];
+            if (count > capacity) {
+                return false;
+           }
+        return true;
+    }
+}
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[][] cannot be converted to List<List<Integer>>
+--- marked function ---
+     public static boolean carPooling(List<List<Integer>> trips, int capacity) { // <Buggy Line>
+         int to_max = 0;
+         for (List<Integer> trip : trips) {
+             to_max = Math.max(to_max, trip.get(2));
+         }
+         int[] diff = new int[to_max + 1];
+         for (List<Integer> trip : trips) {
+             int num_i = trip.get(0);
+             int from_i = trip.get(1);
+             int to_i = trip.get(2);
+             diff[from_i] += num_i;
+             diff[to_i] -= num_i;
+         }
+         int count = 0;
+         for (int i = 0; i <= to_max; i++) {
+             count += diff[i];
+             if (count > capacity) {
+                 return false;
+            }
+         return true;
+     }
+ }

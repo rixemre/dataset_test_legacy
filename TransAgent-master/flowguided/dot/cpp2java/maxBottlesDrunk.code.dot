@@ -1,0 +1,14 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int maxBottlesDrunk(int numBottles, int numExchange) \{"];
+  BLOCK_1 [shape=box, label="int ans = numBottles;"];
+  BLOCK_2 [shape=diamond, label="while (numBottles \>= numExchange) \{"];
+  BLOCK_3 [shape=box, label="ans++;\nnumBottles += 1 - numExchange++;"];
+  BLOCK_4 [shape=box, label="return ans;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> BLOCK_2;
+  BLOCK_4 -> END;
+}

@@ -1,0 +1,86 @@
+# python2java v0 minimumAverage: wrong_output (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def minimumAverage( nums: List[int]) -> float:
+    nums.sort()
+    return min(nums[i] + nums[-1 - i] for i in range(len(nums) // 2)) / 2
+
+Given the Test Cases:
+input1: nums=[1,2,3,4,5]
+output1: 3.0
+
+input2: nums=[10,20,30,40,50]
+output2: 30.0
+
+input3: nums=[100,200,300,400,500]
+output3: 300.0
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``minimumAverage`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(minimumAverage(new int[]{1,2,3,4,5})); // 3.0
+        System.out.println(minimumAverage(new int[]{10,20,30,40,50})); // 30.0
+        System.out.println(minimumAverage(new int[]{100,200,300,400,500})); // 300.0
+    }
+
+    static double minimumAverage(int[] nums) {
+        Arrays.sort(nums);
+        int sum = 0;
+        for (int i = 0; i < nums.length / 2; i++) {
+            sum += nums[i] + nums[nums.length - 1 - i];
+        }
+        return (double) sum / 2;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static double minimumAverage(int[] nums) {
+        Arrays.sort(nums);
+        int sum = 0;
+        for (int i = 0; i < nums.length / 2; i++) {
+            sum += nums[i] + nums[nums.length - 1 - i];
+        }
+        return (double) sum / 2;
+    }
+
+===== EVALUATION =====
+STATE=LogicERROR IOF=ERROR
+--- translated program output ---
+Expect_output:{"FINAL":6.0}
+--------
+Expect_output:{"FINAL":60.0}
+--------
+Expect_output:{"FINAL":600.0}
+--------
+Expect_output:{"FINAL":2.0}
+--------
+Expect_output:{"FINAL":0.0}

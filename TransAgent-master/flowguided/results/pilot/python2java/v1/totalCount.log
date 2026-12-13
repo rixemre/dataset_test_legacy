@@ -1,0 +1,138 @@
+# python2java v1 totalCount: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def totalCount( n : int, s : str) -> int:
+    mod=10**9+7
+    ans=0
+    for i in range(n):
+        if s[i]==s[0]:
+            ans+=(n-i)
+            ans%=mod
+    return ans
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def totalCount( n : int, s : str) -\> int:"];
+  BLOCK_1 [shape=box, label="mod=10**9+7\nans=0"];
+  BLOCK_2 [shape=diamond, label="for i in range(n):"];
+  BLOCK_3 [shape=diamond, label="if s[i]==s[0]:"];
+  BLOCK_4 [shape=box, label="ans+=(n-i)\nans%=mod"];
+  BLOCK_5 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_2;
+  BLOCK_5 -> END;
+}
+```
+
+Given the Test Cases:
+input1: n=0, s=""
+output1: 0
+
+input2: n=10, s="aaaaaaaaaa"
+output2: 55
+
+input3: n=5, s="bbbbb"
+output3: 15
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``totalCount`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+// BLOCK_0
+public static int totalCount(int n, String s) {
+    // BLOCK_1
+    int mod = (int)Math.pow(10, 9) + 7;
+    int ans = 0;
+
+    // BLOCK_2
+    for (int i = 0; i < n; i++) {
+        // BLOCK_3
+        if (s.charAt(i) == s.charAt(0)) {
+            // BLOCK_4
+            ans += (n - i);
+            ans %= mod;
+       
+
+
+===== EXTRACTED CODE =====
+public static int totalCount(int n, String s) {
+    
+    int mod = (int)Math.pow(10, 9) + 7;
+    int ans = 0;
+
+    
+    for (int i = 0; i < n; i++) {
+        
+        if (s.charAt(i) == s.charAt(0)) {
+            
+            ans += (n - i);
+            ans %= mod;
+       
+
+
+===== EVALUATION =====
+errors=1
+ illegal start of expression
+--- marked function ---
+ public static int totalCount(int n, String s) {
+     int mod = (int)Math.pow(10, 9) + 7;
+     int ans = 0;
+     for (int i = 0; i < n; i++) {
+         if (s.charAt(i) == s.charAt(0)) {
+             ans += (n - i);
+             ans %= mod;
+ public static void main(String[] args) { // <Buggy Line>
+     System.out.println(totalCount(0, ""));
+ InstruPrint.put("FINAL",    totalCount(0, "")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(totalCount(10, "aaaaaaaaaa"));
+ InstruPrint.put("FINAL",    totalCount(10, "aaaaaaaaaa")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(totalCount(5, "bbbbb"));
+ InstruPrint.put("FINAL",    totalCount(5, "bbbbb")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(totalCount(3, "ccc"));
+ InstruPrint.put("FINAL",    totalCount(3, "ccc")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(totalCount(7, "aabbaac"));
+ InstruPrint.put("FINAL",    totalCount(7, "aabbaac")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+ }
+ }

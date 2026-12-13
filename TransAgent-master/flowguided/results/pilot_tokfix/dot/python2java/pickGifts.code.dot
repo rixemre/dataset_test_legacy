@@ -1,0 +1,16 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def pickGifts(gifts: List[int], k: int) -\> int:"];
+  BLOCK_1 [shape=box, label="q = [-gift for gift in gifts]"];
+  BLOCK_2 [shape=box, label="heapify(q)"];
+  BLOCK_3 [shape=diamond, label="while k:"];
+  BLOCK_4 [shape=box, label="x = heappop(q)\nheappush(q, -int(sqrt(-x)))\nk -= 1"];
+  BLOCK_5 [shape=box, label="return -sum(q)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_5 -> END;
+}

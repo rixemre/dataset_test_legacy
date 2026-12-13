@@ -1,0 +1,92 @@
+# python2java v0 scoreOfString: other (testResult=INST_ERROR)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def scoreOfString( s: str) -> int:
+    return sum(abs(x - y) for x, y in pairwise(map(ord, s)))
+
+Given the Test Cases:
+input1: s=""
+output1: 0
+
+input2: s="a"
+output2: 0
+
+input3: s="abc"
+output3: 2
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``scoreOfString`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(scoreOfString("")); // 0
+        System.out.println(scoreOfString("a")); // 0
+        System.out.println(scoreOfString("abc")); // 2
+    }
+
+    static int scoreOfString(String s) {
+        int sum = 0;
+        List<Integer> ords = new ArrayList<>();
+        for (char c : s.toCharArray()) {
+            ords.add((int) c);
+        }
+        for (int i = 0; i < ords.size() - 1; i++) {
+            sum += Math.abs(ords.get(i) - ords.get(i + 1));
+        }
+        return sum;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int scoreOfString(String s) {
+        int sum = 0;
+        List<Integer> ords = new ArrayList<>();
+        for (char c : s.toCharArray()) {
+            ords.add((int) c);
+        }
+        for (int i = 0; i < ords.size() - 1; i++) {
+            sum += Math.abs(ords.get(i) - ords.get(i + 1));
+        }
+        return sum;
+    }
+
+===== EVALUATION =====
+STATE=Others IOF=INST_ERROR
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":6}

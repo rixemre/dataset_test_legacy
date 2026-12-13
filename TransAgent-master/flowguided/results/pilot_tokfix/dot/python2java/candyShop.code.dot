@@ -1,0 +1,28 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def candyShop( n : int, candies : List[int]) -\> int:"];
+  BLOCK_1 [shape=box, label="s=set(el for el in candies)"];
+  BLOCK_2 [shape=box, label="t=Counter()\nl=0\np=0\nans=float(\"inf\")"];
+  BLOCK_3 [shape=diamond, label="for el in candies:"];
+  BLOCK_4 [shape=box, label="p+=el\nt[el]+=1"];
+  BLOCK_5 [shape=diamond, label="while len(t)==len(s):"];
+  BLOCK_6 [shape=box, label="ans=min(ans,p)\nt[candies[l]]-=1\np-=candies[l]"];
+  BLOCK_7 [shape=diamond, label="if t[candies[l]]==0:"];
+  BLOCK_8 [shape=box, label="del t[candies[l]]"];
+  BLOCK_9 [shape=box, label="l+=1"];
+  BLOCK_10 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_10 [label="no"];
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_3 [label="no"];
+  BLOCK_6 -> BLOCK_7;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_9 [label="no"];
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_5;
+  BLOCK_10 -> END;
+}

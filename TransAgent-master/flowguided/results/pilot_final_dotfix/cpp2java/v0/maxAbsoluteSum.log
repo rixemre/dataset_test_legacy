@@ -1,0 +1,110 @@
+# cpp2java v0 maxAbsoluteSum: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+int maxAbsoluteSum(vector<int>& nums) {
+        int positiveMax = 0, negativeMin = 0;
+        int positiveSum = 0, negativeSum = 0;
+        for (int num : nums) {
+            positiveSum += num;
+            positiveMax = max(positiveMax, positiveSum);
+            positiveSum = max(0, positiveSum);
+            negativeSum += num;
+            negativeMin = min(negativeMin, negativeSum);
+            negativeSum = min(0, negativeSum);
+        }
+        return max(positiveMax, -negativeMin);
+    }
+
+Given the Test Cases:
+input1: nums=[1, 2, 3, 4, 5]
+output1: 15
+
+input2: nums=[-1, -2, -3, -4, -5]
+output2: 15
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``maxAbsoluteSum`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> nums1 = Arrays.asList(1, 2, 3, 4, 5);
+        List<Integer> nums2 = Arrays.asList(-1, -2, -3, -4, -5);
+        System.out.println(maxAbsoluteSum(nums1)); // Expected output: 15
+        System.out.println(maxAbsoluteSum(nums2)); // Expected output: 15
+    }
+
+    static int maxAbsoluteSum(List<Integer> nums) {
+        int positiveMax = 0, negativeMin = 0;
+        int positiveSum = 0, negativeSum = 0;
+        for (int num : nums) {
+            positiveSum += num;
+            positiveMax = Math.max(positiveMax, positiveSum);
+            positiveSum = Math.max(0, positiveSum);
+            negativeSum += num;
+            negativeMin = Math.min(negativeMin, negativeSum);
+            negativeSum = Math.min(0, negativeSum);
+        }
+        return Math.max(positiveMax, -negativeMin);
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int maxAbsoluteSum(List<Integer> nums) {
+        int positiveMax = 0, negativeMin = 0;
+        int positiveSum = 0, negativeSum = 0;
+        for (int num : nums) {
+            positiveSum += num;
+            positiveMax = Math.max(positiveMax, positiveSum);
+            positiveSum = Math.max(0, positiveSum);
+            negativeSum += num;
+            negativeMin = Math.min(negativeMin, negativeSum);
+            negativeSum = Math.min(0, negativeSum);
+        }
+        return Math.max(positiveMax, -negativeMin);
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to List<Integer>
+--- marked function ---
+     static int maxAbsoluteSum(List<Integer> nums) { // <Buggy Line>
+         int positiveMax = 0, negativeMin = 0;
+         int positiveSum = 0, negativeSum = 0;
+         for (int num : nums) {
+             positiveSum += num;
+             positiveMax = Math.max(positiveMax, positiveSum);
+             positiveSum = Math.max(0, positiveSum);
+             negativeSum += num;
+             negativeMin = Math.min(negativeMin, negativeSum);
+             negativeSum = Math.min(0, negativeSum);
+         }
+         return Math.max(positiveMax, -negativeMin);
+     }

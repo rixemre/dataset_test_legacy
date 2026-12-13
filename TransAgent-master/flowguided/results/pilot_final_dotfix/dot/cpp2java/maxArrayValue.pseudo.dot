@@ -1,0 +1,14 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `maxArrayValue` returning a 64-bit integer (`long long`), with parameter `nums` (a vector of integers, passed by reference, so the caller's vector is changed)"];
+  BLOCK_1 [shape=box, label="Set `sum` to the last element of `nums`"];
+  BLOCK_2 [shape=diamond, label="Iterate index `i` from the second last index of `nums` to 0, decreasing `i` by 1"];
+  BLOCK_3 [shape=box, label="If `nums[i]` is less than or equal to `sum`, add `nums[i]` to `sum`; otherwise, keep `sum` as is"];
+  BLOCK_4 [shape=box, label="Return `sum`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> BLOCK_2;
+  BLOCK_4 -> END;
+}

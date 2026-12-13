@@ -1,0 +1,16 @@
+{
+  "task_id": "numberOfSubstrings",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 360.4,
+      "prompt_tokens": 2252,
+      "output_tokens": 838,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 360.4
+}

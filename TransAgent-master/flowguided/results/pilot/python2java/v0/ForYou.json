@@ -1,0 +1,23 @@
+{
+  "direction": "python2java",
+  "variant": "v0",
+  "task_id": "ForYou",
+  "source_Lan": "python###ForYou.py",
+  "pass": true,
+  "error_type": "pass",
+  "testResult": 1,
+  "compileResult": 1,
+  "state": "Correct",
+  "iof": "",
+  "prompt_tokens": 674,
+  "output_tokens": 434,
+  "seconds": 937.1,
+  "done_reason": "stop",
+  "prompt_chars": 1550,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "block_compliance": null,
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-12 05:20:04"
+}

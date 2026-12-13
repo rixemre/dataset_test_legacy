@@ -1,0 +1,18 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `maxAbsoluteSum` returning an integer, with parameters `nums` (a vector of integers, passed by reference, so the caller's vector is changed)"];
+  BLOCK_1 [shape=box, label="Initialize `positiveMax` to 0, `negativeMin` to 0;\nInitialize `positiveSum` to 0, `negativeSum` to 0"];
+  LOOP_11 [shape=diamond, label="Iterate `num` in `nums`"];
+  BLOCK_2 [shape=box, label="Add `num` to `positiveSum`"];
+  BLOCK_3 [shape=box, label="Update `positiveMax` to the maximum of `positiveMax` and `positiveSum`;\nUpdate `positiveSum` to the maximum of 0 and `positiveSum`;\nAdd `num` to `negativeSum`;\nUpdate `negativeMin` to the minimum of `negativeMin` and `negativeSum`"];
+  BLOCK_4 [shape=box, label="Update `negativeSum` to the minimum of 0 and `negativeSum`"];
+  BLOCK_5 [shape=box, label="Return the maximum of `positiveMax` and `-negativeMin`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> LOOP_11;
+  LOOP_11 -> BLOCK_2 [label="yes"];
+  LOOP_11 -> BLOCK_5 [label="no"];
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> LOOP_11;
+  BLOCK_5 -> END;
+}

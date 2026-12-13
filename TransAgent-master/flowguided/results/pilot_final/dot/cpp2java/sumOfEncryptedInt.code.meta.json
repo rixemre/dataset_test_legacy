@@ -1,0 +1,29 @@
+{
+  "task_id": "sumOfEncryptedInt",
+  "blocks": 7,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "loop_nodes": [
+    "LOOP_7"
+  ],
+  "edges": 10,
+  "diamonds": 2,
+  "branches_labelled": 2,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [
+    "for (int x: nums) {"
+  ],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/cpp2java/sumOfEncryptedInt_1797083725156",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 21.2,
+  "status": "ok"
+}

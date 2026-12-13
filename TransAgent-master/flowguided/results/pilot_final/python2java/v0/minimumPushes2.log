@@ -1,0 +1,72 @@
+# python2java v0 minimumPushes2: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def minimumPushes2( word: str) -> int:
+    k, rem = divmod(len(word), 8)
+    return (k * 4 + rem) * (k + 1)
+
+Given the Test Cases:
+input1: word=""
+output1: 0
+
+input2: word="abcdefgh"
+output2: 8
+
+input3: word="abcdefghi"
+output3: 10
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``minimumPushes2`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.lang.Math;
+
+static int minimumPushes2(String word) {
+    int k = (int) Math.floor(word.length() / 8.0);
+    int rem = word.length() % 8;
+    return (k * 4 + rem) * (k + 1);
+}
+```
+
+
+===== EXTRACTED CODE =====
+static int minimumPushes2(String word) {
+    int k = (int) Math.floor(word.length() / 8.0);
+    int rem = word.length() % 8;
+    return (k * 4 + rem) * (k + 1);
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":8}
+--------
+Expect_output:{"FINAL":10}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":56}

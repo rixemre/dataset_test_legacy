@@ -1,0 +1,22 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int countTestedDevices(vector\<int\>& batteryPercentages) \{"];
+  BLOCK_1 [shape=box, label="int n = batteryPercentages.size();\nint need = 0;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i \< n; i++) \{"];
+  BLOCK_3 [shape=diamond, label="if (batteryPercentages[i] \> 0) \{"];
+  BLOCK_4 [shape=box, label="need++;"];
+  BLOCK_5 [shape=diamond, label="for (int j = i + 1; j \< n; j++) \{"];
+  BLOCK_6 [shape=box, label="batteryPercentages[j] = max(batteryPercentages[j] - 1, 0);"];
+  BLOCK_7 [shape=box, label="return need;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_7 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_2 [label="no"];
+  BLOCK_6 -> BLOCK_5;
+  BLOCK_7 -> END;
+}

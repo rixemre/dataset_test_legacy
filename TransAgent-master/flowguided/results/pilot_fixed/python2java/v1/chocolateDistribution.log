@@ -1,0 +1,167 @@
+# python2java v1 chocolateDistribution: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def chocolateDistribution( N, M, arr, brr):
+    arr.sort()
+    brr.sort()
+    ans = 0
+    i, j = 0, 0
+    while i < N and j < M:
+        if arr[i] <= brr[j]:
+            ans += 1
+            i += 1
+            j += 1
+        else:
+            j += 1
+    return ans
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def chocolateDistribution( N, M, arr, brr):"];
+  BLOCK_1 [shape=box, label="arr.sort()\nbrr.sort()\nans = 0\ni, j = 0, 0"];
+  BLOCK_2 [shape=diamond, label="while i \< N and j \< M:"];
+  BLOCK_3 [shape=diamond, label="if arr[i] \<= brr[j]:"];
+  BLOCK_4 [shape=box, label="ans += 1\ni += 1\nj += 1"];
+  BLOCK_5 [shape=box, label="j += 1"];
+  BLOCK_6 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_2;
+  BLOCK_5 -> BLOCK_2;
+  BLOCK_6 -> END;
+}
+```
+
+Given the Test Cases:
+input1: N=5, M=5, arr=[1, 2, 3, 4, 5], brr=[1, 2, 3, 4, 5]
+output1: 5
+
+input2: N=5, M=5, arr=[1, 2, 3, 4, 5], brr=[6, 7, 8, 9, 10]
+output2: 5
+
+input3: N=5, M=5, arr=[6, 7, 8, 9, 10], brr=[1, 2, 3, 4, 5]
+output3: 0
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``chocolateDistribution`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] arr1 = {1, 2, 3, 4, 5};
+        int[] brr1 = {1, 2, 3, 4, 5};
+        int[] arr2 = {1, 2, 3, 4, 5};
+        int[] brr2 = {6, 7, 8, 9, 10};
+        int[] arr3 = {6, 7, 8, 9, 10};
+        int[] brr3 = {1, 2, 3, 4, 5};
+        System.out.println(chocolateDistribution(5, 5, arr1, brr1)); // output1: 5
+        System.out.println(chocolateDistribution(5, 5, arr2, brr2)); // output2: 5
+        System.out�println(chocolateDistribution(5, 5, arr3, brr3)); // output3: 0
+    }
+
+    // BLOCK_0
+    static int chocolateDistribution(int N, int M, int[] arr, int[] brr) {
+        // BLOCK_1
+        Arrays.sort(arr);
+        Arrays.sort(brr);
+        int ans = 0;
+        int i = 0, j = 0;
+        // BLOCK_2
+        while (i < N && j < M) {
+            // BLOCK_3
+            if (arr[i] <= brr[j]) {
+                // BLOCK_4
+                ans += 1;
+                i += 1;
+                j += 1;
+            } else {
+                // BLOCK_5
+                j += 1;
+            }
+        }
+        // BLOCK_6
+        return ans;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int chocolateDistribution(int N, int M, int[] arr, int[] brr) {
+        
+        Arrays.sort(arr);
+        Arrays.sort(brr);
+        int ans = 0;
+        int i = 0, j = 0;
+        
+        while (i < N && j < M) {
+            
+            if (arr[i] <= brr[j]) {
+                
+                ans += 1;
+                i += 1;
+                j += 1;
+            } else {
+                
+                j += 1;
+            }
+        }
+        
+        return ans;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":5}
+--------
+Expect_output:{"FINAL":5}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":5}
+--------
+Expect_output:{"FINAL":2}

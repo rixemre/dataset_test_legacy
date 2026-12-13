@@ -1,0 +1,117 @@
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:134: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  blockNumber = re.findall("Block\d+:", Message_list[-1])[0]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:163: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  Error_Numbers = int(re.search(f"(\d+) error", compile_info).group(1))
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:449: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  block_number = re.findall("Block\d+:", sub_source_message_list[j-1])[0]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:456: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  block_number_source = re.findall("Block\d+:", source_blockValue)[0]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:457: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  block_number_trans = re.findall("Block\d+:", trans_blockValue)[0]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:462: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  conditionBlock_number = re.findall("Block\d+:", conditionBlock)[0]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:466: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  No_conditionBlock_number = re.findall("Block\d+:", No_conditionBlock)[0]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:472: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  source_values =  json.loads(re.split("Block\d+:",source_blockValue)[-1])
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:473: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  trans_values =  json.loads(re.split("Block\d+:",trans_blockValue)[-1])
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:552: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  blockNumber = re.findall("BLOCK\d+",line)
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:559: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  blockNumber2 = re.findall("BLOCK\d+",sourceCodeList[index])
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:580: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  blockNumber = re.findall("BLOCK\d+",line)
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:590: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  blockNumber2 = re.findall("BLOCK\d+",transCodeList[index])
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:663: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  block_number = re.findall("Block\d+:", message)[0]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:664: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  message_noBlockNumber = json.loads(re.split("Block\d+:",message)[-1])
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:680: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  python_ForCondition = re.search("for\s+\w+\s+in ",functionCode_list[var+1]) and ":" in functionCode_list[var+1] and "-END" in functionCode_list[var+2]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:784: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  if re.findall("BLOCK\d+",CODE):
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:785: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  errorBlock = re.findall("BLOCK\d+",CODE)[-1]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:815: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  re.findall("BLOCK\d+",code)
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:816: SyntaxWarning: "\d" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\d"? A raw string is also an option.
+  return re.findall("BLOCK\d+",code)[0]
+/home/uraldagistan/transagent/CodeTranslation/CodeTranslation/Compile_and_Run_testInputs.py:1149: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  if re.search(f'{var}\s*=\s*set\(', codeCont) or re.search(rf"{var}\s*=\s*SortedList", codeCont):
+
+===== java2python :: inputOutput_runCheckTestFG_Refine =====
+  0%|          | 0/8 [00:00<?, ?it/s]java###sumDigitDifferences_Test.java
+iterative_count:  0
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin`
+[ollama] 62s  in=819 out=320
+/home/uraldagistan/transagent/venv/lib/python3.14/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.
+  warn("{} is deprecated. Use {} instead.".format(old, new), FutureWarning)
+Creat floder....
+Creat floder....
+Inference: ....
+[ollama] 85s  in=648 out=255
+Creat floder....
+Creat floder....
+Creat floder....
+Creat floder....
+iterative_count:  1
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin`
+[ollama] 61s  in=819 out=320
+Creat floder....
+Creat floder....
+100%|██████████| 8/8 [03:48<00:00, 28.61s/it]100%|██████████| 8/8 [03:48<00:00, 28.61s/it]
+===== done inputOutput_runCheckTestFG_Refine in 229s =====
+
+===== java2python :: inputOutput_runCheckTestFG_Further =====
+  0%|          | 0/8 [00:00<?, ?it/s]java###sumDigitDifferences_Test.java
+iterative_count:  0
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin`
+[ollama] 59s  in=819 out=320
+Creat floder....
+Creat floder....
+Inference: ....
+[ollama] 58s  in=499 out=306
+Creat floder....
+Creat floder....
+Creat floder....
+Creat floder....
+100%|██████████| 8/8 [02:09<00:00, 16.22s/it]100%|██████████| 8/8 [02:09<00:00, 16.22s/it]
+===== done inputOutput_runCheckTestFG_Further in 130s =====

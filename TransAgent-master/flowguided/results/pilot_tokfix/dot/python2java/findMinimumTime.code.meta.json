@@ -1,0 +1,29 @@
+{
+  "task_id": "findMinimumTime",
+  "blocks": 9,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "loop_nodes": [],
+  "edges": 13,
+  "diamonds": 4,
+  "branches_labelled": 4,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [
+    "break"
+  ],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/python2java/findMinimumTime_1797017755615",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 24.8,
+  "status": "ok"
+}

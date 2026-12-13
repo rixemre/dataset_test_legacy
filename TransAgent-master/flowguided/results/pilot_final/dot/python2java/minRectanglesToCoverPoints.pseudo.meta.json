@@ -1,0 +1,16 @@
+{
+  "task_id": "minRectanglesToCoverPoints",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 231.4,
+      "prompt_tokens": 1830,
+      "output_tokens": 368,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 231.4
+}

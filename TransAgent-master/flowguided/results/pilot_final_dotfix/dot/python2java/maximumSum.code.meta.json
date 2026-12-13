@@ -1,0 +1,26 @@
+{
+  "task_id": "maximumSum",
+  "blocks": 8,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "loop_nodes": [],
+  "edges": 10,
+  "diamonds": 2,
+  "branches_labelled": 2,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/python2java/maximumSum_1797017977238",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 8.1,
+  "status": "ok"
+}

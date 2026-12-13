@@ -1,0 +1,36 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int maxNumberOfAlloys(int n, int k, int budget, vector\<vector\<int\>\>& composition, vector\<int\>& stock, vector\<int\>& cost) \{"];
+  BLOCK_1 [shape=box, label="int left = 1, right = 2e8, ans = 0;"];
+  BLOCK_2 [shape=diamond, label="while (left \<= right) \{"];
+  BLOCK_3 [shape=box, label="int mid = (left + right) / 2;\nbool valid = false;"];
+  BLOCK_4 [shape=diamond, label="for (int i = 0; i \< k; ++i) \{"];
+  BLOCK_5 [shape=box, label="long long spend = 0;"];
+  BLOCK_6 [shape=diamond, label="for (int j = 0; j \< n; ++j) \{"];
+  BLOCK_7 [shape=box, label="spend += max(static_cast\<long long\>(composition[i][j]) * mid - stock[j], 0LL) * cost[j];"];
+  BLOCK_8 [shape=diamond, label="if (spend \<= budget) \{"];
+  BLOCK_9 [shape=box, label="valid = true;"];
+  BLOCK_10 [shape=diamond, label="if (valid) \{"];
+  BLOCK_11 [shape=box, label="ans = mid;\nleft = mid + 1;"];
+  BLOCK_12 [shape=box, label="right = mid - 1;"];
+  BLOCK_13 [shape=box, label="return ans;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_13 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_10 [label="no"];
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_8 [label="no"];
+  BLOCK_7 -> BLOCK_6;
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_4 [label="no"];
+  BLOCK_9 -> BLOCK_10;
+  BLOCK_10 -> BLOCK_11 [label="yes"];
+  BLOCK_10 -> BLOCK_12 [label="no"];
+  BLOCK_11 -> BLOCK_2;
+  BLOCK_12 -> BLOCK_2;
+  BLOCK_13 -> END;
+}

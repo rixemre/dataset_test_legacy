@@ -1,0 +1,16 @@
+{
+  "task_id": "findKOr",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 121.5,
+      "prompt_tokens": 2116,
+      "output_tokens": 503,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 121.5
+}

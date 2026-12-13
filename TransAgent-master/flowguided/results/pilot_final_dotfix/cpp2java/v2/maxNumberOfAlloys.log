@@ -1,0 +1,242 @@
+# cpp2java v2 maxNumberOfAlloys: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int maxNumberOfAlloys(int n, int k, int budget, vector<vector<int>>& composition, vector<int>& stock, vector<int>& cost) {
+        int left = 1, right = 2e8, ans = 0;
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            bool valid = false;
+            for (int i = 0; i < k; ++i) {
+                long long spend = 0;
+                for (int j = 0; j < n; ++j) {
+                    spend += max(static_cast<long long>(composition[i][j]) * mid - stock[j], 0LL) * cost[j];
+                }
+                if (spend <= budget) {
+                    valid = true;
+                    break;
+                }
+            }
+            if (valid) {
+                ans = mid;
+                left = mid + 1;
+            }
+            else {
+                right = mid - 1;
+            }
+        }
+        return ans;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int maxNumberOfAlloys(int n, int k, int budget, vector<vector<int>>& composition, vector<int>& stock, vector<int>& cost) {}"];
+  BLOCK_1 [shape=box, label="int left = 1, right = 2e8, ans = 0;"];
+  BLOCK_2 [shape=diamond, label="while (left <= right) {}"];
+  BLOCK_3 [shape=box, label="int mid = (left + right) / 2;\nbool valid = false;"];
+  BLOCK_4 [shape=diamond, label="for (int i = 0; i < k; ++i) {}"];
+  BLOCK_5 [shape=box, label="long long spend = 0;"];
+  BLOCK_6 [shape=diamond, label="for (int j = 0; j < n; ++j) {}"];
+  BLOCK_7 [shape=box, label="spend += max(static_cast<long long>(composition[i][j]) * mid - stock[j], 0LL) * cost[j];"];
+  BLOCK_8 [shape=diamond, label="if (spend <= budget) {}"];
+  BLOCK_9 [shape=box, label="valid = true;"];
+  BLOCK_10 [shape=diamond, label="if (valid) {}"];
+  BLOCK_11 [shape=box, label="ans = mid;\nleft = mid + 1;"];
+  BLOCK_12 [shape=box, label="right = mid - 1;"];
+  BLOCK_13 [shape=box, label="return ans;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_13 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_10 [label="no"];
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_8 [label="no"];
+  BLOCK_7 -> BLOCK_6;
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_4 [label="no"];
+  BLOCK_9 -> BLOCK_10;
+  BLOCK_10 -> BLOCK_11 [label="yes"];
+  BLOCK_10 -> BLOCK_12 [label="no"];
+  BLOCK_11 -> BLOCK_2;
+  BLOCK_12 -> BLOCK_2;
+  BLOCK_13 -> END;
+}
+```
+
+Given the Test Cases:
+input1: n=3, k=2, budget=1000, composition1=[[3, 2, 1], [2, 1, 3]], stock1=[5, 5, 5], cost1=[10, 20, 30]
+output1: 13
+
+input2: n=2, k=2, budget=500, composition2=[[2, 1], [1, 2]], stock2=[10, 10], cost2=[100, 200]
+output2: 7
+
+input3: n=1, k=1, budget=100, composition3=[[1]], stock3=[5], cost3=[10]
+output3: 15
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``maxNumberOfAlloys`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Vector;
+
+public class Main {
+    public static void main(String[] args) {
+        Vector<Vector<Integer>> composition1 = new Vector<>();
+        composition1.add(new Vector<>(List.of(3, 2, 1)));
+        composition1.add(new Vector<>(List.of(2, 1, 3)));
+        Vector<Integer> stock1 = new Vector<>(List.of(5, 5, 5));
+        Vector<Integer> cost1 = new Vector<>(List.of(10, 20, 30));
+        System.out.println(maxNumberOfAlloys(3, 2, 1000, composition1, stock1, cost1));  // output: 13
+
+        Vector<Vector<Integer>> composition2 = new Vector<>();
+        composition2.add(new Vector<>(List.of(2, 1)));
+        composition2.add(new Vector<>(List.of(1, 2)));
+        Vector<Integer> stock2 = new Vector<>(List.of(10, 10));
+        Vector<Integer> cost2 = new Vector<>(List.of(100, 200));
+        System.out.println(maxNumberOfAlloys(2, 2, 500, composition2, stock2, cost2));  // output: 7
+
+        Vector<Vector<Integer>> composition3 = new Vector<>();
+        composition3.add(new Vector<>(List.of(1)));
+        Vector<Integer> stock3 = new Vector<>(List.of(5));
+        Vector<Integer> cost3 = new Vector<>(List.of(10));
+        System.out.println(maxNumberOfAlloys(1, 1, 100, composition3, stock3, cost3));  // output: 15
+    }
+
+    // BLOCK_0
+    static int maxNumberOfAlloys(int n, int k, int budget, Vector<Vector<Integer>> composition, Vector<Integer> stock, Vector<Integer> cost) {
+        // BLOCK_1
+        int left = 1, right = 2000000000, ans = 0;
+        while (left <= right) {
+            // BLOCK_2
+            int mid = (left + right) / 2;
+            boolean valid = false;
+            for (int i = 0; i < k; ++i) {
+                long spend = 0;
+                for (int j = 0; j < n; ++j) {
+                    // BLOCK_3
+                    spend += Math.max((long)composition.get(i).get(j) * mid - stock.get(j), 0) * cost.get(j);
+                }
+                if (spend <= budget) {
+                    valid = true;
+                    break;
+                }
+            }
+            if (valid) {
+                // BLOCK_4
+                ans = mid;
+                left = mid + 1;
+            }
+            else {
+                // BLOCK_5
+                right = mid - 1;
+            }
+        }
+        // BLOCK_6
+        return ans;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int maxNumberOfAlloys(int n, int k, int budget, Vector<Vector<Integer>> composition, Vector<Integer> stock, Vector<Integer> cost) {
+        
+        int left = 1, right = 2000000000, ans = 0;
+        while (left <= right) {
+            
+            int mid = (left + right) / 2;
+            boolean valid = false;
+            for (int i = 0; i < k; ++i) {
+                long spend = 0;
+                for (int j = 0; j < n; ++j) {
+                    
+                    spend += Math.max((long)composition.get(i).get(j) * mid - stock.get(j), 0) * cost.get(j);
+                }
+                if (spend <= budget) {
+                    valid = true;
+                    break;
+                }
+            }
+            if (valid) {
+                
+                ans = mid;
+                left = mid + 1;
+            }
+            else {
+                
+                right = mid - 1;
+            }
+        }
+        
+        return ans;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: List<List<Integer>> cannot be converted to Vector<Vector<Integer>>
+--- marked function ---
+     static int maxNumberOfAlloys(int n, int k, int budget, Vector<Vector<Integer>> composition, Vector<Integer> stock, Vector<Integer> cost) { // <Buggy Line>
+         int left = 1, right = 2000000000, ans = 0;
+         while (left <= right) {
+             int mid = (left + right) / 2;
+             boolean valid = false;
+             for (int i = 0; i < k; ++i) {
+                 long spend = 0;
+                 for (int j = 0; j < n; ++j) {
+                     spend += Math.max((long)composition.get(i).get(j) * mid - stock.get(j), 0) * cost.get(j);
+                 }
+                 if (spend <= budget) {
+                     valid = true;
+                     break;
+                 }
+             }
+             if (valid) {
+                 ans = mid;
+                 left = mid + 1;
+             }
+             else {
+                 right = mid - 1;
+             }
+         }
+         return ans;
+     }

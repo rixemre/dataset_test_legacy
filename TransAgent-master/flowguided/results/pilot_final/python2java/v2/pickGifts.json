@@ -1,0 +1,42 @@
+{
+  "direction": "python2java",
+  "variant": "v2",
+  "task_id": "pickGifts",
+  "source_Lan": "python###pickGifts.py",
+  "pass": true,
+  "error_type": "pass",
+  "testResult": 1,
+  "compileResult": 1,
+  "state": "Correct",
+  "iof": "",
+  "prompt_tokens": 1202,
+  "output_tokens": 393,
+  "seconds": 102.0,
+  "done_reason": "stop",
+  "prompt_chars": 3444,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "found": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "extra": [],
+    "compliance": 0.833
+  },
+  "paper_ict_testResult": 0,
+  "finished_at": "2026-12-12 22:18:29"
+}

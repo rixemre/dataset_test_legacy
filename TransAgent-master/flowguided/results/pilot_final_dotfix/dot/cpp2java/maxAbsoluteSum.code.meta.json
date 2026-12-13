@@ -1,0 +1,28 @@
+{
+  "task_id": "maxAbsoluteSum",
+  "blocks": 6,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "loop_nodes": [
+    "LOOP_11"
+  ],
+  "edges": 8,
+  "diamonds": 1,
+  "branches_labelled": 1,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [
+    "for (int num : nums) {"
+  ],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/cpp2java/maxAbsoluteSum_1797113075591",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 7.0,
+  "status": "ok"
+}

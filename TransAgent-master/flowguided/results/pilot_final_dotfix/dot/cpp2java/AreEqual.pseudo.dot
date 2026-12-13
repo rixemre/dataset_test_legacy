@@ -1,0 +1,20 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `AreEqual` returning a boolean, with parameters `a` (a string, passed by value, so the caller's string is not changed) and `b` (a string, passed by value, so the caller's string is not changed)"];
+  BLOCK_1 [shape=box, label="Set `n` to the length of `a`; set `flag` to false"];
+  BLOCK_2 [shape=diamond, label="Iterate index `i` from 0 while `i` is less than `n - 1`, increasing `i` by 1"];
+  BLOCK_3 [shape=diamond, label="Check if `a[i]` is '0' and `b[i + 1]` is '1'"];
+  BLOCK_4 [shape=diamond, label="Check if `a[i]` is equal to `b[i]` and `a[i + 1]` is equal to `b[i + 1]`"];
+  BLOCK_5 [shape=box, label="Set `flag` to true"];
+  BLOCK_6 [shape=box, label="Return `flag`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> BLOCK_2;
+  BLOCK_6 -> END;
+}

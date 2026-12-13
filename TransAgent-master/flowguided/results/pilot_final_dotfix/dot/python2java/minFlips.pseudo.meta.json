@@ -1,0 +1,32 @@
+{
+  "task_id": "minFlips",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "nodes missing: BLOCK_10, BLOCK_11; shapes changed on: BLOCK_4, BLOCK_6, BLOCK_8, BLOCK_9; edges differ; missing BLOCK_10->BLOCK_8, BLOCK_11->END, BLOCK_2->BLOCK_6 [no], BLOCK_4->BLOCK_3 [no], BLOCK_4->BLOCK_5 [yes], BLOCK_5->BLOCK_3; added BLOCK_2->BLOCK_5 [no], BLOCK_4->BLOCK_2, BLOCK_5->BLOCK_6, BLOCK_6->BLOCK_7 [yes], BLOCK_6->BLOCK_9 [no], BLOCK_7->BLOCK_6 [no]",
+      "seconds": 148.8,
+      "prompt_tokens": 2136,
+      "output_tokens": 615,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 1,
+      "reason": "nodes missing: BLOCK_10, BLOCK_11; shapes changed on: BLOCK_4, BLOCK_6, BLOCK_8, BLOCK_9; edges differ; missing BLOCK_10->BLOCK_8, BLOCK_11->END, BLOCK_2->BLOCK_6 [no], BLOCK_4->BLOCK_3 [no], BLOCK_4->BLOCK_5 [yes], BLOCK_5->BLOCK_3; added BLOCK_2->BLOCK_5 [no], BLOCK_4->BLOCK_2, BLOCK_5->BLOCK_6, BLOCK_6->BLOCK_7 [yes], BLOCK_6->BLOCK_9 [no], BLOCK_7->BLOCK_6",
+      "seconds": 143.3,
+      "prompt_tokens": 2368,
+      "output_tokens": 652,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 2,
+      "reason": "",
+      "seconds": 151.6,
+      "prompt_tokens": 2366,
+      "output_tokens": 733,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 3,
+  "seconds": 443.7
+}

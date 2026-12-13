@@ -1,0 +1,151 @@
+# python2java v1 satisfiesConditions: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def satisfiesConditions( grid: List[List[int]]) -> bool:
+    for i, row in enumerate(grid):
+        for j, x in enumerate(row):
+            if j and x == row[j - 1] or i and x != grid[i - 1][j]:
+                return False
+    return True
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def satisfiesConditions( grid: List[List[int]]) -\> bool:"];
+  BLOCK_1 [shape=diamond, label="for i, row in enumerate(grid):"];
+  BLOCK_2 [shape=diamond, label="for j, x in enumerate(row):"];
+  BLOCK_3 [shape=diamond, label="if j and x == row[j - 1] or i and x != grid[i - 1][j]:"];
+  BLOCK_4 [shape=box, label="return False"];
+  BLOCK_5 [shape=box, label="return True"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2 [label="yes"];
+  BLOCK_1 -> BLOCK_5 [label="no"];
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_1 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> END;
+  BLOCK_5 -> END;
+}
+```
+
+Given the Test Cases:
+input1: grid=[[1, 1, 1], [1, 1, 1], [1, 1, 1]]
+output1: True
+
+input2: grid=[[1, 2, 3], [1, 2, 3], [1, 2, 3]]
+output2: False
+
+input3: grid=[[1, 1, 1], [2, 2, 2], [3, 3, 3]]
+output3: False
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``satisfiesConditions`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<List<Integer>> grid1 = List.of(List.of(1, 1, 1), List.of(1, 1, 1), List.of(1, 1, 1));
+        List<List<Integer>> grid2 = List.of(List.of(1, 2, 3), List.of(1, 2, 3), List.of(1, 2, 3));
+        List<List<Integer>> grid3 = List.of(List(1, 1, 1), List.of(2, 2, 2), List.of(3, 3, 3));
+
+        System.out.println(satisfiesConditions(grid1));  // Expected: True
+        System.out.println(satisfiesConditions(grid2));  // Expected: False
+        System.out.println(satisfiesConditions(grid3));  // Expected: False
+    }
+
+    // BLOCK_0
+    static boolean satisfiesConditions(List<List<Integer>> grid) {
+        // BLOCK_1
+        for (int i = 0; i < grid.size(); i++) {
+            List<Integer> row = grid.get(i);
+            // BLOCK_2
+            for (int j = 0; j < row.size(); j++) {
+                int x = row.get(j);
+                // BLOCK_3
+                if ((j > 0 && x == row.get(j - 1)) || (i > 0 && x != grid.get(i - 1).get(j))) {
+                    // BLOCK_4
+                    return false;
+                }
+            }
+        }
+        // BLOCK_5
+        return true;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static boolean satisfiesConditions(List<List<Integer>> grid) {
+        
+        for (int i = 0; i < grid.size(); i++) {
+            List<Integer> row = grid.get(i);
+            
+            for (int j = 0; j < row.size(); j++) {
+                int x = row.get(j);
+                
+                if ((j > 0 && x == row.get(j - 1)) || (i > 0 && x != grid.get(i - 1).get(j))) {
+                    
+                    return false;
+                }
+            }
+        }
+        
+        return true;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[][] cannot be converted to List<List<Integer>>
+--- marked function ---
+     static boolean satisfiesConditions(List<List<Integer>> grid) { // <Buggy Line>
+         for (int i = 0; i < grid.size(); i++) {
+             List<Integer> row = grid.get(i);
+             for (int j = 0; j < row.size(); j++) {
+                 int x = row.get(j);
+                 if ((j > 0 && x == row.get(j - 1)) || (i > 0 && x != grid.get(i - 1).get(j))) {
+                     return false;
+                 }
+             }
+         }
+         return true;
+     }

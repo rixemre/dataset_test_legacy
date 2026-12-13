@@ -1,0 +1,25 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `findMinimumTime` with parameter `tasks` (a list of lists), each representing a task with two integers: start time and end time"];
+  BLOCK_1 [shape=box, label="Sort `tasks` in ascending order based on the end time of each task; set `run` and `res` to [False] * (maximum end time + 1) and 0 respectively"];
+  BLOCK_2 [shape=diamond, label="Iterate through each task `start`, `end`, `duration` in `tasks`"];
+  BLOCK_3 [shape=box, label="Calculate the remaining duration of the task by subtracting the sum of `run` from `start` to `end` from the original duration; add the maximum of the remaining duration and 0 to `res`"];
+  BLOCK_4 [shape=diamond, label="Iterate from `end` to `0` in descending order"];
+  BLOCK_5 [shape=diamond, label="Check if the remaining duration of the task is less than or equal to 0"];
+  BLOCK_6 [shape=diamond, label="Check if the time slot `j` is not occupied"];
+  BLOCK_7 [shape=box, label="Mark time slot `j` as occupied and decrease the remaining duration of the task by 1"];
+  BLOCK_8 [shape=box, label="Return `res`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_8 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> BLOCK_2 [label="yes"];
+  BLOCK_5 -> BLOCK_6 [label="no"];
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_4 [label="no"];
+  BLOCK_7 -> BLOCK_4;
+  BLOCK_8 -> END;
+}

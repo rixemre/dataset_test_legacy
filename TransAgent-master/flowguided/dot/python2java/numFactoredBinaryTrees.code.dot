@@ -1,0 +1,36 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def numFactoredBinaryTrees( arr: List[int]) -\> int:"];
+  BLOCK_1 [shape=box, label="n = len(arr)\narr = sorted(arr)\ndp = [1] * n\nres, mod = 0, 10**9 + 7"];
+  BLOCK_2 [shape=diamond, label="for i in range(n):"];
+  BLOCK_3 [shape=box, label="left, right = 0, i - 1"];
+  BLOCK_4 [shape=diamond, label="while left \<= right:"];
+  BLOCK_5 [shape=diamond, label="while right \>= left and arr[left] * arr[right] \> arr[i]:"];
+  BLOCK_6 [shape=box, label="right -= 1"];
+  BLOCK_7 [shape=diamond, label="if right \>= left and arr[left] * arr[right] == arr[i]:"];
+  BLOCK_8 [shape=diamond, label="if right != left:"];
+  BLOCK_9 [shape=box, label="dp[i] = (dp[i] + dp[left] * dp[right] * 2) % mod"];
+  BLOCK_10 [shape=box, label="dp[i] = (dp[i] + dp[left] * dp[right]) % mod"];
+  BLOCK_11 [shape=box, label="left += 1"];
+  BLOCK_12 [shape=box, label="res = (res + dp[i]) % mod"];
+  BLOCK_13 [shape=box, label="return res"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_13 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_12 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_7 [label="no"];
+  BLOCK_6 -> BLOCK_5;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_11 [label="no"];
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_10 [label="no"];
+  BLOCK_9 -> BLOCK_11;
+  BLOCK_10 -> BLOCK_11;
+  BLOCK_11 -> BLOCK_4;
+  BLOCK_12 -> BLOCK_2;
+  BLOCK_13 -> END;
+}

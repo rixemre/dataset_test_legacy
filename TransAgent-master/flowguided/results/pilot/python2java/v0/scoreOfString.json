@@ -1,0 +1,23 @@
+{
+  "direction": "python2java",
+  "variant": "v0",
+  "task_id": "scoreOfString",
+  "source_Lan": "python###scoreOfString.py",
+  "pass": false,
+  "error_type": "other",
+  "testResult": "INST_ERROR",
+  "compileResult": 1,
+  "state": "Others",
+  "iof": "INST_ERROR",
+  "prompt_tokens": 441,
+  "output_tokens": 268,
+  "seconds": 170.1,
+  "done_reason": "stop",
+  "prompt_chars": 1139,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "block_compliance": null,
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-12 05:36:10"
+}

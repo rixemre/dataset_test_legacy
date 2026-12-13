@@ -1,0 +1,16 @@
+{
+  "task_id": "findTheCity",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 282.9,
+      "prompt_tokens": 2660,
+      "output_tokens": 1061,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 282.9
+}

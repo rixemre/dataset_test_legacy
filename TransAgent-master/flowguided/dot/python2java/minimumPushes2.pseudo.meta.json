@@ -1,0 +1,24 @@
+{
+  "task_id": "minimumPushes2",
+  "status": "v2_failed",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "nodes added: BLOCK_2; edges differ; missing BLOCK_1->END; added BLOCK_1->BLOCK_2, BLOCK_2->END",
+      "seconds": 137.6,
+      "prompt_tokens": 1724,
+      "output_tokens": 319,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 1,
+      "reason": "nodes added: BLOCK_2; edges differ; missing BLOCK_1->END; added BLOCK_1->BLOCK_2, BLOCK_2->END",
+      "seconds": 100.4,
+      "prompt_tokens": 1807,
+      "output_tokens": 207,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 2,
+  "seconds": 238.0
+}

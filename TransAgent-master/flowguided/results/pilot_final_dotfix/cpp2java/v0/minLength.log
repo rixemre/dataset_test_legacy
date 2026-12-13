@@ -1,0 +1,110 @@
+# cpp2java v0 minLength: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int minLength(string s) {
+        vector<int> st;
+        for (char c : s) {
+            st.push_back(c);
+            int m = st.size();
+            if (m >= 2 &&
+                (st[m - 2] == 'A' && st[m - 1] == 'B' ||
+                st[m - 2] == 'C' && st[m - 1] == 'D')) {
+                st.pop_back();
+                st.pop_back();
+            }
+        }
+        return st.size();
+    }
+
+Given the Test Cases:
+input1: s="AB"
+output1: 0
+
+input2: s="CD"
+output2: 0
+
+input3: s="AA"
+output3: 2
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``minLength`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Stack;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(minLength("AB")); // 0
+        System.out.println(minLength("CD")); // 0
+        System.out.println(minLength("AA")); // 2
+    }
+
+    static int minLength(String s) {
+        Stack<Character> st = new Stack<>();
+        for (char c : s.toCharArray()) {
+            st.push(c);
+            int m = st.size();
+            if (m >= 2 &&
+                (st.get(m - 2) == 'A' && st.get(m - 1) == 'B' ||
+                st.get(m - 2) == 'C' && st.get(m - 1) == 'D')) {
+                st.pop();
+                st.pop();
+            }
+        }
+        return st.size();
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int minLength(String s) {
+        Stack<Character> st = new Stack<>();
+        for (char c : s.toCharArray()) {
+            st.push(c);
+            int m = st.size();
+            if (m >= 2 &&
+                (st.get(m - 2) == 'A' && st.get(m - 1) == 'B' ||
+                st.get(m - 2) == 'C' && st.get(m - 1) == 'D')) {
+                st.pop();
+                st.pop();
+            }
+        }
+        return st.size();
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":2}

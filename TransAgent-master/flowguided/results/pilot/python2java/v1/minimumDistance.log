@@ -1,0 +1,190 @@
+# python2java v1 minimumDistance: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def minimumDistance( points: List[List[int]]) -> int:
+    sx = SortedList(p[0] - p[1] for p in points)
+    sy = SortedList(p[0] + p[1] for p in points)
+    res = float('inf')
+    for p in points:
+        sx.remove(p[0] - p[1])
+        sy.remove(p[0] + p[1])
+        res = min(res, max(sx[-1] - sx[0], sy[-1] - sy[0]))
+        sx.add(p[0] - p[1])
+        sy.add(p[0] + p[1])
+    return res
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minimumDistance( points: List[List[int]]) -\> int:"];
+  BLOCK_1 [shape=box, label="sx = SortedList(p[0] - p[1] for p in points)"];
+  BLOCK_2 [shape=box, label="sy = SortedList(p[0] + p[1] for p in points)"];
+  BLOCK_3 [shape=box, label="res = float('inf')"];
+  BLOCK_4 [shape=diamond, label="for p in points:"];
+  BLOCK_5 [shape=box, label="sx.remove(p[0] - p[1])\nsy.remove(p[0] + p[1])\nres = min(res, max(sx[-1] - sx[0], sy[-1] - sy[0]))\nsx.add(p[0] - p[1])\nsy.add(p[0] + p[1])"];
+  BLOCK_6 [shape=box, label="return res"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_4;
+  BLOCK_6 -> END;
+}
+```
+
+Given the Test Cases:
+input1: points=[[0,0],[1,1],[2,2]]
+output1: 2
+
+input2: points=[[0,0],[1,1],[1,1]]
+output2: 0
+
+input3: points=[[0,0],[1,1],[1,2]]
+output3: 1
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``minimumDistance`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<ArrayList<Integer>> points = new ArrayList<>();
+        ArrayList<Integer> point1 = new ArrayList<>();
+        point1.add(0);
+        point1.add(0);
+        ArrayList<Integer> point2 = new ArrayList<>();
+        point2.add(1);
+        point2.add(1);
+        ArrayList<Integer> point3 = new ArrayList<>();
+        point3.add(2);
+        point3.add(2);
+        points.add(point1);
+        points.add(point2);
+        points.add(point3);
+        System.out.println(minimumDistance(points));  // 2
+    }
+
+    // BLOCK_0
+    static int minimumDistance(ArrayList<ArrayList<Integer>> points) {
+        ArrayList<Integer> sx = new ArrayList<>();
+        ArrayList<Integer> sy = new ArrayList<>();
+        for (ArrayList<Integer> p : points) {
+            sx.add(p.get(0) - p.get(1));
+            sy.add(p.get(0) + p.get(1));
+        }
+        Collections.sort(sx);
+        Collections.sort(sy);
+        // BLOCK_3
+        int res = Integer.MAX_VALUE;
+        for (ArrayList<Integer> p : points) {
+            sx.remove(Integer.valueOf(p.get(0) - p.get(1)));
+            sy.remove(Integer.valueOf(p.get(0) + p.get(1)));
+            // BLOCK_4
+            res = Math.min(res, Math.max(sx.get(sx.size() - 1) - sx.get(0), sy.get(sy.size() - 1) - sy.get(0)));
+            sx.add(p.get(0) - p.get(1));
+            sy.add(p.get(0) + p.get(1));
+            Collections.sort(sx);
+            Collections.sort(sy);
+        }
+        // BLOCK_6
+        return res;
+    }
+}
+```
+
+This Java code is equivalent to the Python code. It uses the `ArrayList` class for the `points` list and `sx` and `sy` lists. The `Collections.sort()` method is used to sort the `sx` and `sy` lists. The `Integer.MAX_VALUE` is used to initialize the `res` variable. The `Collections.sort()` method is used again to sort the `sx` and `sy` lists after each iteration of the loop. The `Collections.sort()` method is used to sort the `sx` and `sy` lists before the loop starts. The `Collections.sort()` method is used to sort the `sx` and `sy` lists after the removal of an element from the lists.
+
+
+===== EXTRACTED CODE =====
+    static int minimumDistance(ArrayList<ArrayList<Integer>> points) {
+        ArrayList<Integer> sx = new ArrayList<>();
+        ArrayList<Integer> sy = new ArrayList<>();
+        for (ArrayList<Integer> p : points) {
+            sx.add(p.get(0) - p.get(1));
+            sy.add(p.get(0) + p.get(1));
+        }
+        Collections.sort(sx);
+        Collections.sort(sy);
+        
+        int res = Integer.MAX_VALUE;
+        for (ArrayList<Integer> p : points) {
+            sx.remove(Integer.valueOf(p.get(0) - p.get(1)));
+            sy.remove(Integer.valueOf(p.get(0) + p.get(1)));
+            
+            res = Math.min(res, Math.max(sx.get(sx.size() - 1) - sx.get(0), sy.get(sy.size() - 1) - sy.get(0)));
+            sx.add(p.get(0) - p.get(1));
+            sy.add(p.get(0) + p.get(1));
+            Collections.sort(sx);
+            Collections.sort(sy);
+        }
+        
+        return res;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[][] cannot be converted to ArrayList<ArrayList<Integer>>
+--- marked function ---
+     static int minimumDistance(ArrayList<ArrayList<Integer>> points) { // <Buggy Line>
+         ArrayList<Integer> sx = new ArrayList<>();
+         ArrayList<Integer> sy = new ArrayList<>();
+         for (ArrayList<Integer> p : points) {
+             sx.add(p.get(0) - p.get(1));
+             sy.add(p.get(0) + p.get(1));
+         }
+         Collections.sort(sx);
+         Collections.sort(sy);
+         int res = Integer.MAX_VALUE;
+         for (ArrayList<Integer> p : points) {
+             sx.remove(Integer.valueOf(p.get(0) - p.get(1)));
+             sy.remove(Integer.valueOf(p.get(0) + p.get(1)));
+             res = Math.min(res, Math.max(sx.get(sx.size() - 1) - sx.get(0), sy.get(sy.size() - 1) - sy.get(0)));
+             sx.add(p.get(0) - p.get(1));
+             sy.add(p.get(0) + p.get(1));
+             Collections.sort(sx);
+             Collections.sort(sy);
+         }
+         return res;
+     }

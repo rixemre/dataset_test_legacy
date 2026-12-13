@@ -1,0 +1,36 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def numberOfSubstrings( s: str) -\> int:"];
+  BLOCK_1 [shape=box, label="n = len(s)"];
+  BLOCK_2 [shape=box, label="a = [i for i, b in enumerate(s) if b == '0']"];
+  BLOCK_3 [shape=box, label="tot1 = n - len(a)\na.append(n)\nans = i = 0"];
+  BLOCK_4 [shape=diamond, label="for left, b in enumerate(s):"];
+  BLOCK_5 [shape=diamond, label="if b == '1':"];
+  BLOCK_6 [shape=box, label="ans += a[i] - left"];
+  BLOCK_7 [shape=diamond, label="for k in range(i, len(a) - 1):"];
+  BLOCK_8 [shape=box, label="cnt0 = k - i + 1"];
+  BLOCK_9 [shape=diamond, label="if cnt0 * cnt0 \> tot1:"];
+  BLOCK_10 [shape=box, label="cnt1 = a[k] - left - (k - i)\n\nans += max(a[k + 1] - a[k] - max(cnt0 * cnt0 - cnt1, 0), 0)"];
+  BLOCK_11 [shape=diamond, label="if b == '0':"];
+  BLOCK_12 [shape=box, label="i += 1"];
+  BLOCK_13 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_13 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_7 [label="no"];
+  BLOCK_6 -> BLOCK_7;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_11 [label="no"];
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_10 [label="yes"];
+  BLOCK_9 -> BLOCK_11 [label="no"];
+  BLOCK_10 -> BLOCK_7;
+  BLOCK_11 -> BLOCK_12 [label="yes"];
+  BLOCK_11 -> BLOCK_4 [label="no"];
+  BLOCK_12 -> BLOCK_4;
+  BLOCK_13 -> END;
+}

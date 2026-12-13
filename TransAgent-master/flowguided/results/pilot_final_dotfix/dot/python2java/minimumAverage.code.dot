@@ -1,0 +1,9 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minimumAverage( nums: List[int]) -\> float:"];
+  BLOCK_1 [shape=box, label="nums.sort()"];
+  BLOCK_2 [shape=box, label="return min(nums[i] + nums[-1 - i] for i in range(len(nums) // 2)) / 2"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> END;
+}

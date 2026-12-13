@@ -1,0 +1,117 @@
+# cpp2java v0 findKOr: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int findKOr(vector<int>& nums, int k) {
+        int ans = 0;
+        for (int i = 0; i < 31; ++i) {
+            int cnt = 0;
+            for (int num: nums) {
+                if ((num >> i) & 1) {
+                    ++cnt;
+                }
+            }
+            if (cnt >= k) {
+                ans |= 1 << i;
+            }
+        }
+        return ans;
+    }
+
+Given the Test Cases:
+input1: nums=[], k=0
+output1: 2147483647
+
+input2: nums=[1,2,3,4,5], k=2
+output2: 7
+
+input3: nums=[1,1,1,1,1], k=3
+output3: 1
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``findKOr`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Main m = new Main();
+        int[] nums1 = {};
+        System.out.println(m.findKOr(nums1, 0)); // 2147483647
+        int[] nums2 = {1,2,3,4,5};
+        System.out.println(m.findKOr(nums2, 2)); // 7
+        int[] nums3 = {1,1,1,1,1};
+        System.out.println(m.findKOr(nums3, 3)); // 1
+    }
+
+    public int findKOr(int[] nums, int k) {
+        int ans = 0;
+        for (int i = 0; i < 31; ++i) {
+            int cnt = 0;
+            for (int num: nums) {
+                if ((num >> i) % 2 != 0) {
+                    ++cnt;
+                }
+            }
+            if (cnt >= k) {
+                ans |= (1 << i);
+            }
+        }
+        return ans;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    public static int findKOr(int[] nums, int k) {
+        int ans = 0;
+        for (int i = 0; i < 31; ++i) {
+            int cnt = 0;
+            for (int num: nums) {
+                if ((num >> i) % 2 != 0) {
+                    ++cnt;
+                }
+            }
+            if (cnt >= k) {
+                ans |= (1 << i);
+            }
+        }
+        return ans;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":2147483647}
+--------
+Expect_output:{"FINAL":7}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":62}
+--------
+Expect_output:{"FINAL":0}

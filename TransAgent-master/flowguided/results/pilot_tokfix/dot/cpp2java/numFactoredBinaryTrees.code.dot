@@ -1,0 +1,34 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int numFactoredBinaryTrees(vector\<int\>& arr) \{"];
+  BLOCK_1 [shape=box, label="sort(arr.begin(), arr.end());\nint n = arr.size();\nvector\<long long\> dp(n);\nlong long res = 0, mod = 1e9 + 7;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i \< n; i++) \{"];
+  BLOCK_3 [shape=box, label="dp[i] = 1;"];
+  BLOCK_4 [shape=diamond, label="for (int left = 0, right = i - 1; left \<= right; left++) \{"];
+  BLOCK_5 [shape=diamond, label="while (right \>= left && (long long)arr[left] * arr[right] \> arr[i]) \{"];
+  BLOCK_6 [shape=box, label="right--;"];
+  BLOCK_7 [shape=diamond, label="if (right \>= left && (long long)arr[left] * arr[right] == arr[i]) \{"];
+  BLOCK_8 [shape=diamond, label="if (right != left) \{"];
+  BLOCK_9 [shape=box, label="dp[i] = (dp[i] + dp[left] * dp[right] * 2) % mod;"];
+  BLOCK_10 [shape=box, label="dp[i] = (dp[i] + dp[left] * dp[right]) % mod;"];
+  BLOCK_11 [shape=box, label="res = (res + dp[i]) % mod;"];
+  BLOCK_12 [shape=box, label="return res;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_12 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_11 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_7 [label="no"];
+  BLOCK_6 -> BLOCK_5;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_4 [label="no"];
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_10 [label="no"];
+  BLOCK_9 -> BLOCK_4;
+  BLOCK_10 -> BLOCK_4;
+  BLOCK_11 -> BLOCK_2;
+  BLOCK_12 -> END;
+}

@@ -1,0 +1,152 @@
+# python2java v1 pickGifts: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def pickGifts(gifts: List[int], k: int) -> int:
+    q = [-gift for gift in gifts]
+    heapify(q)
+    while k:
+        x = heappop(q)
+        heappush(q, -int(sqrt(-x)))
+        k -= 1
+    return -sum(q)
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def pickGifts(gifts: List[int], k: int) -\> int:"];
+  BLOCK_1 [shape=box, label="q = [-gift for gift in gifts]"];
+  BLOCK_2 [shape=box, label="heapify(q)"];
+  BLOCK_3 [shape=diamond, label="while k:"];
+  BLOCK_4 [shape=box, label="x = heappop(q)\nheappush(q, -int(sqrt(-x)))\nk -= 1"];
+  BLOCK_5 [shape=box, label="return -sum(q)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_5 -> END;
+}
+```
+
+Given the Test Cases:
+input1: gifts=[4, 16, 25], k=0
+output1: 45
+
+input2: gifts=[1, 100, 10000], k=2
+output2: 111
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``pickGifts`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.PriorityQueue;
+import java.lang.Math;
+
+// BLOCK_0
+public class Main {
+    public static int pickGifts(int[] gifts, int k) {
+        // BLOCK_1
+        PriorityQueue<Integer> q = new PriorityQueue<>();
+        for (int gift : gifts) {
+            q.add(-gift);
+        }
+
+        // BLOCK_2
+        while (k > 0) {
+            // BLOCK_3
+            int x = q.poll();
+            q.add(-(int)Math.sqrt(-x));
+            k--;
+        }
+
+        // BLOCK_4
+        int sum = 0;
+        while (!q.isEmpty()) {
+            sum += q.poll();
+        }
+
+        // BLOCK_5
+        return -sum;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(pickGifts(new int[]{4, 16, 25}, 0)); // 45
+        System.out.println(pickGifts(new int[]{1, 100, 10000}, 2)); // 111
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    public static int pickGifts(int[] gifts, int k) {
+        
+        PriorityQueue<Integer> q = new PriorityQueue<>();
+        for (int gift : gifts) {
+            q.add(-gift);
+        }
+
+        
+        while (k > 0) {
+            
+            int x = q.poll();
+            q.add(-(int)Math.sqrt(-x));
+            k--;
+        }
+
+        
+        int sum = 0;
+        while (!q.isEmpty()) {
+            sum += q.poll();
+        }
+
+        
+        return -sum;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":45}
+--------
+Expect_output:{"FINAL":111}
+--------
+Expect_output:{"FINAL":13}
+--------
+Expect_output:{"FINAL":364}

@@ -1,0 +1,119 @@
+# python2java v0 winningPlayerCount: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def winningPlayerCount( n: int, pick: List[List[int]]) -> int:
+        cnts = [[0] * 11 for _ in range(n)]
+        for x, y in pick:
+            cnts[x][y] += 1
+        ans = 0
+        for i, cnt in enumerate(cnts):
+            if any(c > i for c in cnt):
+                ans += 1
+        return ans
+
+Given the Test Cases:
+input1: n=3, pick=[[0, 1], [1, 2], [2, 2]]
+output1: 1
+
+input2: n=3, pick=[[0, 1], [0, 1], [2, 2]]
+output2: 1
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``winningPlayerCount`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+
+public class Main {
+    public static int winningPlayerCount(int n, List<List<Integer>> pick) {
+        int[][] cnts = new int[n][11];
+        for (List<Integer> pair : pick) {
+            int x = pair.get(0);
+            int y = pair.get(1);
+            cnts[x][y] += 1;
+        }
+        int ans = 0;
+        for (int i = 0; i < cnts.length; i++) {
+            if (anyGreaterThan(cnts[i], i)) {
+                ans += 1;
+            }
+        }
+        return ans;
+    }
+
+    private static boolean anyGreaterThan(int[] arr, int target) {
+        for (int num : arr) {
+            if (num > target) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        // Test cases
+        System.out.println(winningPlayerCount(3, List.of(List.of(0, 1), List.of(1, 2), List.of(2, 2)))); // Output: 1
+        System.out.println(winningPlayerCount(3, List.of(List.of(0, 1), List.of(0, 1), List.of(2, 2)))); // Output: 1
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    public static int winningPlayerCount(int n, List<List<Integer>> pick) {
+        int[][] cnts = new int[n][11];
+        for (List<Integer> pair : pick) {
+            int x = pair.get(0);
+            int y = pair.get(1);
+            cnts[x][y] += 1;
+        }
+        int ans = 0;
+        for (int i = 0; i < cnts.length; i++) {
+            if (anyGreaterThan(cnts[i], i)) {
+                ans += 1;
+            }
+        }
+        return ans;
+    }
+
+===== EVALUATION =====
+errors=11
+ cannot find symbol `method anyGreaterThan(int[],int) `
+--- marked function ---
+     public static int winningPlayerCount(int n, List<List<Integer>> pick) {
+         int[][] cnts = new int[n][11];
+         for (List<Integer> pair : pick) {
+             int x = pair.get(0);
+             int y = pair.get(1);
+             cnts[x][y] += 1;
+         }
+         int ans = 0;
+         for (int i = 0; i < cnts.length; i++) {
+             if (anyGreaterThan(cnts[i], i)) { // <Buggy Line>
+                 ans += 1;
+             }
+         }
+         return ans;
+     }

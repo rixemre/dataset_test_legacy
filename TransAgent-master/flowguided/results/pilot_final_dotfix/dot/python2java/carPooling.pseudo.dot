@@ -1,0 +1,28 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `carPooling` with parameters `trips` (a list of lists of integers) and `capacity` (an integer)"];
+  BLOCK_1 [shape=box, label="Find the maximum value in the third element of each sublist in `trips` and assign it to `to_max`"];
+  BLOCK_2 [shape=box, label="Create a list `diff` of size `to_max + 1`, initialized with zeros"];
+  BLOCK_3 [shape=diamond, label="Iterate through each sublist `num_i, from_i, to_i` in `trips`"];
+  BLOCK_4 [shape=box, label="Increment the value at index `from_i` in `diff` by `num_i`\nDecrement the value at index `to_i` in `diff` by `num_i`"];
+  BLOCK_5 [shape=box, label="Set `count` to 0"];
+  BLOCK_6 [shape=diamond, label="Iterate through the range from 0 to `to_max + 1`"];
+  BLOCK_7 [shape=box, label="Increment `count` by the value at index `i` in `diff`"];
+  BLOCK_8 [shape=diamond, label="Check if `count` exceeds `capacity`"];
+  BLOCK_9 [shape=box, label="Return `False`"];
+  BLOCK_10 [shape=box, label="Return `True`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_10 [label="no"];
+  BLOCK_7 -> BLOCK_8;
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_6 [label="no"];
+  BLOCK_9 -> END;
+  BLOCK_10 -> END;
+}

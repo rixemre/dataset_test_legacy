@@ -1,0 +1,24 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def winningPlayerCount( n: int, pick: List[List[int]]) -\> int:"];
+  BLOCK_1 [shape=box, label="cnts = [[0] * 11 for _ in range(n)]"];
+  BLOCK_2 [shape=diamond, label="for x, y in pick:"];
+  BLOCK_3 [shape=box, label="cnts[x][y] += 1"];
+  BLOCK_4 [shape=box, label="ans = 0"];
+  BLOCK_5 [shape=diamond, label="for i, cnt in enumerate(cnts):"];
+  BLOCK_6 [shape=diamond, label="if any(c \> i for c in cnt):"];
+  BLOCK_7 [shape=box, label="ans += 1"];
+  BLOCK_8 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> BLOCK_2;
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_8 [label="no"];
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_5 [label="no"];
+  BLOCK_7 -> BLOCK_5;
+  BLOCK_8 -> END;
+}

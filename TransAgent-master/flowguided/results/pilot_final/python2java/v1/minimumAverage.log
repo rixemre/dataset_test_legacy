@@ -1,0 +1,114 @@
+# python2java v1 minimumAverage: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def minimumAverage( nums: List[int]) -> float:
+    nums.sort()
+    return min(nums[i] + nums[-1 - i] for i in range(len(nums) // 2)) / 2
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minimumAverage( nums: List[int]) -\> float:"];
+  BLOCK_1 [shape=box, label="nums.sort()"];
+  BLOCK_2 [shape=box, label="return min(nums[i] + nums[-1 - i] for i in range(len(nums) // 2)) / 2"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> END;
+}
+```
+
+Given the Test Cases:
+input1: nums=[1,2,3,4,5]
+output1: 3.0
+
+input2: nums=[10,20,30,40,50]
+output2: 30.0
+
+input3: nums=[100,200,300,400,500]
+output3: 300.0
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``minimumAverage`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+import java.util.Collections;
+
+// BLOCK_0
+static float minimumAverage( Integer[] nums ) {
+  // BLOCK_1
+  Arrays.sort(nums, Collections.reverseOrder());
+
+  // BLOCK_2
+  int sum = 0;
+  for (int i = 0; i < nums.length / 2; i++) {
+    sum += nums[i] + nums[nums.length - 1 - i];
+  }
+  return (float) sum / 2;
+}
+```
+
+This Java function `minimumAverage` takes an array of integers `nums` as input and returns the minimum average of the sum of pairs of numbers in the array. The array is sorted in descending order first, then the sum of the first half of the array and the last half of the array are calculated. The sum is then divided by 2 to get the average.
+
+
+===== EXTRACTED CODE =====
+static float minimumAverage( Integer[] nums ) {
+  
+  Arrays.sort(nums, Collections.reverseOrder());
+
+  
+  int sum = 0;
+  for (int i = 0; i < nums.length / 2; i++) {
+    sum += nums[i] + nums[nums.length - 1 - i];
+  }
+  return (float) sum / 2;
+}
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to Integer[]
+--- marked function ---
+ static float minimumAverage( Integer[] nums ) { // <Buggy Line>
+   Arrays.sort(nums, Collections.reverseOrder());
+   int sum = 0;
+   for (int i = 0; i < nums.length / 2; i++) {
+     sum += nums[i] + nums[nums.length - 1 - i];
+   }
+   return (float) sum / 2;
+ }

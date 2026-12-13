@@ -1,0 +1,23 @@
+{
+  "direction": "python2java",
+  "variant": "v0",
+  "task_id": "minimumPushes2",
+  "source_Lan": "python###minimumPushes2.py",
+  "pass": true,
+  "error_type": "pass",
+  "testResult": 1,
+  "compileResult": 1,
+  "state": "Correct",
+  "iof": "",
+  "prompt_tokens": 464,
+  "output_tokens": 63,
+  "seconds": 93.5,
+  "done_reason": "stop",
+  "prompt_chars": 1175,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "block_compliance": null,
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-12 03:10:25"
+}

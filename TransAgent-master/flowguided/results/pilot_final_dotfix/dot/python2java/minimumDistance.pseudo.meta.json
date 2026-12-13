@@ -1,0 +1,16 @@
+{
+  "task_id": "minimumDistance",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 101.3,
+      "prompt_tokens": 1915,
+      "output_tokens": 454,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 101.3
+}

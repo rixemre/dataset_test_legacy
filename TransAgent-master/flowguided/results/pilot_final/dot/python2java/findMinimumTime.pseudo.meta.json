@@ -1,0 +1,16 @@
+{
+  "task_id": "findMinimumTime",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 145.6,
+      "prompt_tokens": 2014,
+      "output_tokens": 580,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 145.6
+}

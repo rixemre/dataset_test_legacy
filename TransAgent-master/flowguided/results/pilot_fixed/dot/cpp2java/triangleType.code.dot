@@ -1,0 +1,24 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="string triangleType(vector\<int\> &nums) \{"];
+  BLOCK_1 [shape=box, label="sort(nums.begin(), nums.end());\nint x = nums[0], y = nums[1], z = nums[2];"];
+  BLOCK_2 [shape=diamond, label="if (x + y \<= z) \{"];
+  BLOCK_3 [shape=box, label="return \"none\";"];
+  BLOCK_4 [shape=diamond, label="if (x == z) \{"];
+  BLOCK_5 [shape=box, label="return \"equilateral\";"];
+  BLOCK_6 [shape=diamond, label="if (x == y \|\| y == z) \{"];
+  BLOCK_7 [shape=box, label="return \"isosceles\";"];
+  BLOCK_8 [shape=box, label="return \"scalene\";"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> END;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> END;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_8 [label="no"];
+  BLOCK_7 -> END;
+  BLOCK_8 -> END;
+}

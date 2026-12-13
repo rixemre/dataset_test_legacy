@@ -1,0 +1,25 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `minFlips` with parameter `grid` (a 2D list of integers) and return type `int`"];
+  BLOCK_1  [shape=box, label="Initialize `diff_row` to 0"];
+  BLOCK_2  [shape=diamond, label="Iterate through each row `row` in `grid`"];
+  BLOCK_3  [shape=diamond, label="For each half of the row, check if the `j`th element is not equal to the `(len(row) - j - 1)`th element"];
+  BLOCK_4  [shape=box, label="If they are not equal, increment `diff_row` by 1"];
+  BLOCK_5  [shape=box, label="Initialize `diff_col` to 0"];
+  BLOCK_6  [shape=diamond, label="Iterate through each column `col` in the transposed `grid` (`zip(*grid)`)"];
+  BLOCK_7  [shape=diamond, label="For each half of the column, check if the `i`th element is not equal to the `(len(col) - i - 1)`th element"];
+  BLOCK_8  [shape=box, label="If they are not equal, increment `diff_col` by 1"];
+  BLOCK_9  [shape=box, label="Return the minimum of `diff_row` and `diff_col`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3;
+  BLOCK_3  -> BLOCK_4;
+  BLOCK_4  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_5;
+  BLOCK_5  -> BLOCK_6;
+  BLOCK_6  -> BLOCK_7;
+  BLOCK_7  -> BLOCK_8;
+  BLOCK_8  -> BLOCK_5;
+  BLOCK_5  -> BLOCK_9;
+  BLOCK_9  -> END;
+}

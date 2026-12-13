@@ -1,0 +1,166 @@
+# python2java v0 maxSumII: wrong_output (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def maxSumII( n, arr, brr):
+    ans = [0] * n
+    ma = 0
+    brr.reverse()
+    v = [0] * n
+    vp = [0,0] * n
+    fans = []
+    for i in brr:
+        fans.append(ma)
+        b = i - 1
+        temp = arr[b]
+        left = b
+        right = b
+        if b - 1 >= 0 and v[b - 1] != 0:
+            temp += ans[b - 1]
+            left = min(left, vp[b - 1][0])
+        if b + 1 < n and v[b + 1] != 0:
+            temp += ans[b + 1]
+            right = max(right, vp[b + 1][1])
+        v[b] = arr[b]
+        ans[left] = temp
+        ans[right] = temp
+        vp[left] = (left, right)
+        vp[right] = (left, right)
+        ma = max(temp, ma)
+    fans.reverse()
+    return fans
+
+Given the Test Cases:
+input1: n=5, arr=[1, 2, 3, 4, 5], brr=[1, 2, 3, 4, 5]
+output1: [14, 12, 9, 5, 0]
+
+input2: n=3, arr=[5, 4, 3], brr=[1, 2, 3]
+output2: [7, 3, 0]
+
+input3: n=4, arr=[10, 20, 30, 40], brr=[4, 3, 2, 1]
+output3: [60, 30, 10, 0]
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``maxSumII`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] arr1 = {1, 2, 3, 4, 5};
+        int[] brr1 = {1, 2, 3, 4, 5};
+        System.out.println(Arrays.toString(maxSumII(5, arr1, brr1)));
+
+        int[] arr2 = {5, 4, 3};
+        int[] brr2 = {1, 2, 3};
+        System.out.println(Arrays.toString(maxSumII(3, arr2, brr2)));
+
+        int[] arr3 = {10, 20, 30, 40};
+        int[] brr3 = {4, 3, 2, 1};
+        System.out.println(Arrays.toString(maxSumII(4, arr3, brr3)));
+    }
+
+    static int[] maxSumII(int n, int[] arr, int[] brr) {
+        int[] ans = new int[n];
+        int ma = 0;
+        int[] v = new int[n];
+        int[][] vp = new int[n][2];
+        ArrayList<Integer> fans = new ArrayList<>();
+        for (int i : brr) {
+            fans.add(ma);
+            int b = i - 1;
+            int temp = arr[b];
+            int left = b;
+            int right = b;
+            if (b - 1 >= 0 && v[b - 1] != 0) {
+                temp += ans[b - 1];
+                left = Math.min(left, vp[b - 1][0]);
+            }
+            if (b + 1 < n && v[b + 1] != 0) {
+                temp += ans[b + 1];
+                right = Math.max(right, vp[b + 1][1]);
+            }
+            v[b] = arr[b];
+            ans[left] = temp;
+            ans[right] = temp;
+            vp[left][0] = left;
+            vp[left][1] = right;
+            vp[right][0] = left;
+            vp[right][1] = right;
+            ma = Math.max(temp, ma);
+        }
+        Collections.reverse(fans);
+        return fans.stream().mapToInt(i -> i).toArray();
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int[] maxSumII(int n, int[] arr, int[] brr) {
+        int[] ans = new int[n];
+        int ma = 0;
+        int[] v = new int[n];
+        int[][] vp = new int[n][2];
+        ArrayList<Integer> fans = new ArrayList<>();
+        for (int i : brr) {
+            fans.add(ma);
+            int b = i - 1;
+            int temp = arr[b];
+            int left = b;
+            int right = b;
+            if (b - 1 >= 0 && v[b - 1] != 0) {
+                temp += ans[b - 1];
+                left = Math.min(left, vp[b - 1][0]);
+            }
+            if (b + 1 < n && v[b + 1] != 0) {
+                temp += ans[b + 1];
+                right = Math.max(right, vp[b + 1][1]);
+            }
+            v[b] = arr[b];
+            ans[left] = temp;
+            ans[right] = temp;
+            vp[left][0] = left;
+            vp[left][1] = right;
+            vp[right][0] = left;
+            vp[right][1] = right;
+            ma = Math.max(temp, ma);
+        }
+        Collections.reverse(fans);
+        return fans.stream().mapToInt(i -> i).toArray();
+    }
+
+===== EVALUATION =====
+STATE=LogicERROR IOF=ERROR
+--- translated program output ---
+Expect_output:{"FINAL":[10,6,3,1,0]}
+--------
+Expect_output:{"FINAL":[9,5,0]}
+--------
+Expect_output:{"FINAL":[90,70,40,0]}
+--------
+Expect_output:{"FINAL":[200,0]}
+--------
+Expect_output:{"FINAL":[50,30,0]}

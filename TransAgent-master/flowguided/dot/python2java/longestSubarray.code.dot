@@ -1,0 +1,24 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def longestSubarray( n: int, arr: List[int]) -\> int:"];
+  BLOCK_1 [shape=box, label="ans = -1"];
+  BLOCK_2 [shape=diamond, label="for i in range(n):"];
+  BLOCK_3 [shape=box, label="count = 0\ntotal_sum = 0"];
+  BLOCK_4 [shape=diamond, label="for j in range(i, n):"];
+  BLOCK_5 [shape=box, label="count += 1\ntotal_sum += arr[j]"];
+  BLOCK_6 [shape=diamond, label="if count == total_sum:"];
+  BLOCK_7 [shape=box, label="ans = max(ans, count)"];
+  BLOCK_8 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_8 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_4 [label="no"];
+  BLOCK_7 -> BLOCK_4;
+  BLOCK_8 -> END;
+}

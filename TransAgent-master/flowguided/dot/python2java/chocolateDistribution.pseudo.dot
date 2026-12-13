@@ -1,0 +1,19 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `chocolateDistribution` with parameters `N` (an integer), `M` (an integer), `arr` (a list of integers), and `brr` (a list of integers)"];
+  BLOCK_1  [shape=box, label="Sort `arr` in ascending order and `brr` in ascending order; set `ans` to 0 and `i`, `j` to 0"];
+  BLOCK_2  [shape=diamond, label="While `i` is less than `N` and `j` is less than `M`:"];
+  BLOCK_3  [shape=diamond, label="Check if `arr[i]` is less than or equal to `brr[j]`:"];
+  BLOCK_4  [shape=box, label="Increment `ans` by 1, increment `i` by 1, and increment `j` by 1"];
+  BLOCK_5  [shape=box, label="Increment `j` by 1"];
+  BLOCK_6  [shape=box, label="Return `ans`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3  [label="yes"];
+  BLOCK_2  -> BLOCK_6  [label="no"];
+  BLOCK_3  -> BLOCK_4  [label="yes"];
+  BLOCK_3  -> BLOCK_5  [label="no"];
+  BLOCK_4  -> BLOCK_2;
+  BLOCK_5  -> BLOCK_2;
+  BLOCK_6  -> END;
+}

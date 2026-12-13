@@ -1,0 +1,43 @@
+{
+  "direction": "cpp2java",
+  "variant": "v2",
+  "task_id": "numberOfEmployeesWhoMetTarget",
+  "source_Lan": "cpp###numberOfEmployeesWhoMetTarget.cpp",
+  "pass": false,
+  "error_type": "compile_error",
+  "testResult": 0,
+  "compileResult": 0,
+  "state": null,
+  "iof": null,
+  "prompt_tokens": 1182,
+  "output_tokens": 336,
+  "seconds": 83.5,
+  "done_reason": "stop",
+  "prompt_chars": 3286,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS and lone non-ASCII bytes banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "extra": [],
+    "compliance": 1.0
+  },
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-13 05:11:12"
+}

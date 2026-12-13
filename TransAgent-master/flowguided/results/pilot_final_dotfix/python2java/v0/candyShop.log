@@ -1,0 +1,126 @@
+# python2java v0 candyShop: wrong_output (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def candyShop( n : int, candies : List[int]) -> int:
+    s=set(el for el in candies)
+    t=Counter()
+    l=0
+    p=0
+    ans=float("inf")
+    for el in candies:
+        p+=el
+        t[el]+=1
+        while len(t)==len(s):
+            ans=min(ans,p)
+            t[candies[l]]-=1
+            p-=candies[l]
+            if t[candies[l]]==0:
+                del t[candies[l]]
+            l+=1
+    return ans
+
+Given the Test Cases:
+input1: n=5, candies=[1,2,3,4,5]
+output1: 15
+
+input2: n=10, candies=[2,2,2,2,2,2,2,2,2,2]
+output2: 2
+
+input3: n=7, candies=[1,1,1,1,1,1,1]
+output3: 1
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``candyShop`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static int candyShop(int n, int[] candies) {
+        Set<Integer> s = new HashSet<>();
+        Map<Integer, Integer> t = new HashMap<>();
+        int l = 0;
+        int p = 0;
+        int ans = Integer.MAX_VALUE;
+        for (int el : candies) {
+            p += el;
+            t.put(el, t.getOrDefault(el, 0) + 1);
+            while (t.size() == s.size()) {
+                ans = Math.min(ans, p);
+                t.put(candies[l], t.get(candies[l]) - 1);
+                p -= candies[l];
+                if (t.get(candies[l]) == 0) {
+                    t.remove(candies[l]);
+                }
+                l += 1;
+            }
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(candyShop(5, new int[]{1, 2, 3, 4, 5}));  // Output: 15
+        System.out.println(candyShop(10, new int[]{2, 2, 2, 2, 2, 2, 2, 2, 2, 2}));  // Output: 2
+        System.out.println(candyShop(7, new int[]{1, 1, 1, 1, 1, 1, 1}));  // Output: 1
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    public static int candyShop(int n, int[] candies) {
+        Set<Integer> s = new HashSet<>();
+        Map<Integer, Integer> t = new HashMap<>();
+        int l = 0;
+        int p = 0;
+        int ans = Integer.MAX_VALUE;
+        for (int el : candies) {
+            p += el;
+            t.put(el, t.getOrDefault(el, 0) + 1);
+            while (t.size() == s.size()) {
+                ans = Math.min(ans, p);
+                t.put(candies[l], t.get(candies[l]) - 1);
+                p -= candies[l];
+                if (t.get(candies[l]) == 0) {
+                    t.remove(candies[l]);
+                }
+                l += 1;
+            }
+        }
+        return ans;
+    }
+
+===== EVALUATION =====
+STATE=LogicERROR IOF=ERROR
+--- translated program output ---
+Expect_output:{"FINAL":2147483647}
+--------
+Expect_output:{"FINAL":2147483647}
+--------
+Expect_output:{"FINAL":2147483647}
+--------
+Expect_output:{"FINAL":2147483647}
+--------
+Expect_output:{"FINAL":2147483647}

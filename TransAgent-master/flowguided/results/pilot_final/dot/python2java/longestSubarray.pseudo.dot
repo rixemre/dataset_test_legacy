@@ -1,0 +1,24 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `longestSubarray` with parameters `n` (an integer) and `arr` (a list of integers)"];
+  BLOCK_1 [shape=box, label="Set `ans` to -1"];
+  BLOCK_2 [shape=diamond, label="Iterate through each index `i` in the range of `n`"];
+  BLOCK_3 [shape=box, label="Set `count` to 0 and `total_sum` to 0"];
+  BLOCK_4 [shape=diamond, label="For each subsequent index `j` in the range from `i` to `n`"];
+  BLOCK_5 [shape=box, label="Increment `count` by 1 and add `arr[j]` to `total_sum`"];
+  BLOCK_6 [shape=diamond, label="Check if `count` equals `total_sum`"];
+  BLOCK_7 [shape=box, label="If yes, update `ans` with the maximum of `ans` and `count`"];
+  BLOCK_8 [shape=box, label="Return `ans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_8 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_4 [label="no"];
+  BLOCK_7 -> BLOCK_4;
+  BLOCK_8 -> END;
+}

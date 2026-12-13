@@ -1,0 +1,7 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def countPairs2( nums: List[int], target: int) -\> int:"];
+  BLOCK_1 [shape=box, label="return sum(x + y \< target for x, y in combinations(nums, 2))"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}

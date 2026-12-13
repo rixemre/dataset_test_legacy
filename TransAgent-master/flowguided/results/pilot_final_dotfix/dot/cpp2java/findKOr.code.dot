@@ -1,0 +1,27 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int findKOr(vector\<int\>& nums, int k) \{"];
+  BLOCK_1 [shape=box, label="int ans = 0;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i \< 31; ++i) \{"];
+  BLOCK_3 [shape=box, label="int cnt = 0;"];
+  LOOP_9 [shape=diamond, label="for (int num: nums) \{"];
+  BLOCK_4 [shape=diamond, label="if ((num \>\> i) & 1) \{"];
+  BLOCK_5 [shape=box, label="++cnt;"];
+  BLOCK_6 [shape=diamond, label="if (cnt \>= k) \{"];
+  BLOCK_7 [shape=box, label="ans \|= 1 \<\< i;"];
+  BLOCK_8 [shape=box, label="return ans;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_8 [label="no"];
+  BLOCK_3 -> LOOP_9;
+  LOOP_9 -> BLOCK_4 [label="yes"];
+  LOOP_9 -> BLOCK_6 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> LOOP_9 [label="no"];
+  BLOCK_5 -> LOOP_9;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_2 [label="no"];
+  BLOCK_7 -> BLOCK_2;
+  BLOCK_8 -> END;
+}

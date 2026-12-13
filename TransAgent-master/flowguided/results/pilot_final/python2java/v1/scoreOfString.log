@@ -1,0 +1,100 @@
+# python2java v1 scoreOfString: other (testResult=INST_ERROR)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def scoreOfString( s: str) -> int:
+    return sum(abs(x - y) for x, y in pairwise(map(ord, s)))
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def scoreOfString( s: str) -\> int:"];
+  BLOCK_1 [shape=box, label="return sum(abs(x - y) for x, y in pairwise(map(ord, s)))"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+input1: s=""
+output1: 0
+
+input2: s="a"
+output2: 0
+
+input3: s="abc"
+output3: 2
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``scoreOfString`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.stream.IntStream;
+
+// BLOCK_0
+public static int scoreOfString(String s) {
+    // BLOCK_1
+    return IntStream.range(0, s.length() - 1)
+            .map(i -> Math.abs(s.charAt(i) - s.charAt(i + 1)))
+            .sum();
+}
+```
+
+This Java function `scoreOfString` takes a string `s` as input and returns the sum of the absolute differences between each pair of characters in the string. The `IntStream.range` method generates a stream of indices from 0 to `s.length() - 1`. The `map` method applies the lambda function `i -> Math.abs(s.charAt(i) - s.charAt(i + 1))` to each index, which calculates the absolute difference between the character at index `i` and the character at index `i + 1`. The `sum` method then adds up all the differences to get the final result.
+
+
+===== EXTRACTED CODE =====
+public static int scoreOfString(String s) {
+    
+    return IntStream.range(0, s.length() - 1)
+            .map(i -> Math.abs(s.charAt(i) - s.charAt(i + 1)))
+            .sum();
+}
+
+===== EVALUATION =====
+STATE=Others IOF=INST_ERROR
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":6}

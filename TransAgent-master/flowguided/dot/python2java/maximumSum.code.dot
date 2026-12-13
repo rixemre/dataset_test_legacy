@@ -1,0 +1,21 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def maximumSum( nums: List[int]) -\> int:"];
+  BLOCK_1 [shape=box, label="d = defaultdict(int)\nres = -1"];
+  BLOCK_2 [shape=diamond, label="for i in nums:"];
+  BLOCK_3 [shape=box, label="digitsSum = sum(int(c) for c in str(i))"];
+  BLOCK_4 [shape=diamond, label="if digitsSum in d:"];
+  BLOCK_5 [shape=box, label="res = max(res, d[digitsSum] + i)\nd[digitsSum] = max(d[digitsSum], i)"];
+  BLOCK_6 [shape=box, label="d[digitsSum] = i"];
+  BLOCK_7 [shape=box, label="return res"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_7 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_2;
+  BLOCK_6 -> BLOCK_2;
+  BLOCK_7 -> END;
+}

@@ -1,0 +1,259 @@
+# cpp2java v2 checkIfPrerequisite: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+vector<bool> checkIfPrerequisite(int numCourses, vector<vector<int>>& prerequisites, vector<vector<int>>& queries) {
+        vector<vector<int>> g(numCourses);
+        vector<int> indgree(numCourses, 0);
+        vector<vector<bool>> isPre(numCourses, vector<bool>(numCourses, false));
+        for (auto& p : prerequisites) {
+            ++indgree[p[1]];
+            g[p[0]].push_back(p[1]);
+        }
+        queue<int> q;
+        for (int i = 0; i < numCourses; ++i) {
+            if (indgree[i] == 0) {
+                q.push(i);
+            }
+        }
+        while (!q.empty()) {
+            auto cur = q.front();
+            q.pop();
+            for (auto& ne : g[cur]) {
+                isPre[cur][ne] = true;
+                for (int i = 0; i < numCourses; ++i) {
+                    isPre[i][ne] = isPre[i][ne] | isPre[i][cur];
+                }
+                --indgree[ne];
+                if (indgree[ne] == 0) {
+                    q.push(ne);
+                }
+            }
+        }
+        vector<bool> res;
+        for (auto& query : queries) {
+            res.push_back(isPre[query[0]][query[1]]);
+        }
+        return res;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="vector\<bool\> checkIfPrerequisite(int numCourses, vector\<vector\<int\>\>& prerequisites, vector\<vector\<int\>\>& queries) \{"];
+  BLOCK_1 [shape=box, label="Create a list of lists (`g`) of size `numCourses` to represent the graph of prerequisites;\nInitialize a list (`indgree`) of size `numCourses` to keep track of the in-degree of each course;\nInitialize a 2D list (`isPre`) of size `numCourses` x `numCourses` to keep track of prerequisites"];
+  LOOP_13 [shape=diamond, label="Iterate over each prerequisite in `prerequisites`"];
+  BLOCK_2 [shape=box, label="Increment the in-degree of the course that is being prerequisite"];
+  BLOCK_3 [shape=box, label="Add the course that is being prerequisite to the list of prerequisites for the course that requires it in `g`"];
+  BLOCK_4 [shape=diamond, label="Iterate over each course"];
+  BLOCK_5 [shape=diamond, label="If the course has no prerequisites (its in-degree is 0)"];
+  BLOCK_6 [shape=box, label="Add the course to a queue `q`"];
+  BLOCK_7 [shape=diamond, label="While the queue `q` is not empty"];
+  BLOCK_8 [shape=box, label="Remove the first course from the queue and call it `cur`"];
+  LOOP_26 [shape=diamond, label="Iterate over each course that `cur` is a prerequisite for"];
+  BLOCK_9 [shape=box, label="Set that `cur` is a prerequisite for that course"];
+  BLOCK_10 [shape=diamond, label="Iterate over each course"];
+  BLOCK_11 [shape=box, label="If `cur` is a prerequisite for that course, set that course is also a prerequisite for that course"];
+  BLOCK_12 [shape=box, label="Decrement the in-degree of the course that `cur` is a prerequisite for"];
+  BLOCK_13 [shape=diamond, label="If the course that `cur` is a prerequisite for has no prerequisites (its in-degree is 0)"];
+  BLOCK_14 [shape=box, label="Add the course that `cur` is a prerequisite for to the queue `q`"];
+  LOOP_38 [shape=diamond, label="Iterate over each query"];
+  BLOCK_15 [shape=box, label="Add the result of whether the first course in the query is a prerequisite for the second course in the query to a list `res`"];
+  BLOCK_16 [shape=box, label="Return the list `res`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> LOOP_13;
+  LOOP_13 -> BLOCK_2 [label="yes"];
+  LOOP_13 -> BLOCK_4 [label="no"];
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> LOOP_13;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_7 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_4 [label="no"];
+  BLOCK_6 -> BLOCK_4;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> LOOP_38 [label="no"];
+  BLOCK_8 -> LOOP_26;
+  LOOP_26 -> BLOCK_9 [label="yes"];
+  LOOP_26 -> BLOCK_7 [label="no"];
+  BLOCK_9 -> BLOCK_10;
+  BLOCK_10 -> BLOCK_11 [label="yes"];
+  BLOCK_10 -> BLOCK_12 [label="no"];
+  BLOCK_11 -> BLOCK_10;
+  BLOCK_12 -> BLOCK_13;
+  BLOCK_13 -> BLOCK_14 [label="yes"];
+  BLOCK_13 -> LOOP_26 [label="no"];
+  BLOCK_14 -> LOOP_26;
+  LOOP_38 -> BLOCK_15 [label="yes"];
+  LOOP_38 -> BLOCK_16 [label="no"];
+  BLOCK_15 -> LOOP_38;
+  BLOCK_16 -> END;
+}
+```
+
+Given the Test Cases:
+input1: numCourses=2, prerequisites=[], queries=[[0, 1], [1, 0]]
+output1: [false, false]
+
+input2: numCourses=3, prerequisites=[[0, 1], [1, 2]], queries=[[0, 2], [2, 0], [0, 1]]
+output2: [true, false, true]
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``checkIfPrerequisite`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int numCourses = 2;
+        int[][] prerequisites = {};
+        int[][] queries = {{0, 1}, {1, 0}};
+        System.out.println(checkIfPrerequisite(numCourses, prerequisites, queries));
+    }
+
+    // BLOCK_0
+    static List<Boolean> checkIfPrerequisite(int numCourses, int[][] prerequisites, int[][] queries) {
+        // BLOCK_1
+        List<List<Integer>> g = new ArrayList<>();
+        int[] indgree = new int[numCourses];
+        boolean[][] isPre = new boolean[numCourses][numCourses];
+        for (int i = 0; i < numCourses; i++) {
+            g.add(new ArrayList<>());
+        }
+
+        // BLOCK_2
+        for (int[] p : prerequisites) {
+            ++indgree[p[1]];
+            g.get(p[0]).add(p[1]);
+        }
+
+        // BLOCK_3
+        Queue<Integer> q = new LinkedList<>();
+        for (int i = 0; i < numCourses; i++) {
+            if (indgree[i] == 0) {
+                q.offer(i);
+            }
+        }
+
+        // BLOCK_4
+        while (!q.isEmpty()) {
+            int cur = q.poll();
+            for (int ne : g.get(cur)) {
+                isPre[cur][ne] = true;
+                for (int i = 0; i < numCourses; i++) {
+                    isPre[i][ne] = isPre[i][ne] || isPre[i][cur];
+                }
+                --indgree[ne];
+                if (indgree[ne] == 0) {
+                    q.offer(ne);
+                }
+            }
+        }
+
+        // BLOCK_5
+        List<Boolean> res = new ArrayList<>();
+        for (int[] query : queries) {
+            res.add(isPre[query[0]][query[1]]);
+        }
+        return res;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static List<Boolean> checkIfPrerequisite(int numCourses, int[][] prerequisites, int[][] queries) {
+        
+        List<List<Integer>> g = new ArrayList<>();
+        int[] indgree = new int[numCourses];
+        boolean[][] isPre = new boolean[numCourses][numCourses];
+        for (int i = 0; i < numCourses; i++) {
+            g.add(new ArrayList<>());
+        }
+
+        
+        for (int[] p : prerequisites) {
+            ++indgree[p[1]];
+            g.get(p[0]).add(p[1]);
+        }
+
+        
+        Queue<Integer> q = new LinkedList<>();
+        for (int i = 0; i < numCourses; i++) {
+            if (indgree[i] == 0) {
+                q.offer(i);
+            }
+        }
+
+        
+        while (!q.isEmpty()) {
+            int cur = q.poll();
+            for (int ne : g.get(cur)) {
+                isPre[cur][ne] = true;
+                for (int i = 0; i < numCourses; i++) {
+                    isPre[i][ne] = isPre[i][ne] || isPre[i][cur];
+                }
+                --indgree[ne];
+                if (indgree[ne] == 0) {
+                    q.offer(ne);
+                }
+            }
+        }
+
+        
+        List<Boolean> res = new ArrayList<>();
+        for (int[] query : queries) {
+            res.add(isPre[query[0]][query[1]]);
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":[false,false]}
+--------
+Expect_output:{"FINAL":[true,false,true]}
+--------
+Expect_output:{"FINAL":[false,false,false]}
+--------
+Expect_output:{"FINAL":[true,false,true,false]}
+--------
+Expect_output:{"FINAL":[true,false,false,false]}

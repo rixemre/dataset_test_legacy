@@ -1,0 +1,20 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `minDifference` returning an integer, with parameters `n` (an integer, passed by value, so the caller's integer is not changed) and `arr` (a vector of integers, passed by reference, so the caller's vector is changed) and `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Set `ans` to `n + 1`"];
+  BLOCK_2 [shape=diamond, label="Iterate index `i` from 0 while `i` is less than `n - 1`, increasing `i` by 1"];
+  BLOCK_3 [shape=diamond, label="Iterate index `j` from `i + 1` while `j` is less than `n`, increasing `j` by 1"];
+  BLOCK_4 [shape=diamond, label="Check if `(arr[i] ^ arr[j])` is less than or equal to `x` (bitwise XOR operation)"];
+  BLOCK_5 [shape=box, label="Set `ans` to the minimum between `ans` and `j - i`"];
+  BLOCK_6 [shape=box, label="If `ans` is equal to `n + 1`, return `-1`, else return `ans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_3 [label="no"];
+  BLOCK_5 -> BLOCK_3;
+  BLOCK_6 -> END;
+}

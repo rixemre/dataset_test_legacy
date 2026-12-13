@@ -1,0 +1,36 @@
+{
+  "direction": "python2java",
+  "variant": "v2",
+  "task_id": "minimumAverage",
+  "source_Lan": "python###minimumAverage.py",
+  "pass": true,
+  "error_type": "pass",
+  "testResult": 1,
+  "compileResult": 1,
+  "state": "Correct",
+  "iof": "",
+  "prompt_tokens": 1068,
+  "output_tokens": 287,
+  "seconds": 144.4,
+  "done_reason": "stop",
+  "prompt_chars": 2932,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2
+    ],
+    "found": [
+      0,
+      1,
+      2
+    ],
+    "extra": [],
+    "compliance": 1.0
+  },
+  "paper_ict_testResult": 0,
+  "finished_at": "2026-12-12 16:16:03"
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "findMaximumElegance",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "nodes missing: BLOCK_11; shapes changed on: BLOCK_7, BLOCK_8; edges differ; missing BLOCK_10->BLOCK_2, BLOCK_11->END, BLOCK_2->BLOCK_11 [no], BLOCK_3->BLOCK_8 [no], BLOCK_5->BLOCK_7 [no], BLOCK_6->BLOCK_10; added BLOCK_10->END, BLOCK_2->BLOCK_10 [no], BLOCK_3->BLOCK_7 [no], BLOCK_5->BLOCK_9 [no], BLOCK_6->BLOCK_9, BLOCK_7->BLOCK_8 [yes]",
+      "seconds": 178.3,
+      "prompt_tokens": 2148,
+      "output_tokens": 702,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 1,
+      "reason": "",
+      "seconds": 178.1,
+      "prompt_tokens": 2365,
+      "output_tokens": 744,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 2,
+  "seconds": 356.4
+}

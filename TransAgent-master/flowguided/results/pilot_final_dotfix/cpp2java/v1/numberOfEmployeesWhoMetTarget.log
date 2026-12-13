@@ -1,0 +1,146 @@
+# cpp2java v1 numberOfEmployeesWhoMetTarget: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int f_gold ( int x ) \{"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) );"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int numberOfEmployeesWhoMetTarget(vector<int>& hours, int target) {
+        int ans = 0;
+        for (int i = 0; i < hours.size(); i++) {
+            if (hours[i] >= target) {
+                ans++;
+            }
+        }
+        return ans;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int numberOfEmployeesWhoMetTarget(vector\<int\>& hours, int target) \{"];
+  BLOCK_1 [shape=box, label="int ans = 0;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i \< hours.size(); i++) \{"];
+  BLOCK_3 [shape=diamond, label="if (hours[i] \>= target) \{"];
+  BLOCK_4 [shape=box, label="ans++;"];
+  BLOCK_5 [shape=box, label="return ans;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_2;
+  BLOCK_5 -> END;
+}
+```
+
+Given the Test Cases:
+input1: hours=[0, 1, 2, 3, 4], target=2
+output1: 3
+
+input2: hours=[5, 5, 5, 5, 5], target=5
+output2: 5
+
+input3: hours=[1, 2, 3, 4, 5], target=1
+output3: 5
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``numberOfEmployeesWhoMetTarget`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> hours1 = List.of(0, 1, 2, 3, 4);
+        System.out.println(numberOfEmployeesWhoMetTarget(hours1, 2));  // 3
+
+        List<Integer> hours2 = List.of(5, 5, 5, 5, 5);
+        System.out.println(numberOfEmployeesWhoMetTarget(hours2, 5));  // 5
+
+        List<Integer> hours3 = List.of(1, 2, 3, 4, 5);
+        System.out.println(numberOfEmployeesWhoMetTarget(hours3, 1));  // 5
+    }
+
+    // BLOCK_0
+    static int numberOfEmployeesWhoMetTarget(List<Integer> hours, int target) {
+        int ans = 0;
+        // BLOCK_1
+        for (int i = 0; i < hours.size(); i++) {
+            // BLOCK_2
+            // BLOCK_3
+            if (hours.get(i) >= target) {
+                // BLOCK_4
+                ans++;
+            }
+        }
+        // BLOCK_5
+        return ans;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int numberOfEmployeesWhoMetTarget(List<Integer> hours, int target) {
+        int ans = 0;
+        
+        for (int i = 0; i < hours.size(); i++) {
+            
+            
+            if (hours.get(i) >= target) {
+                
+                ans++;
+            }
+        }
+        
+        return ans;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to List<Integer>
+--- marked function ---
+     static int numberOfEmployeesWhoMetTarget(List<Integer> hours, int target) { // <Buggy Line>
+         int ans = 0;
+         for (int i = 0; i < hours.size(); i++) {
+             if (hours.get(i) >= target) {
+                 ans++;
+             }
+         }
+         return ans;
+     }

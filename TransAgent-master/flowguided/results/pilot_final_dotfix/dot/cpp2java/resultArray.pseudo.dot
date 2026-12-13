@@ -1,0 +1,14 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="vector<int> resultArray(vector<int> &nums) {"];
+  BLOCK_1 [shape=box, label="vector<int> a{nums[0]}, b{nums[1]};"];
+  BLOCK_2 [shape=diamond, label="for (int i = 2; i < nums.size(); i++) {"];
+  BLOCK_3 [shape=box, label="(a.back() > b.back() ? a : b).push_back(nums[i]);"];
+  BLOCK_4 [shape=box, label="a.insert(a.end(), b.begin(), b.end());\nreturn a;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> BLOCK_2;
+  BLOCK_4 -> END;
+}

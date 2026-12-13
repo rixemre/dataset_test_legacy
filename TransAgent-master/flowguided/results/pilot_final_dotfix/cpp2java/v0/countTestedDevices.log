@@ -1,0 +1,138 @@
+# cpp2java v0 countTestedDevices: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int countTestedDevices(vector<int>& batteryPercentages) {
+        int n = batteryPercentages.size();
+        int need = 0;
+        for (int i = 0; i < n; i++) {
+            if (batteryPercentages[i] > 0) {
+                need++;
+                for (int j = i + 1; j < n; j++) {
+                    batteryPercentages[j] = max(batteryPercentages[j] - 1, 0);
+                }
+            }
+        }
+        return need;
+    }
+
+Given the Test Cases:
+input1: batteryPercentages={100, 90, 80, 70, 60, 50}
+output1: 6
+
+input2: batteryPercentages={0, 0, 0, 0, 0, 0}
+output2: 0
+
+input3: batteryPercentages={100, 100, 100, 100, 100, 100}
+output3: 6
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``countTestedDevices`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<Integer> batteryPercentages1 = new ArrayList<>();
+        batteryPercentages1.add(100);
+        batteryPercentages1.add(90);
+        batteryPercentages1.add(80);
+        batteryPercentages1.add(70);
+        batteryPercentages1.add(60);
+        batteryPercentages1.add(50);
+        System.out.println(countTestedDevices(batteryPercentages1)); // Expected output: 6
+
+        ArrayList<Integer> batteryPercentages2 = new ArrayList<>();
+        batteryPercentages2.add(0);
+        batteryPercentages2.add(0);
+        batteryPercentages2.add(0);
+        batteryPercentages2.add(0);
+        batteryPercentages2.add(0);
+        batteryPercentages2.add(0);
+        System.out.println(countTestedDevices(batteryPercentages2)); // Expected output: 0
+
+        ArrayList<Integer> batteryPercentages3 = new ArrayList<>();
+        batteryPercentages3.add(100);
+        batteryPercentages3.add(100);
+        batteryPercentages3.add(100);
+        batteryPercentages3.add(100);
+        batteryPercentages3.add(100);
+        batteryPercentages3.add(100);
+        System.out.println(countTestedDevices(batteryPercentages3)); // Expected output: 6
+    }
+
+    static int countTestedDevices(ArrayList<Integer> batteryPercentages) {
+        int n = batteryPercentages.size();
+        int need = 0;
+        for (int i = 0; i < n; i++) {
+            if (batteryPercentages.get(i) > 0) {
+                need++;
+                for (int j = i + 1; j < n; j++) {
+                    int newValue = Math.max(batteryPercentages.get(j) - 1, 0);
+                    batteryPercentages.set(j, newValue);
+                }
+            }
+        }
+        return need;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int countTestedDevices(ArrayList<Integer> batteryPercentages) {
+        int n = batteryPercentages.size();
+        int need = 0;
+        for (int i = 0; i < n; i++) {
+            if (batteryPercentages.get(i) > 0) {
+                need++;
+                for (int j = i + 1; j < n; j++) {
+                    int newValue = Math.max(batteryPercentages.get(j) - 1, 0);
+                    batteryPercentages.set(j, newValue);
+                }
+            }
+        }
+        return need;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to ArrayList<Integer>
+--- marked function ---
+     static int countTestedDevices(ArrayList<Integer> batteryPercentages) { // <Buggy Line>
+         int n = batteryPercentages.size();
+         int need = 0;
+         for (int i = 0; i < n; i++) {
+             if (batteryPercentages.get(i) > 0) {
+                 need++;
+                 for (int j = i + 1; j < n; j++) {
+                     int newValue = Math.max(batteryPercentages.get(j) - 1, 0);
+                     batteryPercentages.set(j, newValue);
+                 }
+             }
+         }
+         return need;
+     }

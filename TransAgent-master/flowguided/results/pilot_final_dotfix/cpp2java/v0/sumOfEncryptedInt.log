@@ -1,0 +1,101 @@
+# cpp2java v0 sumOfEncryptedInt: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int sumOfEncryptedInt(vector<int> &nums) {
+        int ans = 0;
+        for (int x: nums) {
+            int mx = 0, base = 0;
+            for (; x; x /= 10) {
+                mx = max(mx, x % 10);
+                base = base * 10 + 1;
+            }
+            ans += mx * base;
+        }
+        return ans;
+    }
+
+Given the Test Cases:
+input1: nums={0}
+output1: 0
+
+input2: nums={1, 2, 3, 4, 5}
+output2: 15
+
+input3: nums={-1, -2, -3, -4, -5}
+output3: 0
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``sumOfEncryptedInt`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+import java.util.Collections;
+
+static int sumOfEncryptedInt(List<Integer> nums) {
+    int ans = 0;
+    for (int x: nums) {
+        int mx = 0, base = 0;
+        for (; x != 0; x /= 10) {
+            mx = Math.max(mx, x % 10);
+            base = base * 10 + 1;
+        }
+        ans += mx * base;
+    }
+    return ans;
+}
+```
+
+
+===== EXTRACTED CODE =====
+static int sumOfEncryptedInt(List<Integer> nums) {
+    int ans = 0;
+    for (int x: nums) {
+        int mx = 0, base = 0;
+        for (; x != 0; x /= 10) {
+            mx = Math.max(mx, x % 10);
+            base = base * 10 + 1;
+        }
+        ans += mx * base;
+    }
+    return ans;
+}
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to List<Integer>
+--- marked function ---
+ static int sumOfEncryptedInt(List<Integer> nums) { // <Buggy Line>
+     int ans = 0;
+     for (int x: nums) {
+         int mx = 0, base = 0;
+         for (; x != 0; x /= 10) {
+             mx = Math.max(mx, x % 10);
+             base = base * 10 + 1;
+         }
+         ans += mx * base;
+     }
+     return ans;
+ }

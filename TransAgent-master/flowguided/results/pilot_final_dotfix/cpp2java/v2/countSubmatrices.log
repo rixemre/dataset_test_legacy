@@ -1,0 +1,191 @@
+# cpp2java v2 countSubmatrices: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int countSubmatrices(vector<vector<int>> &grid, int k) {
+        int ans = 0, m = grid.size(), n = grid[0].size();
+        vector<vector<int>> sum(m + 1, vector<int>(n + 1));
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                sum[i + 1][j + 1] = sum[i + 1][j] + sum[i][j + 1] - sum[i][j] + grid[i][j];
+                ans += sum[i + 1][j + 1] <= k;
+            }
+        }
+        return ans;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int countSubmatrices(vector<vector<int>> &grid, int k) {"];
+  BLOCK_1 [shape=box, label="int ans = 0, m = grid.size(), n = grid[0].size();\nvector<vector<int>> sum(m + 1, vector<int>(n + 1));"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i < m; i++) {"];
+  BLOCK_3 [shape=diamond, label="for (int j = 0; j < n; j++) {"];
+  BLOCK_4 [shape=box, label="sum[i + 1][j + 1] = sum[i + 1][j] + sum[i][j + 1] - sum[i][j] + grid[i][j];\nans += sum[i + 1][j + 1] <= k;"];
+  BLOCK_5 [shape=box, label="return ans;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_5 -> END;
+}
+```
+
+Given the Test Cases:
+input1: grid={{1,0,1},{1,1,0},{0,1,1}}, k=2
+output1: 5
+
+input2: grid={{1,1,1},{1,1,1},{1,1,1}}, k=3
+output2: 5
+
+input3: grid={{1,0,1,0},{0,1,0,1},{1,0,1,0}}, k=3
+output3: 9
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``countSubmatrices`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        int[][] grid1 = {{1,0,1},{1,1,0},{0,1,1}};
+        int k1 = 2;
+        System.out.println(countSubmatrices(convertToList(grid1), k1)); // Expected output: 5
+
+        int[][] grid2 = {{1,1,1},{1,1,1},{1,1,1}};
+        int k2 = 3;
+        System.out.println(countSubmatrices(convertToList(grid2), k2)); // Expected output: 5
+
+        int[][] grid3 = {{1,0,1,0},{0,1,0,1},{1,0,1,0}};
+        int k3 = 3;
+        System.out.println(countSubmatrices(convertToList(grid3), k3)); // Expected output: 9
+    }
+
+    // BLOCK_0
+    static int countSubmatrices(List<List<Integer>> grid, int k) {
+        int ans = 0, m = grid.size(), n = grid.get(0).size();
+        List<List<Integer>> sum = new ArrayList<>();
+        for(int i = 0; i <= m; i++) {
+            List<Integer> row = new ArrayList<>();
+            for(int j = 0; j <= n; j++) {
+                row.add(0);
+            }
+            sum.add(row);
+        }
+        // BLOCK_1
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                // BLOCK_4
+                sum.get(i + 1).set(j + 1, sum.get(i + 1).get(j) + sum.get(i).get(j + 1) - sum.get(i).get(j) + grid.get(i).get(j));
+                if(sum.get(i + 1).get(j + 1) <= k) {
+                    ans++;
+                }
+            }
+        }
+        return ans;
+    }
+
+    static List<List<Integer>> convertToList(int[][] arr) {
+        List<List<Integer>> list = new ArrayList<>();
+        for (int i = 0; i < arr.length; i++) {
+            List<Integer> row = new ArrayList<>();
+            for (int j = 0; j < arr[0].length; j++) {
+                row.add(arr[i][j]);
+            }
+            list.add(row);
+        }
+        return list;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int countSubmatrices(List<List<Integer>> grid, int k) {
+        int ans = 0, m = grid.size(), n = grid.get(0).size();
+        List<List<Integer>> sum = new ArrayList<>();
+        for(int i = 0; i <= m; i++) {
+            List<Integer> row = new ArrayList<>();
+            for(int j = 0; j <= n; j++) {
+                row.add(0);
+            }
+            sum.add(row);
+        }
+        
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                
+                sum.get(i + 1).set(j + 1, sum.get(i + 1).get(j) + sum.get(i).get(j + 1) - sum.get(i).get(j) + grid.get(i).get(j));
+                if(sum.get(i + 1).get(j + 1) <= k) {
+                    ans++;
+                }
+            }
+        }
+        return ans;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[][] cannot be converted to List<List<Integer>>
+--- marked function ---
+     static int countSubmatrices(List<List<Integer>> grid, int k) { // <Buggy Line>
+         int ans = 0, m = grid.size(), n = grid.get(0).size();
+         List<List<Integer>> sum = new ArrayList<>();
+         for(int i = 0; i <= m; i++) {
+             List<Integer> row = new ArrayList<>();
+             for(int j = 0; j <= n; j++) {
+                 row.add(0);
+             }
+             sum.add(row);
+         }
+         for (int i = 0; i < m; i++) {
+             for (int j = 0; j < n; j++) {
+                 sum.get(i + 1).set(j + 1, sum.get(i + 1).get(j) + sum.get(i).get(j + 1) - sum.get(i).get(j) + grid.get(i).get(j));
+                 if(sum.get(i + 1).get(j + 1) <= k) {
+                     ans++;
+                 }
+             }
+         }
+         return ans;
+     }

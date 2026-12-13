@@ -1,0 +1,41 @@
+{
+  "direction": "cpp2java",
+  "variant": "v2",
+  "task_id": "maxBottlesDrunk",
+  "source_Lan": "cpp###maxBottlesDrunk.cpp",
+  "pass": true,
+  "error_type": "pass",
+  "testResult": 1,
+  "compileResult": 1,
+  "state": "Correct",
+  "iof": "",
+  "prompt_tokens": 1125,
+  "output_tokens": 124,
+  "seconds": 48.7,
+  "done_reason": "stop",
+  "prompt_chars": 3199,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS and lone non-ASCII bytes banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "compliance": 1.0
+  },
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-13 04:36:12"
+}

@@ -1,0 +1,17 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `minRectanglesToCoverPoints` with parameters `points` (a list of lists of integers) and `w` (an integer)"];
+  BLOCK_1 [shape=box, label="Sort `points` by the first element of each sublist (x-coordinate) in ascending order; set `ans` to 0 and `x2` to -1"];
+  BLOCK_2 [shape=diamond, label="Iterate through each sublist `[x, _]` in `points`"];
+  BLOCK_3 [shape=diamond, label="Check if `x` is greater than `x2`"];
+  BLOCK_4 [shape=box, label="Increment `ans` by 1 and set `x2` to `x + w`"];
+  BLOCK_5 [shape=box, label="Return `ans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_2;
+  BLOCK_5 -> END;
+}

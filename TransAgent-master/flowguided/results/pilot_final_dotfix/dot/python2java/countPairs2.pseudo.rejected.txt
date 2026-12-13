@@ -1,0 +1,14 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `countPairs2` with parameters `nums` (a list of integers) and `target` (an integer)"];
+  BLOCK_1 [shape=box, label="Iterate through all pairs of numbers `x` and `y` in `nums` using combinations"];
+  BLOCK_2 [shape=box, label="For each pair, check if `x + y` is less than `target`"];
+  BLOCK_3 [shape=box, label="If the condition is true, add 1 to `total`"];
+  BLOCK_4 [shape=box, label="Return `total`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_1 [label="no"];
+  BLOCK_3 -> BLOCK_1;
+  BLOCK_4 -> END;
+}

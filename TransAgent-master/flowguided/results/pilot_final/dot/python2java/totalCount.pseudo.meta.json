@@ -1,0 +1,16 @@
+{
+  "task_id": "totalCount",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 79.0,
+      "prompt_tokens": 1814,
+      "output_tokens": 353,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 79.0
+}

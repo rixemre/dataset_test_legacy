@@ -1,0 +1,36 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `numberOfSubstrings` with parameter `s` (a string of '0's and '1's)"];
+  BLOCK_1 [shape=box, label="Calculate the length of `s` and assign it to `n`"];
+  BLOCK_2 [shape=box, label="Create a list `a` of indices where `s` contains '0's; also append `n` to `a`"];
+  BLOCK_3 [shape=box, label="Calculate `tot1` as `n - len(a)`; set `ans` to 0 and `i` to 0"];
+  BLOCK_4 [shape=diamond, label="Iterate through each character `b` and its index `left` in `s`"];
+  BLOCK_5 [shape=diamond, label="Check if `b` is '1'"];
+  BLOCK_6 [shape=box, label="Add `a[i] - left` to `ans`"];
+  BLOCK_7 [shape=diamond, label="Iterate through each index `k` in the range of `i` to `len(a) - 1`"];
+  BLOCK_8 [shape=box, label="Calculate `cnt0` as `k - i + 1`"];
+  BLOCK_9 [shape=diamond, label="Check if `cnt0 * cnt0` is greater than `tot1`"];
+  BLOCK_10 [shape=box, label="Calculate `cnt1` as `a[k] - left - (k - i)\n\nAdd `max(a[k + 1] - a[k] - max(cnt0 * cnt0 - cnt1, 0), 0)` to `ans`"];
+  BLOCK_11 [shape=diamond, label="Check if `b` is '0'"];
+  BLOCK_12 [shape=box, label="Increment `i` by 1"];
+  BLOCK_13 [shape=box, label="Return `ans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_13 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_7 [label="no"];
+  BLOCK_6 -> BLOCK_7;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_11 [label="no"];
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_11 [label="yes"];
+  BLOCK_9 -> BLOCK_10 [label="no"];
+  BLOCK_10 -> BLOCK_7;
+  BLOCK_11 -> BLOCK_12 [label="yes"];
+  BLOCK_11 -> BLOCK_4 [label="no"];
+  BLOCK_12 -> BLOCK_4;
+  BLOCK_13 -> END;
+}

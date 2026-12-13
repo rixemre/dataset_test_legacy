@@ -1,0 +1,125 @@
+# python2java v0 ForYou: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def ForYou( n : int, arr : List[int], m : int, order : List[List[int]]) -> int:
+    diff = [0] * (n + 1)
+    for it in order:
+        diff[it[0] - 1] += 1
+        diff[it[1]] -= 1
+    for i in range(1, n):
+        diff[i] += diff[i - 1]
+    diff.pop()
+    diff.sort()
+    arr.sort()
+    ans = 0
+    mod = int(1e9) + 7
+    for i in range(n):
+        ans += diff[i] * arr[i]
+        ans %= mod
+    return ans
+
+Given the Test Cases:
+input1: n=5, arr=[1, 2, 3, 4, 5], m=3, order=[[1, 3], [2, 4], [1, 5]]
+output1: 38
+
+input2: n=0, arr=[], m=0, order=[]
+output2: 0
+
+input3: n=1, arr=[10], m=1, order=[[1, 1]]
+output3: 10
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``ForYou`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = 5;
+        int[] arr = {1, 2, 3, 4, 5};
+        int m = 3;
+        int[][] order = {{1, 3}, {2, 4}, {1, 5}};
+        System.out.println(ForYou(n, arr, m, order));  // Output: 38
+    }
+
+    static int ForYou(int n, int[] arr, int m, int[][] order) {
+        int[] diff = new int[n + 1];
+        for (int[] it : order) {
+            diff[it[0] - 1] += 1;
+            diff[it[1]] -= 1;
+        }
+        for (int i = 1; i < n; i++) {
+            diff[i] += diff[i - 1];
+        }
+        Arrays.sort(diff, 0, n);
+        Arrays.sort(arr);
+        int ans = 0;
+        int mod = (int)Math.pow(10, 9) + 7;
+        for (int i = 0; i < n; i++) {
+            ans += diff[i] * arr[i];
+            ans %= mod;
+        }
+        return ans;
+    }
+}
+```
+
+This Java code defines a function `ForYou` that takes four parameters: an integer `n`, an array `arr` of integers, an integer `m`, and a 2D array `order`. The function calculates the difference array, sorts the arrays, and then calculates the answer by multiplying the elements of the difference array and the array `arr` and taking the modulus of the result. The function returns the calculated answer.
+
+
+===== EXTRACTED CODE =====
+    static int ForYou(int n, int[] arr, int m, int[][] order) {
+        int[] diff = new int[n + 1];
+        for (int[] it : order) {
+            diff[it[0] - 1] += 1;
+            diff[it[1]] -= 1;
+        }
+        for (int i = 1; i < n; i++) {
+            diff[i] += diff[i - 1];
+        }
+        Arrays.sort(diff, 0, n);
+        Arrays.sort(arr);
+        int ans = 0;
+        int mod = (int)Math.pow(10, 9) + 7;
+        for (int i = 0; i < n; i++) {
+            ans += diff[i] * arr[i];
+            ans %= mod;
+        }
+        return ans;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":38}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":10}
+--------
+Expect_output:{"FINAL":9}
+--------
+Expect_output:{"FINAL":25}

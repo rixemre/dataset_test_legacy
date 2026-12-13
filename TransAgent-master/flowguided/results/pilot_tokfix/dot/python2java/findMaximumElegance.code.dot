@@ -1,0 +1,31 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def findMaximumElegance( items: List[List[int]], k: int) -\> int:"];
+  BLOCK_1 [shape=box, label="items.sort(key = lambda item: -item[0])\ncategorySet = set()\nres, profit = 0, 0\nst = []"];
+  BLOCK_2 [shape=diamond, label="for i, item in enumerate(items):"];
+  BLOCK_3 [shape=diamond, label="if i \< k:"];
+  BLOCK_4 [shape=box, label="profit += item[0]"];
+  BLOCK_5 [shape=diamond, label="if item[1] in categorySet:"];
+  BLOCK_6 [shape=box, label="st.append(item[0])"];
+  BLOCK_7 [shape=box, label="categorySet.add(item[1])"];
+  BLOCK_8 [shape=diamond, label="elif item[1] not in categorySet and len(st) \> 0:"];
+  BLOCK_9 [shape=box, label="profit += item[0] - st.pop()\ncategorySet.add(item[1])"];
+  BLOCK_10 [shape=box, label="res = max(res, profit + len(categorySet) * len(categorySet))"];
+  BLOCK_11 [shape=box, label="return res"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_11 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_8 [label="no"];
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_7 [label="no"];
+  BLOCK_6 -> BLOCK_10;
+  BLOCK_7 -> BLOCK_10;
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_10 [label="no"];
+  BLOCK_9 -> BLOCK_10;
+  BLOCK_10 -> BLOCK_2;
+  BLOCK_11 -> END;
+}

@@ -1,0 +1,130 @@
+# cpp2java v2 countDigits: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+int countDigits(int num) {
+        int t = num, res = 0;
+        while (t) {
+            if (num % (t % 10) == 0) {
+                res += 1;
+            }
+            t /= 10;
+        }
+        return res;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int countDigits(int num) \{"];
+  BLOCK_1 [shape=box, label="int t = num, res = 0;"];
+  BLOCK_2 [shape=diamond, label="while (t) \{"];
+  BLOCK_3 [shape=diamond, label="if (num % (t % 10) == 0) \{"];
+  BLOCK_4 [shape=box, label="res += 1;"];
+  BLOCK_5 [shape=box, label="t /= 10;"];
+  BLOCK_6 [shape=box, label="return res;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_2;
+  BLOCK_6 -> END;
+}
+```
+
+Given the Test Cases:
+input1: num=0
+output1: 0
+
+input2: num=-123456
+output2: 5
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``countDigits`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+// BLOCK_0
+public static int countDigits(int num) {
+  // BLOCK_1
+  int t = num, res = 0;
+  // BLOCK_2
+  while (t != 0) {
+    // BLOCK_3
+    if (num % (t % 10) == 0) {
+      // BLOCK_4
+      res += 1;
+    }
+    // BLOCK_5
+    t /= 10;
+  }
+  // BLOCK_6
+  return res;
+}
+```
+
+
+===== EXTRACTED CODE =====
+public static int countDigits(int num) {
+  
+  int t = num, res = 0;
+  
+  while (t != 0) {
+    
+    if (num % (t % 10) == 0) {
+      
+      res += 1;
+    }
+    
+    t /= 10;
+  }
+  
+  return res;
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":5}
+--------
+Expect_output:{"FINAL":2}

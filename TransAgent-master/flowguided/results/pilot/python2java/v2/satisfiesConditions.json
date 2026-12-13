@@ -1,0 +1,40 @@
+{
+  "direction": "python2java",
+  "variant": "v2",
+  "task_id": "satisfiesConditions",
+  "source_Lan": "python###satisfiesConditions.py",
+  "pass": false,
+  "error_type": "compile_error",
+  "testResult": 0,
+  "compileResult": 0,
+  "state": null,
+  "iof": null,
+  "prompt_tokens": 1324,
+  "output_tokens": 419,
+  "seconds": 511.3,
+  "done_reason": "stop",
+  "prompt_chars": 3515,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "extra": [],
+    "compliance": 0.667
+  },
+  "paper_ict_testResult": 0,
+  "finished_at": "2026-12-12 13:31:02"
+}

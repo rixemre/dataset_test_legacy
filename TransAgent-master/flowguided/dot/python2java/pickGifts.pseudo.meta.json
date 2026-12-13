@@ -1,0 +1,16 @@
+{
+  "task_id": "pickGifts",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 209.7,
+      "prompt_tokens": 1899,
+      "output_tokens": 365,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 209.7
+}

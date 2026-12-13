@@ -1,0 +1,32 @@
+{
+  "task_id": "countPairs2",
+  "status": "v2_failed",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "nodes added: BLOCK_2; edges differ; missing BLOCK_1->END; added BLOCK_1->BLOCK_2, BLOCK_2->END",
+      "seconds": 41.2,
+      "prompt_tokens": 1634,
+      "output_tokens": 204,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 1,
+      "reason": "nodes added: BLOCK_2, BLOCK_3, BLOCK_4; edges differ; missing BLOCK_1->END; added BLOCK_1->BLOCK_2, BLOCK_2->BLOCK_1 [no], BLOCK_2->BLOCK_3 [yes], BLOCK_3->BLOCK_1, BLOCK_4->END",
+      "seconds": 52.4,
+      "prompt_tokens": 1717,
+      "output_tokens": 274,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 2,
+      "reason": "nodes added: BLOCK_2, BLOCK_3, BLOCK_4; edges differ; missing BLOCK_1->END; added BLOCK_1->BLOCK_2, BLOCK_2->BLOCK_1 [no], BLOCK_2->BLOCK_3 [yes], BLOCK_3->BLOCK_1, BLOCK_4->END",
+      "seconds": 53.3,
+      "prompt_tokens": 1764,
+      "output_tokens": 274,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 3,
+  "seconds": 146.9
+}

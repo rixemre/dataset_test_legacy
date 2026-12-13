@@ -1,0 +1,31 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `findMaximumElegance` with parameters `items` (a list of lists of integers) and `k` (an integer)"];
+  BLOCK_1 [shape=box, label="Sort `items` in descending order based on the first element of each sublist (`items.sort(key = lambda item: -item[0])`)\nInitialize an empty set `categorySet`, integers `res` and `profit` to 0\nInitialize an empty stack `st`"];
+  BLOCK_2 [shape=diamond, label="Iterate through each index `i` and sublist `item` in `items`"];
+  BLOCK_3 [shape=diamond, label="Check if `i` is less than `k`"];
+  BLOCK_4 [shape=box, label="Add the first element of `item` to `profit`"];
+  BLOCK_5 [shape=diamond, label="Check if the second element of `item` is in `categorySet`"];
+  BLOCK_6 [shape=box, label="Push the first element of `item` into `st`"];
+  BLOCK_7 [shape=box, label="Add the second element of `item` to `categorySet`"];
+  BLOCK_8 [shape=diamond, label="Check if the second element of `item` is not in `categorySet` and `st` is not empty"];
+  BLOCK_9 [shape=box, label="Subtract the top element of `st` from the first element of `item` and add it to `profit`\nAdd the second element of `item` to `categorySet`"];
+  BLOCK_10 [shape=box, label="Update `res` with the maximum of `res` and `profit + len(categorySet) * len(categorySet)`"];
+  BLOCK_11 [shape=box, label="Return `res`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_11 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_8 [label="no"];
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_7 [label="no"];
+  BLOCK_6 -> BLOCK_10;
+  BLOCK_7 -> BLOCK_10;
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_10 [label="no"];
+  BLOCK_9 -> BLOCK_10;
+  BLOCK_10 -> BLOCK_2;
+  BLOCK_11 -> END;
+}

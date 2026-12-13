@@ -1,0 +1,144 @@
+
+===== java2python :: inputOutput_runCheckTestFG_Refine =====
+  0%|          | 0/8 [00:00<?, ?it/s]java###ANDequalOR_Test.java
+java###findGoodPairs_Test.java
+java###HeightTower_Test.java
+java###ForYou_Test.java
+java###minJumps_Test.java
+java###countSubmatrices_Test.java
+java###maxBottlesDrunk_Test.java
+iterative_count:  0
+Creat floder....
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin`
+[ollama] 87s  in=709 out=281
+/home/uraldagistan/transagent/venv/lib/python3.14/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.
+  warn("{} is deprecated. Use {} instead.".format(old, new), FutureWarning)
+Creat floder....
+Creat floder....
+Creat floder....
+Inference: ....
+[ollama] 61s  in=531 out=216
+Creat floder....
+Creat floder....
+Creat floder....
+Creat floder....
+iterative_count:  1
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin`
+[ollama] 49s  in=680 out=257
+Creat floder....
+Creat floder....
+Inference: ....
+[ollama] 49s  in=443 out=166
+Creat floder....
+Creat floder....
+Creat floder....
+Creat floder....
+iterative_count:  2
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin`
+[ollama] 50s  in=659 out=241
+Creat floder....
+Creat floder....
+ 88%|████████▊ | 7/8 [06:17<00:53, 53.93s/it]java###sumDigitDifferences_Test.java
+iterative_count:  0
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin`
+[ollama] 89s  in=819 out=320
+100%|██████████| 8/8 [07:55<00:00, 61.42s/it]100%|██████████| 8/8 [07:55<00:00, 59.45s/it]
+===== done inputOutput_runCheckTestFG_Refine in 476s =====
+
+===== java2python :: inputOutput_runCheckTestFG_Further =====
+  0%|          | 0/8 [00:00<?, ?it/s]java###ANDequalOR_Test.java
+java###findGoodPairs_Test.java
+java###HeightTower_Test.java
+java###ForYou_Test.java
+java###minJumps_Test.java
+java###countSubmatrices_Test.java
+java###maxBottlesDrunk_Test.java
+iterative_count:  0
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/maxBottlesDrunk_Test.bin`
+[ollama] 44s  in=659 out=241
+Creat floder....
+Creat floder....
+Inference: ....
+[ollama] 57s  in=337 out=315
+Creat floder....
+Creat floder....
+Creat floder....
+Creat floder....
+ 88%|████████▊ | 7/8 [02:05<00:17, 17.93s/it]java###sumDigitDifferences_Test.java
+iterative_count:  0
+Parsing code at: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java - language: `JAVASRC`
+[+] Running language frontend
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /home/uraldagistan/transagent/joern/joern-cli/javasrc2cpg -J-Xmx2992m /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.java --output /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+[+] Applying default overlays
+Successfully wrote graph to: /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin
+To load the graph, type `joern /home/uraldagistan/transagent/gen_cfg/manually/java2python/sumDigitDifferences_Test.bin`
+[ollama] 60s  in=819 out=320
+100%|██████████| 8/8 [03:14<00:00, 26.60s/it]100%|██████████| 8/8 [03:14<00:00, 24.32s/it]
+===== done inputOutput_runCheckTestFG_Further in 195s =====

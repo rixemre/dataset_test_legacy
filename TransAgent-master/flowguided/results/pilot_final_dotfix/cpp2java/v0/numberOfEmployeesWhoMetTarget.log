@@ -1,0 +1,88 @@
+# cpp2java v0 numberOfEmployeesWhoMetTarget: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int numberOfEmployeesWhoMetTarget(vector<int>& hours, int target) {
+        int ans = 0;
+        for (int i = 0; i < hours.size(); i++) {
+            if (hours[i] >= target) {
+                ans++;
+            }
+        }
+        return ans;
+    }
+
+Given the Test Cases:
+input1: hours=[0, 1, 2, 3, 4], target=2
+output1: 3
+
+input2: hours=[5, 5, 5, 5, 5], target=5
+output2: 5
+
+input3: hours=[1, 2, 3, 4, 5], target=1
+output3: 5
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``numberOfEmployeesWhoMetTarget`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.ArrayList;
+
+static int numberOfEmployeesWhoMetTarget(ArrayList<Integer> hours, int target) {
+    int ans = 0;
+    for (int i = 0; i < hours.size(); i++) {
+        if (hours.get(i) >= target) {
+            ans++;
+        }
+    }
+    return ans;
+}
+```
+
+
+===== EXTRACTED CODE =====
+static int numberOfEmployeesWhoMetTarget(ArrayList<Integer> hours, int target) {
+    int ans = 0;
+    for (int i = 0; i < hours.size(); i++) {
+        if (hours.get(i) >= target) {
+            ans++;
+        }
+    }
+    return ans;
+}
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to ArrayList<Integer>
+--- marked function ---
+ static int numberOfEmployeesWhoMetTarget(ArrayList<Integer> hours, int target) { // <Buggy Line>
+     int ans = 0;
+     for (int i = 0; i < hours.size(); i++) {
+         if (hours.get(i) >= target) {
+             ans++;
+         }
+     }
+     return ans;
+ }

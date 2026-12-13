@@ -1,0 +1,53 @@
+{
+  "direction": "python2java",
+  "variant": "v2",
+  "task_id": "minFlips",
+  "source_Lan": "python###minFlips.py",
+  "pass": false,
+  "error_type": "wrong_output",
+  "testResult": 0,
+  "compileResult": 1,
+  "state": "LogicERROR",
+  "iof": "ERROR",
+  "prompt_tokens": 1590,
+  "output_tokens": 439,
+  "seconds": 158.0,
+  "done_reason": "stop",
+  "prompt_chars": 4428,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS and lone non-ASCII bytes banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "extra": [],
+    "compliance": 0.833
+  },
+  "paper_ict_testResult": 0,
+  "finished_at": "2026-12-12 23:20:09"
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "satisfiesConditions",
+  "blocks": 6,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "loop_nodes": [],
+  "edges": 9,
+  "diamonds": 3,
+  "branches_labelled": 3,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/python2java/satisfiesConditions_1797017797806",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 29.2,
+  "status": "ok"
+}

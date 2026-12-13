@@ -1,0 +1,19 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `distMoney` with parameters `money` (an integer) and `children` (an integer)"];
+  BLOCK_1 [shape=diamond, label="Check if `money` is less than `children`"];
+  BLOCK_2 [shape=box, label="If yes, return `-1`"];
+  BLOCK_3 [shape=box, label="Subtract `children` from `money`\nCalculate the minimum of `money` floor-divided by `7` and `children`\nSubtract the product of `cnt` (the result) and `7` from `money`\nSubtract `cnt` from `children`"];
+  BLOCK_4 [shape=diamond, label="Check if `children` is equal to `0` and `money` is greater than `0`, or if `children` is equal to `1` and `money` is equal to `3`"];
+  BLOCK_5 [shape=box, label="Subtract `1` from `cnt`"];
+  BLOCK_6 [shape=box, label="Return `cnt`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2 [label="yes"];
+  BLOCK_1 -> BLOCK_3 [label="no"];
+  BLOCK_2 -> END;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> END;
+}

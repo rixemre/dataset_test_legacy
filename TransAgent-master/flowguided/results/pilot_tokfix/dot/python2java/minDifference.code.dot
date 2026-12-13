@@ -1,0 +1,20 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minDifference( n: int, arr: List[int], x: int) -\> int:"];
+  BLOCK_1 [shape=box, label="ans = n + 1"];
+  BLOCK_2 [shape=diamond, label="for i in range(n - 1):"];
+  BLOCK_3 [shape=diamond, label="for j in range(i + 1, n):"];
+  BLOCK_4 [shape=diamond, label="if (arr[i] ^ arr[j]) \<= x:"];
+  BLOCK_5 [shape=box, label="ans = min(ans, j - i)"];
+  BLOCK_6 [shape=box, label="return -1 if ans == n + 1 else ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_3 [label="no"];
+  BLOCK_5 -> BLOCK_3;
+  BLOCK_6 -> END;
+}

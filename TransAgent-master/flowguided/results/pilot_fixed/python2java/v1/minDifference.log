@@ -1,0 +1,144 @@
+# python2java v1 minDifference: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def minDifference( n: int, arr: List[int], x: int) -> int:
+        ans = n + 1
+        for i in range(n - 1):
+            for j in range(i + 1, n):
+                if (arr[i] ^ arr[j]) <= x:
+                    ans = min(ans, j - i)
+        return -1 if ans == n + 1 else ans
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def minDifference( n: int, arr: List[int], x: int) -\> int:"];
+  BLOCK_1 [shape=box, label="ans = n + 1"];
+  BLOCK_2 [shape=diamond, label="for i in range(n - 1):"];
+  BLOCK_3 [shape=diamond, label="for j in range(i + 1, n):"];
+  BLOCK_4 [shape=diamond, label="if (arr[i] ^ arr[j]) \<= x:"];
+  BLOCK_5 [shape=box, label="ans = min(ans, j - i)"];
+  BLOCK_6 [shape=box, label="return -1 if ans == n + 1 else ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_3 [label="no"];
+  BLOCK_5 -> BLOCK_3;
+  BLOCK_6 -> END;
+}
+```
+
+Given the Test Cases:
+input1: n=0, arr=[], x=5
+output1: -1
+
+input2: n=2, arr=[3, 2], x=1
+output2: 1
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``minDifference`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] arr = {};
+        System.out.println(minDifference(0, arr, 5)); // output: -1
+        arr = new int[]{3, 2};
+        System.out.println(minDifference(2, arr, 1)); // output: 1
+    }
+
+    // BLOCK_0
+    static int minDifference(int n, int[] arr, int x) {
+        int ans = n + 1;
+        // BLOCK_1
+        for (int i = 0; i < n - 1; i++) {
+            // BLOCK_2
+            for (int j = i + 1; j < n; j++) {
+                // BLOCK_4
+                if ((arr[i] ^ arr[j]) <= x) {
+                    // BLOCK_5
+                    ans = Math.min(ans, j - i);
+                }
+            }
+        }
+        // BLOCK_6
+        return ans == n + 1 ? -1 : ans;
+    }
+}
+```
+
+In the Java code, the `^` operator is used for bitwise XOR operation. The `Math.min()` function is used to find the minimum of two numbers. The `if` statement is used to check the condition. The `for` loops are used to iterate over the array. The `return` statement is used to return the result.
+
+
+===== EXTRACTED CODE =====
+    static int minDifference(int n, int[] arr, int x) {
+        int ans = n + 1;
+        
+        for (int i = 0; i < n - 1; i++) {
+            
+            for (int j = i + 1; j < n; j++) {
+                
+                if ((arr[i] ^ arr[j]) <= x) {
+                    
+                    ans = Math.min(ans, j - i);
+                }
+            }
+        }
+        
+        return ans == n + 1 ? -1 : ans;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":-1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}

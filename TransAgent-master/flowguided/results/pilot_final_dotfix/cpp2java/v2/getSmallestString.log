@@ -1,0 +1,155 @@
+# cpp2java v2 getSmallestString: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    string getSmallestString(string s, int k) {
+        for (int i = 0; i < s.length(); i++) {
+            int dis = min(s[i] - 'a', 'z' - s[i] + 1);
+            if (dis > k) {
+                s[i] -= k;
+                break;
+            }
+            s[i] = 'a';
+            k -= dis;
+        }
+        return s;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="string getSmallestString(string s, int k) \{"];
+  BLOCK_1 [shape=diamond, label="for (int i = 0; i < s.length(); i++) \{"];
+  BLOCK_2 [shape=box, label="int dis = min(s[i] - 'a', 'z' - s[i] + 1);"];
+  BLOCK_3 [shape=diamond, label="if (dis > k) \{"];
+  BLOCK_4 [shape=box, label="s[i] -= k;"];
+  BLOCK_5 [shape=box, label="s[i] = 'a';\nk -= dis;"];
+  BLOCK_6 [shape=box, label="return s;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2 [label="yes"];
+  BLOCK_1 -> BLOCK_6 [label="no"];
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_6;
+  BLOCK_5 -> BLOCK_1;
+  BLOCK_6 -> END;
+}
+```
+
+Given the Test Cases:
+input1: s="abc", k=2
+output1: "aab"
+
+input2: s="xyz", k=3
+output2: "ayz"
+
+input3: s="aaa", k=1
+output3: "aaa"
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``getSmallestString`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.lang.Math;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(getSmallestString("abc", 2)); // "aab"
+        System.out.println(getSmallestString("xyz", 3)); // "ayz"
+        System.out.println(getSmallestString("aaa", 1)); // "aaa"
+    }
+
+    // BLOCK_0
+    static String getSmallestString(String s, int k) {
+        for (int i = 0; i < s.length(); i++) {
+            // BLOCK_2
+            int dis = Math.min(s.charAt(i) - 'a', 'z' - s.charAt(i) + 1);
+            // BLOCK_3
+            if (dis > k) {
+                // BLOCK_4
+                s = s.substring(0, i) + (char)(s.charAt(i) - k) + s.substring(i + 1);
+                break;
+            } else {
+                // BLOCK_5
+                s = s.substring(0, i) + 'a' + s.substring(i + 1);
+                k -= dis;
+            }
+        }
+        // BLOCK_6
+        return s;
+    }
+}
+```
+
+In the Java code, we use the `Math.min()` function to find the minimum of two numbers. We also use the `String.substring()` function to get a substring of the original string. The `charAt(i)` function is used to get the character at the i-th position in the string. The `(char)` cast is used to convert an integer to a character.
+
+
+===== EXTRACTED CODE =====
+    static String getSmallestString(String s, int k) {
+        for (int i = 0; i < s.length(); i++) {
+            
+            int dis = Math.min(s.charAt(i) - 'a', 'z' - s.charAt(i) + 1);
+            
+            if (dis > k) {
+                
+                s = s.substring(0, i) + (char)(s.charAt(i) - k) + s.substring(i + 1);
+                break;
+            } else {
+                
+                s = s.substring(0, i) + 'a' + s.substring(i + 1);
+                k -= dis;
+            }
+        }
+        
+        return s;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":"aab"}
+--------
+Expect_output:{"FINAL":"ayz"}
+--------
+Expect_output:{"FINAL":"aaa"}
+--------
+Expect_output:{"FINAL":"aaz"}
+--------
+Expect_output:{"FINAL":"aaz"}

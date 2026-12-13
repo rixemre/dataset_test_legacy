@@ -1,0 +1,16 @@
+{
+  "task_id": "AreEqual",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 103.6,
+      "prompt_tokens": 2007,
+      "output_tokens": 473,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 103.6
+}

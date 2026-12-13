@@ -1,0 +1,196 @@
+# python2java v1 sumOfPower: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def sumOfPower( nums: List[int], k: int) -> int:
+    MOD = 1_000_000_007
+    n = len(nums)
+    f = [[0] * (n + 1) for _ in range(k + 1)]
+    f[0][0] = 1
+    for i, x in enumerate(nums):
+        for j in range(k, x - 1, -1):
+            for c in range(i + 1, 0, -1):
+                f[j][c] = (f[j][c] + f[j - x][c - 1]) % MOD
+    ans = 0
+    pow2 = 1
+    for i in range(n, 0, -1):
+        ans = (ans + f[k][i] * pow2) % MOD
+        pow2 = pow2 * 2 % MOD
+    return ans
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def sumOfPower( nums: List[int], k: int) -\> int:"];
+  BLOCK_1 [shape=box, label="MOD = 1_000_000_007\nn = len(nums)"];
+  BLOCK_2 [shape=box, label="f = [[0] * (n + 1) for _ in range(k + 1)]"];
+  BLOCK_3 [shape=box, label="f[0][0] = 1"];
+  BLOCK_4 [shape=diamond, label="for i, x in enumerate(nums):"];
+  BLOCK_5 [shape=diamond, label="for j in range(k, x - 1, -1):"];
+  BLOCK_6 [shape=diamond, label="for c in range(i + 1, 0, -1):"];
+  BLOCK_7 [shape=box, label="f[j][c] = (f[j][c] + f[j - x][c - 1]) % MOD"];
+  BLOCK_8 [shape=box, label="ans = 0\npow2 = 1"];
+  BLOCK_9 [shape=diamond, label="for i in range(n, 0, -1):"];
+  BLOCK_10 [shape=box, label="ans = (ans + f[k][i] * pow2) % MOD\npow2 = pow2 * 2 % MOD"];
+  BLOCK_11 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_8 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_4 [label="no"];
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_5 [label="no"];
+  BLOCK_7 -> BLOCK_6;
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_10 [label="yes"];
+  BLOCK_9 -> BLOCK_11 [label="no"];
+  BLOCK_10 -> BLOCK_9;
+  BLOCK_11 -> END;
+}
+```
+
+Given the Test Cases:
+input1: nums=[1,2,3], k=6
+output1: 1
+
+input2: nums=[4,5,6], k=15
+output2: 1
+
+input3: nums=[7,8,9], k=24
+output3: 1
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``sumOfPower`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+// BLOCK_0
+public static int sumOfPower(int[] nums, int k) {
+    // BLOCK_1
+    final int MOD = (int)1e9 + 7;
+    int n = nums.length;
+    int[][] f = new int[k + 1][n + 1];
+    f[0][0] = 1;
+    // BLOCK_4
+    for (int i = 0; i < n; i++) {
+        int x = nums[i];
+        // BLOCK_5
+        for (int j = k; j >= x; j--) {
+            // BLOCK_6
+            for (int c = i + 1; c > 0; c--) {
+                // BLOCK_7
+                f[j][c] = (f[j][c] + f[j - x][c - 1]) % MOD;
+            }
+        }
+    }
+    int ans = 0;
+    int pow2 = 1;
+    // BLOCK_9
+    for (int i = n; i > 0; i--) {
+        // BLOCK_10
+        ans = (ans + f[k][i] * pow2) % MOD;
+        pow2 = pow2 * 2 % MOD;
+   
+
+
+===== EXTRACTED CODE =====
+public static int sumOfPower(int[] nums, int k) {
+    
+    final int MOD = (int)1e9 + 7;
+    int n = nums.length;
+    int[][] f = new int[k + 1][n + 1];
+    f[0][0] = 1;
+    
+    for (int i = 0; i < n; i++) {
+        int x = nums[i];
+        
+        for (int j = k; j >= x; j--) {
+            
+            for (int c = i + 1; c > 0; c--) {
+                
+                f[j][c] = (f[j][c] + f[j - x][c - 1]) % MOD;
+            }
+        }
+    }
+    int ans = 0;
+    int pow2 = 1;
+    
+    for (int i = n; i > 0; i--) {
+        
+        ans = (ans + f[k][i] * pow2) % MOD;
+        pow2 = pow2 * 2 % MOD;
+   
+
+
+===== EVALUATION =====
+errors=1
+ illegal start of expression
+--- marked function ---
+ public static int sumOfPower(int[] nums, int k) {
+     final int MOD = (int)1e9 + 7;
+     int n = nums.length;
+     int[][] f = new int[k + 1][n + 1];
+     f[0][0] = 1;
+     for (int i = 0; i < n; i++) {
+         int x = nums[i];
+         for (int j = k; j >= x; j--) {
+             for (int c = i + 1; c > 0; c--) {
+                 f[j][c] = (f[j][c] + f[j - x][c - 1]) % MOD;
+             }
+         }
+     }
+     int ans = 0;
+     int pow2 = 1;
+     for (int i = n; i > 0; i--) {
+         ans = (ans + f[k][i] * pow2) % MOD;
+         pow2 = pow2 * 2 % MOD;
+ public static void main(String[] args) { // <Buggy Line>
+     System.out.println(sumOfPower(new int[]{1,2,3}, 6));
+ InstruPrint.put("FINAL",    sumOfPower(new int[]{1,2,3}, 6)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(sumOfPower(new int[]{4,5,6}, 15));
+ InstruPrint.put("FINAL",    sumOfPower(new int[]{4,5,6}, 15)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(sumOfPower(new int[]{7,8,9}, 24));
+ InstruPrint.put("FINAL",    sumOfPower(new int[]{7,8,9}, 24)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(sumOfPower(new int[]{10,11,12}, 30));
+ InstruPrint.put("FINAL",    sumOfPower(new int[]{10,11,12}, 30)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(sumOfPower(new int[]{13,14,15}, 45));
+ InstruPrint.put("FINAL",    sumOfPower(new int[]{13,14,15}, 45)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+ }
+ }

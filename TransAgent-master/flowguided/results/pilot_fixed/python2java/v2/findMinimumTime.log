@@ -1,0 +1,184 @@
+# python2java v2 findMinimumTime: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` with parameter `x`"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def findMinimumTime( tasks: List[List[int]]) -> int:
+    tasks.sort(key = lambda task: task[1])
+    run, res = [False] * (tasks[-1][1] + 1), 0
+    for start, end, duration in tasks:
+        duration -= sum(run[start : end+1])
+        res += max(duration, 0)
+        for j in range(end, -1, -1):
+            if duration <= 0:
+                break
+            if not run[j]:
+                run[j], duration = True, duration - 1
+    return res
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `findMinimumTime` with parameter `tasks` (a list of lists), each representing a task with two integers: start time and end time"];
+  BLOCK_1 [shape=box, label="Sort `tasks` in ascending order based on the end time of each task; initialize `run` and `res` as boolean arrays of length equal to the maximum end time plus one, both set to False; set `res` to 0"];
+  BLOCK_2 [shape=diamond, label="Iterate through each task `start`, `end`, `duration` in `tasks`"];
+  BLOCK_3 [shape=box, label="Subtract the sum of `run[start : end+1]` from `duration`; add the maximum of `duration` and 0 to `res`"];
+  BLOCK_4 [shape=diamond, label="Iterate from `end` to `0` in reverse"];
+  BLOCK_5 [shape=diamond, label="Check if `duration` is less than or equal to 0"];
+  BLOCK_6 [shape=diamond, label="Check if `run[j]` is False"];
+  BLOCK_7 [shape=box, label="Set `run[j]`, `duration` to True, `duration` to `duration - 1`"];
+  BLOCK_8 [shape=box, label="Return `res`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_8 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_2 [label="no"];
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_4 [label="no"];
+  BLOCK_7 -> BLOCK_4;
+  BLOCK_8 -> END;
+}
+```
+
+Given the Test Cases:
+input1: tasks=[[1, 2, 3], [2, 3, 4], [3, 4, 5]]
+output1: 10
+
+input2: tasks=[[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6]]
+output2: 15
+
+input3: tasks=[[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [5, 6, 7]]
+output3: 21
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``findMinimumTime`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<List<Integer>> tasks1 = Arrays.asList(Arrays.asList(1, 2, 3), Arrays.asList(2, 3, 4), Arrays.asList(3, 4, 5));
+        List<List<Integer>> tasks2 = Arrays.asList(Arrays.asList(1, 2, 3), Arrays.asList(2, 3, 4), Arrays.asList(3, 4, 5), Arrays.asList(4, 5, 6));
+        List<List<Integer>> tasks3 = Arrays.asList(Arrays.asList(1, 2, 3), Arrays.asList(2, 3, 4), Arrays.asList(3, 4, 5), Arrays.asList(4, 5, 6), Arrays.asList(5, 6, 7));
+
+        System.out.println(findMinimumTime(tasks1));  // Output: 10
+        System.out.println(findMinimumTime(tasks2));  // Output: 15
+        System.out.println(findMinimumTime(tasks3));  // Output: 21
+    }
+
+    // BLOCK_0
+    static int findMinimumTime(List<List<Integer>> tasks) {
+        tasks.sort(Comparator.comparingInt(task -> task.get(1)));
+        boolean[] run = new boolean[Collections.max(tasks, Comparator.comparingInt(task -> task.get(1))).get(1) + 1];
+        int res = 0;
+
+        for (List<Integer> task : tasks) {
+            int start = task.get(0), end = task.get(1), duration = task.get(2);
+            duration -= Arrays.stream(run, start, end + 1).filter(Boolean::booleanValue).count();
+            res += Math.max(duration, 0);
+
+            for (int j = end; j >= 0; j--) {
+                if (duration <= 0) {
+                    break;
+                }
+                if (!run[j]) {
+                    run[j] = true;
+                    duration--;
+                }
+            }
+        }
+
+        return res;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int findMinimumTime(List<List<Integer>> tasks) {
+        tasks.sort(Comparator.comparingInt(task -> task.get(1)));
+        boolean[] run = new boolean[Collections.max(tasks, Comparator.comparingInt(task -> task.get(1))).get(1) + 1];
+        int res = 0;
+
+        for (List<Integer> task : tasks) {
+            int start = task.get(0), end = task.get(1), duration = task.get(2);
+            duration -= Arrays.stream(run, start, end + 1).filter(Boolean::booleanValue).count();
+            res += Math.max(duration, 0);
+
+            for (int j = end; j >= 0; j--) {
+                if (duration <= 0) {
+                    break;
+                }
+                if (!run[j]) {
+                    run[j] = true;
+                    duration--;
+                }
+            }
+        }
+
+        return res;
+    }
+
+===== EVALUATION =====
+errors=11
+ no suitable method found for stream(boolean[],int,int)
+--- marked function ---
+     static int findMinimumTime(List<List<Integer>> tasks) {
+         tasks.sort(Comparator.comparingInt(task -> task.get(1)));
+         boolean[] run = new boolean[Collections.max(tasks, Comparator.comparingInt(task -> task.get(1))).get(1) + 1];
+         int res = 0;
+         for (List<Integer> task : tasks) {
+             int start = task.get(0), end = task.get(1), duration = task.get(2);
+             duration -= Arrays.stream(run, start, end + 1).filter(Boolean::booleanValue).count(); // <Buggy Line>
+             res += Math.max(duration, 0);
+             for (int j = end; j >= 0; j--) {
+                 if (duration <= 0) {
+                     break;
+                 }
+                 if (!run[j]) {
+                     run[j] = true;
+                     duration--;
+                 }
+             }
+         }
+         return res;
+     }

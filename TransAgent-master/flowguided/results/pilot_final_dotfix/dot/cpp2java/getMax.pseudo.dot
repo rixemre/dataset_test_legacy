@@ -1,0 +1,33 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int getMax(int x) \{"];
+  BLOCK_1 [shape=box, label="bool flag = false;\nint prev = -1;\nint cnt = 0;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 30; i \>= 0; i--) \{"];
+  BLOCK_3 [shape=diamond, label="if (cnt \>= 2)"];
+  BLOCK_4 [shape=diamond, label="if (flag == false and (x & (1 \<\< i)) \> 0) \{"];
+  BLOCK_5 [shape=box, label="flag = true;"];
+  BLOCK_6 [shape=diamond, label="if (flag) \{"];
+  BLOCK_7 [shape=diamond, label="if ((x & (1 \<\< i)) == 0 and prev == -1) \{"];
+  BLOCK_8 [shape=box, label="prev = i;\nx \|= (1 \<\< i);\ncnt++;"];
+  BLOCK_9 [shape=diamond, label="if ((x & (1 \<\< i)) == 0 and prev - i \> 1) \{"];
+  BLOCK_10 [shape=box, label="x \|= (1 \<\< i);\ncnt++;"];
+  BLOCK_11 [shape=box, label="return x;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_11 [label="no"];
+  BLOCK_3 -> BLOCK_11 [label="yes"];
+  BLOCK_3 -> BLOCK_4 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_2;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_2 [label="no"];
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_9 [label="no"];
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_10 [label="yes"];
+  BLOCK_9 -> BLOCK_2 [label="no"];
+  BLOCK_10 -> BLOCK_2;
+  BLOCK_11 -> END;
+}

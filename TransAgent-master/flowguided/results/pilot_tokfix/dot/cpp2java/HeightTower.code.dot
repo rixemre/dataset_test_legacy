@@ -1,0 +1,26 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int HeightTower(int n, int k, vector\<int\>& a) \{"];
+  BLOCK_1 [shape=box, label="int totalHeight = 0;\nint i = 0;"];
+  BLOCK_2 [shape=diamond, label="for (int j = 0; j \< n; j++) \{"];
+  BLOCK_3 [shape=box, label="totalHeight += a[j];\nst.push(a[j]);"];
+  BLOCK_4 [shape=diamond, label="if (totalHeight \> k) \{"];
+  BLOCK_5 [shape=box, label="int removeBoxes = i + 1;"];
+  BLOCK_6 [shape=diamond, label="while (removeBoxes \> 0 && !st.empty()) \{"];
+  BLOCK_7 [shape=box, label="totalHeight -= st.top();\nst.pop();\nremoveBoxes--;"];
+  BLOCK_8 [shape=box, label="i++;"];
+  BLOCK_9 [shape=box, label="return totalHeight;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_9 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_2 [label="no"];
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_8 [label="no"];
+  BLOCK_7 -> BLOCK_6;
+  BLOCK_8 -> BLOCK_2;
+  BLOCK_9 -> END;
+}

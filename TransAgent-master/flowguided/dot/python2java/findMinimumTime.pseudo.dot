@@ -1,0 +1,25 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `findMinimumTime` with parameter `tasks` (a list of lists)  -> int"];
+  BLOCK_1  [shape=box, label="Sort `tasks` by the second element of each sublist (`task[1]`). Set `run` to a list of `False`s with length equal to the maximum second element of `tasks` plus 1. Set `res` to 0"];
+  BLOCK_2  [shape=diamond, label="Iterate through each sublist `start, end, duration` in `tasks`"];
+  BLOCK_3  [shape=box, label="Decrease `duration` by the sum of `run[start:end+1]`. Add the maximum of `duration` and 0 to `res`"];
+  BLOCK_4  [shape=diamond, label="Iterate from `end` to `0` in reverse"];
+  BLOCK_5  [shape=diamond, label="Check if `duration` is less than or equal to 0"];
+  BLOCK_6  [shape=diamond, label="Check if `run[j]` is `False`"];
+  BLOCK_7  [shape=box, label="Set `run[j]` and `duration` to `True` and `duration - 1`"];
+  BLOCK_8  [shape=box, label="Return `res`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3  [label="yes"];
+  BLOCK_2  -> BLOCK_8  [label="no"];
+  BLOCK_3  -> BLOCK_4;
+  BLOCK_4  -> BLOCK_5  [label="yes"];
+  BLOCK_4  -> BLOCK_2  [label="no"];
+  BLOCK_5  -> BLOCK_6  [label="yes"];
+  BLOCK_5  -> BLOCK_2  [label="no"];
+  BLOCK_6  -> BLOCK_7  [label="yes"];
+  BLOCK_6  -> BLOCK_4  [label="no"];
+  BLOCK_7  -> BLOCK_4;
+  BLOCK_8  -> END;
+}

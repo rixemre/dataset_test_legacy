@@ -1,0 +1,50 @@
+{
+  "direction": "python2java",
+  "variant": "v2",
+  "task_id": "numberOfSubstrings",
+  "source_Lan": "python###numberOfSubstrings.py",
+  "pass": false,
+  "error_type": "runtime_error",
+  "testResult": 0,
+  "compileResult": 1,
+  "state": "RunTimeERROR",
+  "iof": "runError",
+  "prompt_tokens": 1782,
+  "output_tokens": 365,
+  "seconds": 154.7,
+  "done_reason": "stop",
+  "prompt_chars": 4660,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS and lone non-ASCII bytes banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      13
+    ],
+    "extra": [],
+    "compliance": 0.357
+  },
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-12 23:44:37"
+}

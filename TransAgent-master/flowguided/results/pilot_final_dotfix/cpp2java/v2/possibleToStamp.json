@@ -1,0 +1,53 @@
+{
+  "direction": "cpp2java",
+  "variant": "v2",
+  "task_id": "possibleToStamp",
+  "source_Lan": "cpp###possibleToStamp.cpp",
+  "pass": true,
+  "error_type": "pass",
+  "testResult": 1,
+  "compileResult": 1,
+  "state": "Correct",
+  "iof": "",
+  "prompt_tokens": 2356,
+  "output_tokens": 598,
+  "seconds": 218.9,
+  "done_reason": "stop",
+  "prompt_chars": 5997,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS and lone non-ASCII bytes banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "found": [
+      4,
+      8,
+      9,
+      12,
+      13,
+      15
+    ],
+    "extra": [],
+    "compliance": 0.375
+  },
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-13 05:05:11"
+}

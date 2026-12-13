@@ -1,0 +1,27 @@
+{
+  "task_id": "triangleType",
+  "blocks": 9,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "loop_nodes": [],
+  "edges": 12,
+  "diamonds": 3,
+  "branches_labelled": 3,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/cpp2java/triangleType_1797113065871",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 4.7,
+  "status": "ok"
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "scoreOfString",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 31.0,
+      "prompt_tokens": 1628,
+      "output_tokens": 144,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 31.0
+}

@@ -1,0 +1,22 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="string smallestString(int n, string s) \{"];
+  BLOCK_1 [shape=box, label="string answer = s;\nint odd = n%2;"];
+  BLOCK_2 [shape=diamond, label="if(n == 1)\{"];
+  BLOCK_3 [shape=box, label="return \"-1\";"];
+  BLOCK_4 [shape=diamond, label="for(int i = 0; i \< (n/2); i ++)\{"];
+  BLOCK_5 [shape=diamond, label="if(s[i] != 'a')\{"];
+  BLOCK_6 [shape=box, label="answer[i] = 'a';\nreturn answer;"];
+  BLOCK_7 [shape=box, label="answer[answer.size() - 1] = 'b';\nreturn answer;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> END;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_7 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_4 [label="no"];
+  BLOCK_6 -> END;
+  BLOCK_7 -> END;
+}

@@ -1,0 +1,56 @@
+--- original/Compile_and_Run_testInputs.py
++++ wsl-copy/Compile_and_Run_testInputs.py
+@@ -13,7 +13,7 @@
+ import ast
+ import math
+ import keyword
+-current_dir = os.path.dirname(__file__)
++current_dir = os.getcwd()  # [WSL patch]
+ java_home = "./CodeTranslation/JavaEnv/jdk-17.0.11"
+ 
+ 
+@@ -648,7 +648,6 @@
+         common_key_pairs = [(normalized_dict1[k], normalized_dict2[k]) for k in common_keys]
+         
+         return common_key_pairs
+-)
+     def Input_and_Output(self, sub_message_list, diff_index, diff_blockNumber, functionCode):
+         if len(sub_message_list) == 1: return "", ""
+         
+@@ -917,7 +916,7 @@
+                 try:
+                     return_result = subprocess.run(javac_command, capture_output=True, shell=True, timeout=25)
+                     if return_result.returncode != 0: return return_result.stdout.decode('utf-8'), return_result.stderr.decode('utf-8')
+-                    os.chdir(os.path.dirname(file_path))
++                    pass  # [WSL patch] chdir removed
+                     class_name = os.path.splitext(os.path.basename(file_path))[0]
+                     java_command = f"{java_home}/bin/java -cp {javafx_path}:{googlJson_path}:{os.path.dirname(file_path)} {class_name}"
+                     run_result = subprocess.run(java_command, shell=True, capture_output=True, text=True, timeout=10)
+@@ -1440,10 +1439,11 @@
+         key_index = [i for i in range(len(code_str_list)) if self.toolUse.contains_keywords(code_str_list[i])][0] 
+ 
+ 
+-        last_key_indent = -1
+-        for j in range(key_index, len(indent_list)):
+-            if key_indent > indent_list[j]:
+-                last_key_indent = j
++        key_indent = indent_list[key_index]  # [WSL fix] was undefined
++        last_key_indent = len(indent_list)
++        for j in range(key_index + 1, len(indent_list)):
++            if key_indent >= indent_list[j]:
++                last_key_indent = j - 1
+                 break
+         
+         return "\n".join(code_str_list[:key_index]) + "\n" + "\n".join(code_str_list[last_key_indent+1:])
+--- original/main_run_repair_testInputs.py
++++ wsl-copy/main_run_repair_testInputs.py
+@@ -731,7 +731,8 @@
+                             Data['compileResult'] = 1
+                             break  
+                 except Exception as e:
+-                    Data['Throw'] = "THROWERROR" 
++                    traceback.print_exc()  # [WSL debug]
++                    Data["Throw"] = "THROWERROR" 
+                     
+                 finally:  
+                     Data['iterativeCount'] =  iterative_count

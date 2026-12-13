@@ -1,0 +1,133 @@
+# python2java v0 chocolateDistribution: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def chocolateDistribution( N, M, arr, brr):
+    arr.sort()
+    brr.sort()
+    ans = 0
+    i, j = 0, 0
+    while i < N and j < M:
+        if arr[i] <= brr[j]:
+            ans += 1
+            i += 1
+            j += 1
+        else:
+            j += 1
+    return ans
+
+Given the Test Cases:
+input1: N=5, M=5, arr=[1, 2, 3, 4, 5], brr=[1, 2, 3, 4, 5]
+output1: 5
+
+input2: N=5, M=5, arr=[1, 2, 3, 4, 5], brr=[6, 7, 8, 9, 10]
+output2: 5
+
+input3: N=5, M=5, arr=[6, 7, 8, 9, 10], brr=[1, 2, 3, 4, 5]
+output3: 0
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``chocolateDistribution`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+
+static int chocolateDistribution(int N, int M, int[] arr, int[] brr) {
+    Arrays.sort(arr);
+    Arrays.sort(brr);
+    int ans = 0;
+    int i = 0, j = 0;
+    while (i < N && j < M) {
+        if (arr[i] <= brr[j]) {
+            ans += 1;
+            i += 1;
+            j += 1;
+        } else {
+            j += 1;
+       }
+    return ans;
+}
+```
+
+
+===== EXTRACTED CODE =====
+static int chocolateDistribution(int N, int M, int[] arr, int[] brr) {
+    Arrays.sort(arr);
+    Arrays.sort(brr);
+    int ans = 0;
+    int i = 0, j = 0;
+    while (i < N && j < M) {
+        if (arr[i] <= brr[j]) {
+            ans += 1;
+            i += 1;
+            j += 1;
+        } else {
+            j += 1;
+       }
+    return ans;
+}
+
+
+===== EVALUATION =====
+errors=1
+ illegal start of expression
+--- marked function ---
+ static int chocolateDistribution(int N, int M, int[] arr, int[] brr) {
+     Arrays.sort(arr);
+     Arrays.sort(brr);
+     int ans = 0;
+     int i = 0, j = 0;
+     while (i < N && j < M) {
+         if (arr[i] <= brr[j]) {
+             ans += 1;
+             i += 1;
+             j += 1;
+         } else {
+             j += 1;
+        }
+     return ans;
+ }
+ public static void main(String[] args) { // <Buggy Line>
+         int[] arr1 = {1, 2, 3, 4, 5};
+         int[] brr1 = {1, 2, 3, 4, 5};
+         System.out.println(chocolateDistribution(5, 5, arr1, brr1));
+ InstruPrint.put("FINAL",        chocolateDistribution(5, 5, arr1, brr1)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+         int[] arr2 = {1, 2, 3, 4, 5};
+         int[] brr2 = {6, 7, 8, 9, 10};
+         System.out.println(chocolateDistribution(5, 5, arr2, brr2));
+ InstruPrint.put("FINAL",        chocolateDistribution(5, 5, arr2, brr2)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+         int[] arr3 = {6, 7, 8, 9, 10};
+         int[] brr3 = {1, 2, 3, 4, 5};
+         System.out.println(chocolateDistribution(5, 5, arr3, brr3));
+ InstruPrint.put("FINAL",        chocolateDistribution(5, 5, arr3, brr3)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+         int[] arr4 = {1, 2, 3, 4, 5};
+         int[] brr4 = {2, 3, 4, 5, 6};
+         System.out.println(chocolateDistribution(5, 5, arr4, brr4));
+ InstruPrint.put("FINAL",        chocolateDistribution(5, 5, arr4, brr4)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+         int[] arr5 = {6, 7, 8, 9, 10};
+         int[] brr5 = {1, 3, 5, 7, 9};
+         System.out.println(chocolateDistribution(5, 5, arr5, brr5));
+ InstruPrint.put("FINAL",        chocolateDistribution(5, 5, arr5, brr5)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     }
+ }

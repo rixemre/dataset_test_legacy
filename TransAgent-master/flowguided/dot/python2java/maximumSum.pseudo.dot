@@ -1,0 +1,21 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `maximumSum` with parameter `nums` (a list of integers) and return type `int`"];
+  BLOCK_1  [shape=box, label="Initialize a dictionary `d` with default value 0 and variable `res` with value -1"];
+  BLOCK_2  [shape=diamond, label="Iterate through each number `i` in the list `nums`"];
+  BLOCK_3  [shape=box, label="Calculate the sum of digits of `i` and assign it to `digitsSum`"];
+  BLOCK_4  [shape=diamond, label="Check if `digitsSum` is already in the dictionary `d`"];
+  BLOCK_5  [shape=box, label="If `digitsSum` is in `d`, update `res` with the maximum of `res` and `d[digitsSum]` plus `i`. Also, update `d[digitsSum]` with the maximum of `d[digitsSum]` and `i`"];
+  BLOCK_6  [shape=box, label="If `digitsSum` is not in `d`, assign `i` to `d[digitsSum]`"];
+  BLOCK_7  [shape=box, label="Return `res`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3  [label="yes"];
+  BLOCK_2  -> BLOCK_7  [label="no"];
+  BLOCK_3  -> BLOCK_4;
+  BLOCK_4  -> BLOCK_5  [label="yes"];
+  BLOCK_4  -> BLOCK_6  [label="no"];
+  BLOCK_5  -> BLOCK_2;
+  BLOCK_6  -> BLOCK_2;
+  BLOCK_7  -> END;
+}

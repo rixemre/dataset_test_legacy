@@ -1,0 +1,96 @@
+# cpp2java v2 passThePillow: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int passThePillow(int n, int time) {
+        time %= (n - 1) * 2;
+        return time < n ? time + 1 : n * 2 - time - 1;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int passThePillow(int n, int time) { // Define function `passThePillow` returning an integer, with parameters `n` (an integer) and `time` (an integer)"];
+  BLOCK_1 [shape=box, label="time %= (n - 1) * 2; // `time` is assigned the remainder of `time` divided by `(n - 1) * 2`, which is the shortest time to pass the pillow to the other person"];
+  BLOCK_2 [shape=box, label="return time < n ? time + 1 : n * 2 - time - 1; // If `time` is less than `n`, return `time + 1` (the time to pass the pillow to the other person). Otherwise, return `n * 2 - time - 1` (the time to return the pillow)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> END;
+}
+```
+
+Given the Test Cases:
+input1: n=5, time=7
+output1: 2
+
+input2: n=5, time=10
+output2: 3
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``passThePillow`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+// BLOCK_0
+public static int passThePillow(int n, int time) {
+  // BLOCK_1
+  time %= (n - 1) * 2;
+  // BLOCK_2
+  return time < n ? time + 1 : (n * 2 - time - 1);
+}
+```
+
+
+===== EXTRACTED CODE =====
+public static int passThePillow(int n, int time) {
+  
+  time %= (n - 1) * 2;
+  
+  return time < n ? time + 1 : (n * 2 - time - 1);
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":3}
+--------
+Expect_output:{"FINAL":3}
+--------
+Expect_output:{"FINAL":2}

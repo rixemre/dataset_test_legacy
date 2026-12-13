@@ -1,0 +1,30 @@
+{
+  "task_id": "HeightTower",
+  "blocks": 10,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "loop_nodes": [],
+  "edges": 13,
+  "diamonds": 3,
+  "branches_labelled": 3,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [
+    "stack<int> st;"
+  ],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/cpp2java/HeightTower_1797113165876",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 4.2,
+  "status": "ok"
+}

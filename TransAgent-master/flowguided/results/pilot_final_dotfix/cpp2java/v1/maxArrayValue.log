@@ -1,0 +1,140 @@
+# cpp2java v1 maxArrayValue: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int f_gold ( int x ) \{"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) );"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    long long maxArrayValue(vector<int>& nums) {
+        long long sum = nums.back();
+        for (int i = nums.size() - 2; i >= 0; i--) {
+            sum = nums[i] <= sum ? nums[i] + sum : nums[i];
+        }
+        return sum;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="long long maxArrayValue(vector\<int\>& nums) \{"];
+  BLOCK_1 [shape=box, label="long long sum = nums.back();"];
+  BLOCK_2 [shape=diamond, label="for (int i = nums.size() - 2; i \>= 0; i--) \{"];
+  BLOCK_3 [shape=box, label="sum = nums[i] \<= sum ? nums[i] + sum : nums[i];"];
+  BLOCK_4 [shape=box, label="return sum;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> BLOCK_2;
+  BLOCK_4 -> END;
+}
+```
+
+Given the Test Cases:
+input1: nums={0}
+output1: 0
+
+input2: nums={1, 2, 3, 4, 5}
+output2: 5
+
+input3: nums={-1, -2, -3, -4, -5}
+output3: -1
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``maxArrayValue`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Vector;
+
+public class Main {
+    public static void main(String[] args) {
+        Vector<Integer> nums1 = new Vector<>();
+        nums1.add(0);
+        System.out.println(maxArrayValue(nums1));  // 0
+
+        Vector<Integer> nums2 = new Vector<>();
+        nums2.add(1);
+        nums2.add(2);
+        nums2.add(3);
+        nums2.add(4);
+        nums2.add(5);
+        System.out.println(maxArrayValue(nums2));  // 5
+
+        Vector<Integer> nums3 = new Vector<>();
+        nums3.add(-1);
+        nums3.add(-2);
+        nums3.add(-3);
+        nums3.add(-4);
+        nums3.add(-5);
+        System.out.println(maxArrayValue(nums3));  // -1
+    }
+
+    // BLOCK_0
+    static long maxArrayValue(Vector<Integer> nums) {
+        long sum = nums.lastElement();
+        for (int i = nums.size() - 2; i >= 0; i--) {
+            // BLOCK_3
+            sum = nums.get(i) <= sum ? nums.get(i) + sum : nums.get(i);
+        }
+        // BLOCK_4
+        return sum;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static long maxArrayValue(Vector<Integer> nums) {
+        long sum = nums.lastElement();
+        for (int i = nums.size() - 2; i >= 0; i--) {
+            
+            sum = nums.get(i) <= sum ? nums.get(i) + sum : nums.get(i);
+        }
+        
+        return sum;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to Vector<Integer>
+--- marked function ---
+     static long maxArrayValue(Vector<Integer> nums) { // <Buggy Line>
+         long sum = nums.lastElement();
+         for (int i = nums.size() - 2; i >= 0; i--) {
+             sum = nums.get(i) <= sum ? nums.get(i) + sum : nums.get(i);
+         }
+         return sum;
+     }

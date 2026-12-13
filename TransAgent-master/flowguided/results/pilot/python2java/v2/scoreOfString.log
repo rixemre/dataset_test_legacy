@@ -1,0 +1,108 @@
+# python2java v2 scoreOfString: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` with parameter `x`"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def scoreOfString( s: str) -> int:
+    return sum(abs(x - y) for x, y in pairwise(map(ord, s)))
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `scoreOfString` with parameter `s` of type `str` -> `int`"];
+  BLOCK_1  [shape=box, label="Return the sum of the absolute differences between each pair of characters in `s` (converted to their ASCII values using `map(ord, s)`) using `pairwise` function"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> END;
+}
+```
+
+Given the Test Cases:
+input1: s=""
+output1: 0
+
+input2: s="a"
+output2: 0
+
+input3: s="abc"
+output3: 2
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``scoreOfString`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.stream.IntStream;
+
+public class Main {
+    // BLOCK_0
+    static int scoreOfString(String s) {
+        // BLOCK_1
+        return IntStream.range(0, s.length() - 1)
+                .map(i -> Math.abs(s.charAt(i) - s.charAt(i + 1)))
+                .sum();
+   
+
+
+===== EXTRACTED CODE =====
+    static int scoreOfString(String s) {
+        
+        return IntStream.range(0, s.length() - 1)
+                .map(i -> Math.abs(s.charAt(i) - s.charAt(i + 1)))
+                .sum();
+   
+
+
+===== EVALUATION =====
+errors=5
+ illegal character: '`'
+--- marked function ---
+     static int scoreOfString(String s) { // <Buggy Line>
+         return IntStream.range(0, s.length() - 1)
+                 .map(i -> Math.abs(s.charAt(i) - s.charAt(i + 1)))
+                 .sum();
+ public static void main(String[] args) {
+         System.out.println(scoreOfString(""));
+ InstruPrint.put("FINAL",        scoreOfString("")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+         System.out.println(scoreOfString("a"));
+ InstruPrint.put("FINAL",        scoreOfString("a")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+         System.out.println(scoreOfString("abc"));
+ InstruPrint.put("FINAL",        scoreOfString("abc")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+         System.out.println(scoreOfString("aa"));
+ InstruPrint.put("FINAL",        scoreOfString("aa")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+         System.out.println(scoreOfString("abcdefg"));
+ InstruPrint.put("FINAL",        scoreOfString("abcdefg")); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     }
+ }

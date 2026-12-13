@@ -1,0 +1,105 @@
+# cpp2java v0 smallestString: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    string smallestString(int n, string s) {
+        string answer = s;
+        int odd = n%2;
+        if(n == 1){
+            return "-1";
+        }
+        for(int i = 0; i < (n/2); i ++){
+            if(s[i] != 'a'){
+                answer[i] = 'a';
+                return answer;
+            }
+        }
+        answer[answer.size() - 1] = 'b';
+        return answer;
+    }
+
+Given the Test Cases:
+input1: n=2, s="aa"
+output1: "ab"
+
+input2: n=3, s="baa"
+output2: "aaa"
+
+input3: n=4, s="aaaa"
+output3: "aaab"
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``smallestString`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.lang.StringBuilder;
+
+static String smallestString(int n, String s) {
+    StringBuilder answer = new StringBuilder(s);
+    int odd = n%2;
+    if(n == 1){
+        return "-1";
+    }
+    for(int i = 0; i < (n/2); i ++){
+        if(s.charAt(i) != 'a'){
+            answer.setCharAt(i, 'a');
+            return answer.toString();
+        }
+    }
+    answer.setCharAt(answer.length() - 1, 'b');
+    return answer.toString();
+}
+```
+
+
+===== EXTRACTED CODE =====
+static String smallestString(int n, String s) {
+    StringBuilder answer = new StringBuilder(s);
+    int odd = n%2;
+    if(n == 1){
+        return "-1";
+    }
+    for(int i = 0; i < (n/2); i ++){
+        if(s.charAt(i) != 'a'){
+            answer.setCharAt(i, 'a');
+            return answer.toString();
+        }
+    }
+    answer.setCharAt(answer.length() - 1, 'b');
+    return answer.toString();
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":"ab"}
+--------
+Expect_output:{"FINAL":"aaa"}
+--------
+Expect_output:{"FINAL":"aaab"}
+--------
+Expect_output:{"FINAL":"aaaaa"}
+--------
+Expect_output:{"FINAL":"-1"}

@@ -1,0 +1,25 @@
+{
+  "task_id": "minDifference",
+  "blocks": 7,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "loop_nodes": [],
+  "edges": 10,
+  "diamonds": 3,
+  "branches_labelled": 3,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/cpp2java/minDifference_1797084318184",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 42.1,
+  "status": "ok"
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "satisfiesConditions",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 106.1,
+      "prompt_tokens": 1842,
+      "output_tokens": 410,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 106.1
+}

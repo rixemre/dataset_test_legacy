@@ -1,0 +1,16 @@
+{
+  "task_id": "maxAbsoluteSum",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 98.8,
+      "prompt_tokens": 1981,
+      "output_tokens": 443,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 98.8
+}

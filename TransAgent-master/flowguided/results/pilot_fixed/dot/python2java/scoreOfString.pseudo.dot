@@ -1,0 +1,7 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `scoreOfString` with parameter `s` (a string) -> int"];
+  BLOCK_1 [shape=box, label="Return the sum of the absolute differences between each pair of characters in `s` (converted to their ASCII values using `map(ord, s)`) using the `pairwise` function"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}

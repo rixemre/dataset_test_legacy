@@ -1,0 +1,45 @@
+{
+  "direction": "python2java",
+  "variant": "v1",
+  "task_id": "findMinimumTime",
+  "source_Lan": "python###findMinimumTime.py",
+  "pass": false,
+  "error_type": "compile_error",
+  "testResult": 0,
+  "compileResult": 0,
+  "state": null,
+  "iof": null,
+  "prompt_tokens": 1445,
+  "output_tokens": 528,
+  "seconds": 155.5,
+  "done_reason": "stop",
+  "prompt_chars": 3796,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "found": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "extra": [],
+    "compliance": 0.556
+  },
+  "paper_ict_testResult": 0,
+  "finished_at": "2026-12-12 19:24:10"
+}

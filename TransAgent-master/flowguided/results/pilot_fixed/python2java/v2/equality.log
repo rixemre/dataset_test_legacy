@@ -1,0 +1,153 @@
+# python2java v2 equality: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` with parameter `x`"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def equality( A, B):
+    if A > B:
+        return 0
+    if A == B:
+        return 1
+    if B % 2 == 0:
+        return 1
+    return 0
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `equality` with parameters `A` (an integer) and `B` (an integer)"];
+  BLOCK_1 [shape=diamond, label="Check if `A` is greater than `B`"];
+  BLOCK_2 [shape=box, label="If `A` is greater than `B`, return `0`"];
+  BLOCK_3 [shape=diamond, label="Check if `A` is equal to `B`"];
+  BLOCK_4 [shape=box, label="If `A` is equal to `B`, return `1`"];
+  BLOCK_5 [shape=diamond, label="Check if `B` is even"];
+  BLOCK_6 [shape=box, label="If `B` is even, return `1`"];
+  BLOCK_7 [shape=box, label="Return `0`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2 [label="yes"];
+  BLOCK_1 -> BLOCK_3 [label="no"];
+  BLOCK_2 -> END;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> END;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_7 [label="no"];
+  BLOCK_6 -> END;
+  BLOCK_7 -> END;
+}
+```
+
+Given the Test Cases:
+input1: A=1, B=1
+output1: 1
+
+input2: A=0, B=0
+output2: 1
+
+input3: A=-1, B=-1
+output3: 1
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``equality`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+// BLOCK_0
+public static int equality(int A, int B) {
+  // BLOCK_1
+  if (A > B) {
+    // BLOCK_2
+    return 0;
+  }
+  // BLOCK_3
+  else if (A == B) {
+    // BLOCK_4
+    return 1;
+  }
+  // BLOCK_5
+  else if (B % 2 == 0) {
+    // BLOCK_6
+    return 1;
+  }
+  // BLOCK_7
+  return 0;
+}
+```
+
+
+===== EXTRACTED CODE =====
+public static int equality(int A, int B) {
+  
+  if (A > B) {
+    
+    return 0;
+  }
+  
+  else if (A == B) {
+    
+    return 1;
+  }
+  
+  else if (B % 2 == 0) {
+    
+    return 1;
+  }
+  
+  return 0;
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}

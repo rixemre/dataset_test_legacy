@@ -1,0 +1,16 @@
+{
+  "task_id": "numFactoredBinaryTrees",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 231.8,
+      "prompt_tokens": 2261,
+      "output_tokens": 891,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 231.8
+}

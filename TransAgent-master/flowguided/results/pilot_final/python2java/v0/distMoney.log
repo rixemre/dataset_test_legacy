@@ -1,0 +1,99 @@
+# python2java v0 distMoney: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def distMoney( money: int, children: int) -> int:
+        if money < children:
+            return -1
+        money -= children
+        cnt = min(money // 7, children)
+        money -= cnt * 7
+        children -= cnt
+        if (children == 0 and money > 0) or (children == 1 and money == 3):
+            cnt -= 1
+        return cnt
+
+Given the Test Cases:
+input1: money=0, children=1
+output1: -1
+
+input2: money=3, children=1
+output2: 0
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``distMoney`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.lang.Math;
+
+public class Main {
+    public static int distMoney(int money, int children) {
+        if (money < children) {
+            return -1;
+        }
+        money -= children;
+        int cnt = Math.min(money / 7, children);
+        money -= cnt * 7;
+        children -= cnt;
+        if ((children == 0 && money > 0) || (children == 1 && money == 3)) {
+            cnt -= 1;
+        }
+        return cnt;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(distMoney(0, 1)); // -1
+        System.out.println(distMoney(3, 1)); // 0
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    public static int distMoney(int money, int children) {
+        if (money < children) {
+            return -1;
+        }
+        money -= children;
+        int cnt = Math.min(money / 7, children);
+        money -= cnt * 7;
+        children -= cnt;
+        if ((children == 0 && money > 0) || (children == 1 && money == 3)) {
+            cnt -= 1;
+        }
+        return cnt;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":-1}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":11}

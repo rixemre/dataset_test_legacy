@@ -1,0 +1,169 @@
+# python2java v2 maximumSum: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` with parameter `x`"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def maximumSum( nums: List[int]) -> int:
+        d = defaultdict(int)
+        res = -1
+        for i in nums:
+            digitsSum = sum(int(c) for c in str(i))
+            if digitsSum in d:
+                res = max(res, d[digitsSum] + i)
+                d[digitsSum] = max(d[digitsSum], i)
+            else:
+                d[digitsSum] = i
+        return res
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `maximumSum` with parameter `nums` (a list of integers) and return type `int`"];
+  BLOCK_1  [shape=box, label="Initialize a dictionary `d` with default value 0 and variable `res` with value -1"];
+  BLOCK_2  [shape=diamond, label="Iterate through each number `i` in the list `nums`"];
+  BLOCK_3  [shape=box, label="Calculate the sum of digits of `i` and assign it to `digitsSum`"];
+  BLOCK_4  [shape=diamond, label="Check if `digitsSum` is already in the dictionary `d`"];
+  BLOCK_5  [shape=box, label="If `digitsSum` is in `d`, update `res` with the maximum of `res` and `d[digitsSum]` plus `i`. Also, update `d[digitsSum]` with the maximum of `d[digitsSum]` and `i`"];
+  BLOCK_6  [shape=box, label="If `digitsSum` is not in `d`, assign `i` to `d[digitsSum]`"];
+  BLOCK_7  [shape=box, label="Return `res`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3  [label="yes"];
+  BLOCK_2  -> BLOCK_7  [label="no"];
+  BLOCK_3  -> BLOCK_4;
+  BLOCK_4  -> BLOCK_5  [label="yes"];
+  BLOCK_4  -> BLOCK_6  [label="no"];
+  BLOCK_5  -> BLOCK_2;
+  BLOCK_6  -> BLOCK_2;
+  BLOCK_7  -> END;
+}
+```
+
+Given the Test Cases:
+input1: nums=[1, 2, 3, 4, 5]
+output1: -1
+
+input2: nums=[12, 21, 33, 24]
+output2: 57
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``maximumSum`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.HashMap;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(maximumSum(List.of(1, 2, 3, 4, 5))); // -1
+        System.out.println(maximumSum(List.of(12, 21, 33, 24))); // 57
+    }
+
+    // BLOCK_0
+    static int maximumSum(List<Integer> nums) {
+        HashMap<Integer, Integer> d = new HashMap<>();
+        int res = -1;
+        // BLOCK_2
+        for (int i : nums) {
+            // BLOCK_3
+            int digitsSum = 0;
+            for (char c : String.valueOf(i).toCharArray()) {
+                digitsSum += Character.getNumericValue(c);
+            }
+            // BLOCK_4
+            if (d.containsKey(digitsSum)) {
+                // BLOCK_5
+                res = Math.max(res, d.get(digitsSum) + i);
+                d.put(digitsSum, Math.max(d.get(digitsSum), i));
+            } else {
+                // BLOCK_6
+                d.put(digitsSum, i);
+           }
+        }
+        // BLOCK_7
+        return res;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int maximumSum(List<Integer> nums) {
+        HashMap<Integer, Integer> d = new HashMap<>();
+        int res = -1;
+        
+        for (int i : nums) {
+            
+            int digitsSum = 0;
+            for (char c : String.valueOf(i).toCharArray()) {
+                digitsSum += Character.getNumericValue(c);
+            }
+            
+            if (d.containsKey(digitsSum)) {
+                
+                res = Math.max(res, d.get(digitsSum) + i);
+                d.put(digitsSum, Math.max(d.get(digitsSum), i));
+            } else {
+                
+                d.put(digitsSum, i);
+           }
+        }
+        
+        return res;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to List<Integer>
+--- marked function ---
+     static int maximumSum(List<Integer> nums) { // <Buggy Line>
+         HashMap<Integer, Integer> d = new HashMap<>();
+         int res = -1;
+         for (int i : nums) {
+             int digitsSum = 0;
+             for (char c : String.valueOf(i).toCharArray()) {
+                 digitsSum += Character.getNumericValue(c);
+             }
+             if (d.containsKey(digitsSum)) {
+                 res = Math.max(res, d.get(digitsSum) + i);
+                 d.put(digitsSum, Math.max(d.get(digitsSum), i));
+             } else {
+                 d.put(digitsSum, i);
+            }
+         }
+         return res;
+     }

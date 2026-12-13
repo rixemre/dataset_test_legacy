@@ -1,0 +1,26 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def ForYou( n : int, arr : List[int], m : int, order : List[List[int]]) -\> int:"];
+  BLOCK_1 [shape=box, label="diff = [0] * (n + 1)"];
+  BLOCK_2 [shape=diamond, label="for it in order:"];
+  BLOCK_3 [shape=box, label="diff[it[0] - 1] += 1\ndiff[it[1]] -= 1"];
+  BLOCK_4 [shape=diamond, label="for i in range(1, n):"];
+  BLOCK_5 [shape=box, label="diff[i] += diff[i - 1]"];
+  BLOCK_6 [shape=box, label="diff.pop()\ndiff.sort()\narr.sort()\nans = 0\nmod = int(1e9) + 7"];
+  BLOCK_7 [shape=diamond, label="for i in range(n):"];
+  BLOCK_8 [shape=box, label="ans += diff[i] * arr[i]\nans %= mod"];
+  BLOCK_9 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> BLOCK_2;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_4;
+  BLOCK_6 -> BLOCK_7;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_9 [label="no"];
+  BLOCK_8 -> BLOCK_7;
+  BLOCK_9 -> END;
+}

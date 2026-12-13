@@ -1,0 +1,7 @@
+direction,variant,task_id,status,pass,error_type,compileResult,testResult,prompt_tokens,output_tokens,seconds,done_reason,block_compliance,paper_ict_testResult
+python2java,v0,distMoney,evaluated,0,compile_error,0,0,513,641,1101.8,stop,,1
+python2java,v1,distMoney,evaluated,1,pass,1,1,1243,158,658.2,stop,0.714,1
+python2java,v2,distMoney,evaluated,1,pass,1,1,1325,158,994.3,stop,0.714,1
+python2java,v0,chocolateDistribution,evaluated,0,compile_error,0,0,637,147,734.6,stop,,1
+python2java,v1,chocolateDistribution,evaluated,1,pass,1,1,1362,444,1505.7,stop,1.0,1
+python2java,v2,chocolateDistribution,evaluated,1,pass,1,1,1451,454,3582.1,stop,1.0,1

@@ -1,0 +1,117 @@
+# python2java v2 minimumAverage: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` with parameter `x`"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def minimumAverage( nums: List[int]) -> float:
+    nums.sort()
+    return min(nums[i] + nums[-1 - i] for i in range(len(nums) // 2)) / 2
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `minimumAverage` with parameter `nums` (a list of integers) and return type `float`"];
+  BLOCK_1  [shape=box, label="Sort the list `nums` in ascending order"];
+  BLOCK_2  [shape=box, label="Return the minimum average of `nums[i]` and `nums[-1 - i]` for each `i` in the range of half the length of `nums`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> END;
+}
+```
+
+Given the Test Cases:
+input1: nums=[1,2,3,4,5]
+output1: 3.0
+
+input2: nums=[10,20,30,40,50]
+output2: 30.0
+
+input3: nums=[100,200,300,400,500]
+output3: 300.0
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``minimumAverage`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(minimumAverage(new int[]{1,2,3,4,5})); // 3.0
+        System.out.println(minimumAverage(new int[]{10,20,30,40,50})); // 30.0
+        System.out.println(minimumAverage(new int[]{100,200,300,400,500})); // 300.0
+    }
+
+    // BLOCK_0
+    static float minimumAverage( int[] nums ) {
+        // BLOCK_1
+        Arrays.sort(nums);
+        // BLOCK_2
+        float minAvg = Float.MAX_VALUE;
+        for(int i = 0; i < nums.length / 2; i++) {
+            minAvg = Math.min(minAvg, (nums[i] + nums[nums.length - 1 - i]) / 2.0f);
+        }
+        return minAvg;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static float minimumAverage( int[] nums ) {
+        
+        Arrays.sort(nums);
+        
+        float minAvg = Float.MAX_VALUE;
+        for(int i = 0; i < nums.length / 2; i++) {
+            minAvg = Math.min(minAvg, (nums[i] + nums[nums.length - 1 - i]) / 2.0f);
+        }
+        return minAvg;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":3.0}
+--------
+Expect_output:{"FINAL":30.0}
+--------
+Expect_output:{"FINAL":300.0}
+--------
+Expect_output:{"FINAL":1.0}
+--------
+Expect_output:{"FINAL":0.0}

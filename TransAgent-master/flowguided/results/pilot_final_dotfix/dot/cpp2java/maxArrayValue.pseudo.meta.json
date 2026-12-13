@@ -1,0 +1,16 @@
+{
+  "task_id": "maxArrayValue",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 71.8,
+      "prompt_tokens": 1881,
+      "output_tokens": 322,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 71.8
+}

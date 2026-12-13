@@ -1,0 +1,97 @@
+# cpp2java v0 divisibilityArray: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    vector<int> divisibilityArray(string word, int m) {
+        vector<int> res;
+        long long cur = 0;
+        for (char& c : word) {
+            cur = (cur * 10 + (c - '0')) % m;
+            res.push_back(cur == 0 ? 1 : 0);
+        }
+        return res;
+    }
+
+Given the Test Cases:
+input1: word="123456789", m=1
+output1: [1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+input2: word="101010", m=2
+output2: [0, 1, 0, 1, 0, 1]
+
+input3: word="2468", m=3
+output3: [0, 1, 1, 0]
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``divisibilityArray`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(divisibilityArray("123456789", 1)); // [1, 1, 1, 1, 1, 1, 1, 1, 1]
+        System.out.println(divisibilityArray("101010", 2)); // [0, 1, 0, 1, 0, 1]
+        System.out.println(divisibilityArray("2468", 3)); // [0, 1, 1, 0]
+    }
+
+    static List<Integer> divisibilityArray(String word, int m) {
+        List<Integer> res = new ArrayList<>();
+        long cur = 0;
+        for (char c : word.toCharArray()) {
+            cur = (cur * 10 + (c - '0')) % m;
+            res.add(cur == 0 ? 1 : 0);
+        }
+        return res;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static List<Integer> divisibilityArray(String word, int m) {
+        List<Integer> res = new ArrayList<>();
+        long cur = 0;
+        for (char c : word.toCharArray()) {
+            cur = (cur * 10 + (c - '0')) % m;
+            res.add(cur == 0 ? 1 : 0);
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+errors=5
+ no suitable method found for toString(List<Integer>)
+--- marked function ---
+     static List<Integer> divisibilityArray(String word, int m) { // <Buggy Line>
+         List<Integer> res = new ArrayList<>();
+         long cur = 0;
+         for (char c : word.toCharArray()) {
+             cur = (cur * 10 + (c - '0')) % m;
+             res.add(cur == 0 ? 1 : 0);
+         }
+         return res;
+     }

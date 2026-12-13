@@ -1,0 +1,21 @@
+{
+  "task_id": "minimumAverage",
+  "blocks": 3,
+  "block_ids": [
+    0,
+    1,
+    2
+  ],
+  "loop_nodes": [],
+  "edges": 3,
+  "diamonds": 0,
+  "branches_labelled": 0,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/python2java/minimumAverage_1797017985476",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 8.2,
+  "status": "ok"
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "carPooling",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 153.6,
+      "prompt_tokens": 2034,
+      "output_tokens": 613,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 153.6
+}

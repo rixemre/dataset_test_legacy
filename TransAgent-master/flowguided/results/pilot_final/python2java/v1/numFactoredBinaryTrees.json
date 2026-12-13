@@ -1,0 +1,46 @@
+{
+  "direction": "python2java",
+  "variant": "v1",
+  "task_id": "numFactoredBinaryTrees",
+  "source_Lan": "python###numFactoredBinaryTrees.py",
+  "pass": false,
+  "error_type": "wrong_output",
+  "testResult": 0,
+  "compileResult": 1,
+  "state": "LogicERROR",
+  "iof": "ERROR",
+  "prompt_tokens": 1656,
+  "output_tokens": 428,
+  "seconds": 235.4,
+  "done_reason": "stop",
+  "prompt_chars": 4375,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "found": [
+      0
+    ],
+    "extra": [],
+    "compliance": 0.071
+  },
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-12 19:40:06"
+}

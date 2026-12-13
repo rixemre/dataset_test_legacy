@@ -1,0 +1,111 @@
+# python2java v0 minRectanglesToCoverPoints: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def minRectanglesToCoverPoints( points: List[List[int]], w: int) -> int:
+    points.sort(key=lambda p: p[0])
+    ans = 0
+    x2 = -1
+    for x, _ in points:
+        if x > x2:
+            ans += 1
+            x2 = x + w
+    return ans
+
+Given the Test Cases:
+input1: points=[[0,0],[1,1],[2,2]], w=1
+output1: 2
+
+input2: points=[[0,0],[1,1],[2,2]], w=2
+output2: 1
+
+input3: points=[[0,0],[1,1],[2,2]], w=0
+output3: 3
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``minRectanglesToCoverPoints`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+import java.util.Comparator;
+
+public class Main {
+    public static void main(String[] args) {
+        int[][] points1 = {{0,0},{1,1},{2,2}};
+        int w1 = 1;
+        System.out.println(minRectanglesToCoverPoints(points1, w1)); // Output: 2
+
+        int[][] points2 = {{0,0},{1,1},{2,2}};
+        int w2 = 2;
+        System.out.println(minRectanglesToCoverPoints(points2, w2)); // Output: 1
+
+        int[][] points3 = {{0,0},{1,1},{2,2}};
+        int w3 = 0;
+        System.out.println(minRectanglesToCoverPoints(points3, w3)); // Output: 3
+    }
+
+    static int minRectanglesToCoverPoints(int[][] points, int w) {
+        Arrays.sort(points, Comparator.comparingInt(p -> p[0]));
+        int ans = 0;
+        int x2 = -1;
+        for (int[] point : points) {
+            int x = point[0];
+            if (x > x2) {
+                ans += 1;
+                x2 = x + w;
+            }
+        }
+        return ans;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int minRectanglesToCoverPoints(int[][] points, int w) {
+        Arrays.sort(points, Comparator.comparingInt(p -> p[0]));
+        int ans = 0;
+        int x2 = -1;
+        for (int[] point : points) {
+            int x = point[0];
+            if (x > x2) {
+                ans += 1;
+                x2 = x + w;
+            }
+        }
+        return ans;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":3}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}

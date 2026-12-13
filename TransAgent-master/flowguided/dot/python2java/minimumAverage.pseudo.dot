@@ -1,0 +1,9 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `minimumAverage` with parameter `nums` (a list of integers) and return type `float`"];
+  BLOCK_1  [shape=box, label="Sort the list `nums` in ascending order"];
+  BLOCK_2  [shape=box, label="Return the minimum average of `nums[i]` and `nums[-1 - i]` for each `i` in the range of half the length of `nums`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> END;
+}

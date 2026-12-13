@@ -1,0 +1,65 @@
+# cpp2java v0 passThePillow: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int passThePillow(int n, int time) {
+        time %= (n - 1) * 2;
+        return time < n ? time + 1 : n * 2 - time - 1;
+    }
+
+Given the Test Cases:
+input1: n=5, time=7
+output1: 2
+
+input2: n=5, time=10
+output2: 3
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``passThePillow`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+static int passThePillow(int n, int time) {
+    time %= (n - 1) * 2;
+    return time < n ? time + 1 : n * 2 - time - 1;
+}
+```
+
+
+===== EXTRACTED CODE =====
+static int passThePillow(int n, int time) {
+    time %= (n - 1) * 2;
+    return time < n ? time + 1 : n * 2 - time - 1;
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":3}
+--------
+Expect_output:{"FINAL":3}
+--------
+Expect_output:{"FINAL":2}

@@ -1,0 +1,27 @@
+{
+  "task_id": "getSmallestString",
+  "blocks": 7,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "loop_nodes": [],
+  "edges": 9,
+  "diamonds": 2,
+  "branches_labelled": 2,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [
+    "break;"
+  ],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/cpp2java/getSmallestString_1797083686078",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 21.6,
+  "status": "ok"
+}

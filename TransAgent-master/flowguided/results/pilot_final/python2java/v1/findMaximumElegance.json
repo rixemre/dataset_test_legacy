@@ -1,0 +1,52 @@
+{
+  "direction": "python2java",
+  "variant": "v1",
+  "task_id": "findMaximumElegance",
+  "source_Lan": "python###findMaximumElegance.py",
+  "pass": false,
+  "error_type": "compile_error",
+  "testResult": 0,
+  "compileResult": 0,
+  "state": null,
+  "iof": null,
+  "prompt_tokens": 1605,
+  "output_tokens": 661,
+  "seconds": 199.4,
+  "done_reason": "stop",
+  "prompt_chars": 4225,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "extra": [],
+    "compliance": 0.75
+  },
+  "paper_ict_testResult": 0,
+  "finished_at": "2026-12-12 19:27:31"
+}

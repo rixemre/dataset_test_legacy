@@ -1,0 +1,129 @@
+# python2java v0 findMinimumTime: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def findMinimumTime( tasks: List[List[int]]) -> int:
+    tasks.sort(key = lambda task: task[1])
+    run, res = [False] * (tasks[-1][1] + 1), 0
+    for start, end, duration in tasks:
+        duration -= sum(run[start : end+1])
+        res += max(duration, 0)
+        for j in range(end, -1, -1):
+            if duration <= 0:
+                break
+            if not run[j]:
+                run[j], duration = True, duration - 1
+    return res
+
+Given the Test Cases:
+input1: tasks=[[1, 2, 3], [2, 3, 4], [3, 4, 5]]
+output1: 10
+
+input2: tasks=[[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6]]
+output2: 15
+
+input3: tasks=[[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [5, 6, 7]]
+output3: 21
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``findMinimumTime`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static int findMinimumTime(List<List<Integer>> tasks) {
+        tasks.sort(Comparator.comparingInt(task -> task.get(1)));
+        boolean[] run = new boolean[tasks.get(tasks.size() - 1).get(1) + 1];
+        int res = 0;
+        for (List<Integer> task : tasks) {
+            int start = task.get(0), end = task.get(1), duration = task.get(2);
+            duration -= Arrays.stream(run, start, end + 1).sum();
+            res += Math.max(duration, 0);
+            for (int j = end; j >= 0; j--) {
+                if (duration <= 0) {
+                    break;
+                }
+                if (!run[j]) {
+                    run[j] = true;
+                    duration--;
+               
+
+
+===== EXTRACTED CODE =====
+    public static int findMinimumTime(List<List<Integer>> tasks) {
+        tasks.sort(Comparator.comparingInt(task -> task.get(1)));
+        boolean[] run = new boolean[tasks.get(tasks.size() - 1).get(1) + 1];
+        int res = 0;
+        for (List<Integer> task : tasks) {
+            int start = task.get(0), end = task.get(1), duration = task.get(2);
+            duration -= Arrays.stream(run, start, end + 1).sum();
+            res += Math.max(duration, 0);
+            for (int j = end; j >= 0; j--) {
+                if (duration <= 0) {
+                    break;
+                }
+                if (!run[j]) {
+                    run[j] = true;
+                    duration--;
+               
+
+
+===== EVALUATION =====
+errors=5
+ illegal character: '`'
+--- marked function ---
+     public static int findMinimumTime(List<List<Integer>> tasks) { // <Buggy Line>
+         tasks.sort(Comparator.comparingInt(task -> task.get(1)));
+         boolean[] run = new boolean[tasks.get(tasks.size() - 1).get(1) + 1];
+         int res = 0;
+         for (List<Integer> task : tasks) {
+             int start = task.get(0), end = task.get(1), duration = task.get(2);
+             duration -= Arrays.stream(run, start, end + 1).sum();
+             res += Math.max(duration, 0);
+             for (int j = end; j >= 0; j--) {
+                 if (duration <= 0) {
+                     break;
+                 }
+                 if (!run[j]) {
+                     run[j] = true;
+                     duration--;
+ public static void main(String[] args) {
+     int[][] tasks1 = {{1, 2, 3}, {2, 3, 4}, {3, 4, 5}};
+     int[][] tasks2 = {{1, 2, 3}, {2, 3, 4}, {3, 4, 5}, {4, 5, 6}};
+     int[][] tasks3 = {{1, 2, 3}, {2, 3, 4}, {3, 4, 5}, {4, 5, 6}, {5, 6, 7}};
+     int[][] tasks4 = {{1, 2, 3}, {2, 3, 4}, {3, 4, 5}, {4, 5, 6}, {5, 6, 7}, {6, 7, 8}};
+     int[][] tasks5 = {{1, 2, 3}, {2, 3, 4}, {3, 4, 5}, {4, 5, 6}, {5, 6, 7}, {6, 7, 8}, {7, 8, 9}};
+     System.out.println(findMinimumTime(tasks1));
+ InstruPrint.put("FINAL",    findMinimumTime(tasks1)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(findMinimumTime(tasks2));
+ InstruPrint.put("FINAL",    findMinimumTime(tasks2)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(findMinimumTime(tasks3));
+ InstruPrint.put("FINAL",    findMinimumTime(tasks3)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(findMinimumTime(tasks4));
+ InstruPrint.put("FINAL",    findMinimumTime(tasks4)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+     System.out.println(findMinimumTime(tasks5));
+ InstruPrint.put("FINAL",    findMinimumTime(tasks5)); System.out.println("Expect_output:"+gson.toJson(InstruPrint)); System.out.println("--------");InstruPrint.clear();
+ }
+ }

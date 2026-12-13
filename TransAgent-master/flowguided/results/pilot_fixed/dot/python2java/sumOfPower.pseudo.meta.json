@@ -1,0 +1,16 @@
+{
+  "task_id": "sumOfPower",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 186.3,
+      "prompt_tokens": 2170,
+      "output_tokens": 754,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 186.3
+}

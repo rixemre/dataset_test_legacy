@@ -1,0 +1,17 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def totalCount( n : int, s : str) -\> int:"];
+  BLOCK_1 [shape=box, label="mod=10**9+7\nans=0"];
+  BLOCK_2 [shape=diamond, label="for i in range(n):"];
+  BLOCK_3 [shape=diamond, label="if s[i]==s[0]:"];
+  BLOCK_4 [shape=box, label="ans+=(n-i)\nans%=mod"];
+  BLOCK_5 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_2;
+  BLOCK_5 -> END;
+}

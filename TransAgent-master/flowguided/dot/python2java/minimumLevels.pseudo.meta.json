@@ -1,0 +1,16 @@
+{
+  "task_id": "minimumLevels",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 500.5,
+      "prompt_tokens": 1954,
+      "output_tokens": 418,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 500.5
+}

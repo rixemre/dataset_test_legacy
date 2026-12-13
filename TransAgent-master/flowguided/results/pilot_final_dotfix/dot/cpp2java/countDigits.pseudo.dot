@@ -1,0 +1,19 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int countDigits(int num) \{"];
+  BLOCK_1 [shape=box, label="int t = num, res = 0;"];
+  BLOCK_2 [shape=diamond, label="while (t) \{"];
+  BLOCK_3 [shape=diamond, label="if (num % (t % 10) == 0) \{"];
+  BLOCK_4 [shape=box, label="res += 1;"];
+  BLOCK_5 [shape=box, label="t /= 10;"];
+  BLOCK_6 [shape=box, label="return res;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_2;
+  BLOCK_6 -> END;
+}

@@ -1,0 +1,96 @@
+# cpp2java v0 getSmallestString: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    string getSmallestString(string s, int k) {
+        for (int i = 0; i < s.length(); i++) {
+            int dis = min(s[i] - 'a', 'z' - s[i] + 1);
+            if (dis > k) {
+                s[i] -= k;
+                break;
+            }
+            s[i] = 'a';
+            k -= dis;
+        }
+        return s;
+    }
+
+Given the Test Cases:
+input1: s="abc", k=2
+output1: "aab"
+
+input2: s="xyz", k=3
+output2: "ayz"
+
+input3: s="aaa", k=1
+output3: "aaa"
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``getSmallestString`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.lang.Math;
+
+static String getSmallestString(String s, int k) {
+    for (int i = 0; i < s.length(); i++) {
+        int dis = Math.min(s.charAt(i) - 'a', 'z' - s.charAt(i) + 1);
+        if (dis > k) {
+            s = s.substring(0, i) + (char)(s.charAt(i) - k) + s.substring(i + 1);
+            break;
+        }
+        s = s.substring(0, i) + 'a' + s.substring(i + 1);
+        k -= dis;
+    }
+    return s;
+}
+```
+
+
+===== EXTRACTED CODE =====
+static String getSmallestString(String s, int k) {
+    for (int i = 0; i < s.length(); i++) {
+        int dis = Math.min(s.charAt(i) - 'a', 'z' - s.charAt(i) + 1);
+        if (dis > k) {
+            s = s.substring(0, i) + (char)(s.charAt(i) - k) + s.substring(i + 1);
+            break;
+        }
+        s = s.substring(0, i) + 'a' + s.substring(i + 1);
+        k -= dis;
+    }
+    return s;
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":"aab"}
+--------
+Expect_output:{"FINAL":"ayz"}
+--------
+Expect_output:{"FINAL":"aaa"}
+--------
+Expect_output:{"FINAL":"aaz"}
+--------
+Expect_output:{"FINAL":"aaz"}

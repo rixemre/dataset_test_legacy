@@ -1,0 +1,24 @@
+{
+  "task_id": "minimumDistance",
+  "status": "v2_failed",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "nodes missing: BLOCK_6; shapes changed on: BLOCK_3, BLOCK_4; edges differ; missing BLOCK_3->BLOCK_4, BLOCK_4->BLOCK_5 [yes], BLOCK_4->BLOCK_6 [no], BLOCK_5->BLOCK_4, BLOCK_6->END; added BLOCK_3->BLOCK_4 [yes], BLOCK_3->BLOCK_5 [no], BLOCK_4->BLOCK_3, BLOCK_5->END",
+      "seconds": 407.3,
+      "prompt_tokens": 2021,
+      "output_tokens": 458,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 1,
+      "reason": "nodes missing: BLOCK_6; shapes changed on: BLOCK_3, BLOCK_4; edges differ; missing BLOCK_3->BLOCK_4, BLOCK_4->BLOCK_5 [yes], BLOCK_4->BLOCK_6 [no], BLOCK_5->BLOCK_4, BLOCK_6->END; added BLOCK_3->BLOCK_4 [yes], BLOCK_3->BLOCK_5 [no], BLOCK_4->BLOCK_3, BLOCK_5->END",
+      "seconds": 225.5,
+      "prompt_tokens": 2196,
+      "output_tokens": 401,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 2,
+  "seconds": 632.8
+}

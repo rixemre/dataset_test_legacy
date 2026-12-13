@@ -1,0 +1,250 @@
+# cpp2java v2 maximumRows: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int maximumRows(vector<vector<int>>& matrix, int numSelect) {
+        int m = matrix.size();
+        int n = matrix[0].size();
+        vector<int> mask(m, 0);
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++){
+                mask[i] += matrix[i][j] << (n - j - 1);
+            }
+        }
+        int res = 0;
+        int cur = 0;
+        int limit = (1 << n);
+        while ((++cur) < limit) {
+            if (__builtin_popcount(cur) != numSelect) {
+                continue;
+            }
+            int t = 0;
+            for (int j = 0; j < m; j++) {
+                if ((mask[j] & cur) == mask[j]) {
+                    ++t;
+                }
+            }
+            res = max(res, t);
+        }
+        return res;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int maximumRows(vector<vector<int>>& matrix, int numSelect) {"];
+  BLOCK_1 [shape=box, label="int m = matrix.size();\nint n = matrix[0].size();\nvector<int> mask(m, 0);"];
+  BLOCK_2 [shape=diamond, label="for (int i = 0; i < m; i++) {"];
+  BLOCK_3 [shape=diamond, label="for (int j = 0; j < n; j++) {"];
+  BLOCK_4 [shape=box, label="mask[i] += matrix[i][j] << (n - j - 1);"];
+  BLOCK_5 [shape=box, label="int res = 0;\nint cur = 0;\nint limit = (1 << n);"];
+  BLOCK_6 [shape=diamond, label="while ((++cur) < limit) {"];
+  BLOCK_7 [shape=diamond, label="if (__builtin_popcount(cur) != numSelect) {"];
+  BLOCK_8 [shape=box, label="int t = 0;"];
+  BLOCK_9 [shape=diamond, label="for (int j = 0; j < m; j++) {"];
+  BLOCK_10 [shape=diamond, label="if ((mask[j] & cur) == mask[j]) {"];
+  BLOCK_11 [shape=box, label="++t;"];
+  BLOCK_12 [shape=box, label="res = max(res, t);"];
+  BLOCK_13 [shape=box, label="return res;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_13 [label="no"];
+  BLOCK_7 -> BLOCK_6 [label="yes"];
+  BLOCK_7 -> BLOCK_8 [label="no"];
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_10 [label="yes"];
+  BLOCK_9 -> BLOCK_12 [label="no"];
+  BLOCK_10 -> BLOCK_11 [label="yes"];
+  BLOCK_10 -> BLOCK_9 [label="no"];
+  BLOCK_11 -> BLOCK_9;
+  BLOCK_12 -> BLOCK_6;
+  BLOCK_13 -> END;
+}
+```
+
+Given the Test Cases:
+input1: matrix={{1,0,0,1,0},{0,0,1,1,0},{1,0,0,1,0},{0,0,0,0,0}} numSelect=2
+output1: 3
+
+input2: matrix={{1,1,1,1,1},{1,0,1,0,1},{1,1,1,1,1},{1,0,1,0,1}} numSelect=3
+output2: 2
+
+input3: matrix={{0,0,0,0,0},{0,0,0,0,0},{0,0,0,0,0},{0,0,0,0,0}} numSelect=2
+output3: 4
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``maximumRows`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+import java.util.ArrayList;
+import java.lang.Math;
+
+public class Main {
+    public static void main(String[] args) {
+        List<List<Integer>> matrix1 = new ArrayList<>();
+        matrix1.add(List.of(1,0,0,1,0));
+        matrix1.add(List.of(0,0,1,1,0));
+        matrix1.add(List.of(1,0,0,1,0));
+        matrix1.add(List.of(0,0,0,0,0));
+        System.out.println(maximumRows(matrix1, 2));  // Output: 3
+
+        List<List<Integer>> matrix2 = new ArrayList<>();
+        matrix2.add(List.of(1,1,1,1,1));
+        matrix2.add(List.of(1,0,1,0,1));
+        matrix2.add(List.of(1,1,1,1,1));
+        matrix2.add(List.of(1,0,1,0,1));
+        System.out.println(maximumRows(matrix2, 3));  // Output: 2
+
+        List<List<Integer>> matrix3 = new ArrayList<>();
+        matrix3.add(List.of(0,0,0,0,0));
+        matrix3.add(List.of(0,0,0,0,0));
+        matrix3.add(List.of(0,0,0,0,0));
+        matrix3.add(List.of(0,0,0,0,0));
+        System.out.println(maximumRows(matrix3, 2));  // Output: 4
+    }
+
+    // BLOCK_0
+    static int maximumRows(List<List<Integer>> matrix, int numSelect) {
+        int m = matrix.size();
+        int n = matrix.get(0).size();
+        List<Integer> mask = new ArrayList<>();
+        // BLOCK_1
+        for (int i = 0; i < m; i++) {
+            int mask_i = 0;
+            for (int j = 0; j < n; j++){
+                mask_i += matrix.get(i).get(j) << (n - j - 1);
+            }
+            mask.add(mask_i);
+        }
+        int res = 0;
+        int cur = 0;
+        int limit = (1 << n);
+        // BLOCK_6
+        while ((++cur) < limit) {
+            if (Integer.bitCount(cur) != numSelect) {
+                continue;
+            }
+            int t = 0;
+            // BLOCK_9
+            for (int j = 0; j < m; j++) {
+                if ((mask.get(j) & cur) == mask.get(j)) {
+                    ++t;
+                }
+            }
+            res = Math.max(res, t);
+        }
+        return res;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int maximumRows(List<List<Integer>> matrix, int numSelect) {
+        int m = matrix.size();
+        int n = matrix.get(0).size();
+        List<Integer> mask = new ArrayList<>();
+        
+        for (int i = 0; i < m; i++) {
+            int mask_i = 0;
+            for (int j = 0; j < n; j++){
+                mask_i += matrix.get(i).get(j) << (n - j - 1);
+            }
+            mask.add(mask_i);
+        }
+        int res = 0;
+        int cur = 0;
+        int limit = (1 << n);
+        
+        while ((++cur) < limit) {
+            if (Integer.bitCount(cur) != numSelect) {
+                continue;
+            }
+            int t = 0;
+            
+            for (int j = 0; j < m; j++) {
+                if ((mask.get(j) & cur) == mask.get(j)) {
+                    ++t;
+                }
+            }
+            res = Math.max(res, t);
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[][] cannot be converted to List<List<Integer>>
+--- marked function ---
+     static int maximumRows(List<List<Integer>> matrix, int numSelect) { // <Buggy Line>
+         int m = matrix.size();
+         int n = matrix.get(0).size();
+         List<Integer> mask = new ArrayList<>();
+         for (int i = 0; i < m; i++) {
+             int mask_i = 0;
+             for (int j = 0; j < n; j++){
+                 mask_i += matrix.get(i).get(j) << (n - j - 1);
+             }
+             mask.add(mask_i);
+         }
+         int res = 0;
+         int cur = 0;
+         int limit = (1 << n);
+         while ((++cur) < limit) {
+             if (Integer.bitCount(cur) != numSelect) {
+                 continue;
+             }
+             int t = 0;
+             for (int j = 0; j < m; j++) {
+                 if ((mask.get(j) & cur) == mask.get(j)) {
+                     ++t;
+                 }
+             }
+             res = Math.max(res, t);
+         }
+         return res;
+     }

@@ -1,0 +1,45 @@
+{
+  "direction": "python2java",
+  "variant": "v2",
+  "task_id": "chocolateDistribution",
+  "source_Lan": "python###chocolateDistribution.py",
+  "pass": true,
+  "error_type": "pass",
+  "testResult": 1,
+  "compileResult": 1,
+  "state": "Correct",
+  "iof": "",
+  "prompt_tokens": 1367,
+  "output_tokens": 450,
+  "seconds": 131.3,
+  "done_reason": "stop",
+  "prompt_chars": 3650,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "extra": [],
+    "compliance": 1.0
+  },
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-12 21:50:26"
+}

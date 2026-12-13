@@ -1,0 +1,23 @@
+{
+  "task_id": "chocolateDistribution",
+  "blocks": 7,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "edges": 9,
+  "diamonds": 2,
+  "branches_labelled": 2,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/python2java/chocolateDistribution_1797003121547",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 5.5,
+  "status": "ok"
+}

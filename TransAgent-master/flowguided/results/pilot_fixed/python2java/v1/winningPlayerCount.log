@@ -1,0 +1,170 @@
+# python2java v1 winningPlayerCount: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def f_gold ( x ) :"];
+  BLOCK_1 [shape=box, label="return ( - ( ~ x ) ) ;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def winningPlayerCount( n: int, pick: List[List[int]]) -> int:
+        cnts = [[0] * 11 for _ in range(n)]
+        for x, y in pick:
+            cnts[x][y] += 1
+        ans = 0
+        for i, cnt in enumerate(cnts):
+            if any(c > i for c in cnt):
+                ans += 1
+        return ans
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`), and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def winningPlayerCount( n: int, pick: List[List[int]]) -\> int:"];
+  BLOCK_1 [shape=box, label="cnts = [[0] * 11 for _ in range(n)]"];
+  BLOCK_2 [shape=diamond, label="for x, y in pick:"];
+  BLOCK_3 [shape=box, label="cnts[x][y] += 1"];
+  BLOCK_4 [shape=box, label="ans = 0"];
+  BLOCK_5 [shape=diamond, label="for i, cnt in enumerate(cnts):"];
+  BLOCK_6 [shape=diamond, label="if any(c \> i for c in cnt):"];
+  BLOCK_7 [shape=box, label="ans += 1"];
+  BLOCK_8 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_4 [label="no"];
+  BLOCK_3 -> BLOCK_2;
+  BLOCK_4 -> BLOCK_5;
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_8 [label="no"];
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_5 [label="no"];
+  BLOCK_7 -> BLOCK_5;
+  BLOCK_8 -> END;
+}
+```
+
+Given the Test Cases:
+input1: n=3, pick=[[0, 1], [1, 2], [2, 2]]
+output1: 1
+
+input2: n=3, pick=[[0, 1], [0, 1], [2, 2]]
+output2: 1
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``winningPlayerCount`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<List<Integer>> pick1 = List.of(List.of(0, 1), List.of(1, 2), List.of(2, 2));
+        System.out.println(winningPlayerCount(3, pick1));  // 1
+
+        List<List<Integer>> pick2 = List.of(List.of(0, 1), List.of(0, 1), List.of(2, 2));
+        System.out.println(winningPlayerCount(3, pick2));  // 1
+    }
+
+    // BLOCK_0
+    static int winningPlayerCount(int n, List<List<Integer>> pick) {
+        int[][] cnts = new int[n][11];
+        // BLOCK_1
+        for (List<Integer> xy : pick) {
+            // BLOCK_2
+            int x = xy.get(0);
+            int y = xy.get(1);
+            // BLOCK_3
+            cnts[x][y] += 1;
+        }
+        // BLOCK_4
+        int ans = 0;
+        // BLOCK_5
+        for (int i = 0; i < cnts.length; i++) {
+            // BLOCK_6
+            if (cnts[i].length > 0 && cnts[i][0] > i) {
+                // BLOCK_7
+                ans += 1;
+            }
+        }
+        // BLOCK_8
+        return ans;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int winningPlayerCount(int n, List<List<Integer>> pick) {
+        int[][] cnts = new int[n][11];
+        
+        for (List<Integer> xy : pick) {
+            
+            int x = xy.get(0);
+            int y = xy.get(1);
+            
+            cnts[x][y] += 1;
+        }
+        
+        int ans = 0;
+        
+        for (int i = 0; i < cnts.length; i++) {
+            
+            if (cnts[i].length > 0 && cnts[i][0] > i) {
+                
+                ans += 1;
+            }
+        }
+        
+        return ans;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[][] cannot be converted to List<List<Integer>>
+--- marked function ---
+     static int winningPlayerCount(int n, List<List<Integer>> pick) { // <Buggy Line>
+         int[][] cnts = new int[n][11];
+         for (List<Integer> xy : pick) {
+             int x = xy.get(0);
+             int y = xy.get(1);
+             cnts[x][y] += 1;
+         }
+         int ans = 0;
+         for (int i = 0; i < cnts.length; i++) {
+             if (cnts[i].length > 0 && cnts[i][0] > i) {
+                 ans += 1;
+             }
+         }
+         return ans;
+     }

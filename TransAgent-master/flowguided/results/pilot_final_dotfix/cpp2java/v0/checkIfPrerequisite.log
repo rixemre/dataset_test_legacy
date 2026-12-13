@@ -1,0 +1,194 @@
+# cpp2java v0 checkIfPrerequisite: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+vector<bool> checkIfPrerequisite(int numCourses, vector<vector<int>>& prerequisites, vector<vector<int>>& queries) {
+        vector<vector<int>> g(numCourses);
+        vector<int> indgree(numCourses, 0);
+        vector<vector<bool>> isPre(numCourses, vector<bool>(numCourses, false));
+        for (auto& p : prerequisites) {
+            ++indgree[p[1]];
+            g[p[0]].push_back(p[1]);
+        }
+        queue<int> q;
+        for (int i = 0; i < numCourses; ++i) {
+            if (indgree[i] == 0) {
+                q.push(i);
+            }
+        }
+        while (!q.empty()) {
+            auto cur = q.front();
+            q.pop();
+            for (auto& ne : g[cur]) {
+                isPre[cur][ne] = true;
+                for (int i = 0; i < numCourses; ++i) {
+                    isPre[i][ne] = isPre[i][ne] | isPre[i][cur];
+                }
+                --indgree[ne];
+                if (indgree[ne] == 0) {
+                    q.push(ne);
+                }
+            }
+        }
+        vector<bool> res;
+        for (auto& query : queries) {
+            res.push_back(isPre[query[0]][query[1]]);
+        }
+        return res;
+    }
+
+Given the Test Cases:
+input1: numCourses=2, prerequisites=[], queries=[[0, 1], [1, 0]]
+output1: [false, false]
+
+input2: numCourses=3, prerequisites=[[0, 1], [1, 2]], queries=[[0, 2], [2, 0], [0, 1]]
+output2: [true, false, true]
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``checkIfPrerequisite`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<List<Integer>> prerequisites1 = new ArrayList<>();
+        List<List<Integer>> queries1 = Arrays.asList(Arrays.asList(0, 1), Arrays.asList(1, 0));
+        System.out.println(checkIfPrerequisite(2, prerequisites1, queries1));
+
+        List<List<Integer>> prerequisites2 = Arrays.asList(Arrays.asList(0, 1), Arrays.asList(1, 2));
+        List<List<Integer>> queries2 = Arrays.asList(Arrays.asList(0, 2), Arrays.asList(2, 0), Arrays.asList(0, 1));
+        System.out.println(checkIfPrerequisite(3, prerequisites2, queries2));
+    }
+
+    static List<Boolean> checkIfPrerequisite(int numCourses, List<List<Integer>> prerequisites, List<List<Integer>> queries) {
+        List<List<Integer>> g = new ArrayList<>(Collections.nCopies(numCourses, new ArrayList<>()));
+        int[] indgree = new int[numCourses];
+        boolean[][] isPre = new boolean[numCourses][numCourses];
+        for (List<Integer> p : prerequisites) {
+            ++indgree[p.get(1)];
+            g.get(p.get(0)).add(p.get(1));
+        }
+        Queue<Integer> q = new LinkedList<>();
+        for (int i = 0; i < numCourses; ++i) {
+            if (indgree[i] == 0) {
+                q.offer(i);
+            }
+        }
+        while (!q.isEmpty()) {
+            int cur = q.poll();
+            for (int ne : g.get(cur)) {
+                isPre[cur][ne] = true;
+                for (int i = 0; i < numCourses; ++i) {
+                    isPre[i][ne] = isPre[i][ne] || isPre[i][cur];
+                }
+                --indgree[ne];
+                if (indgree[ne] == 0) {
+                    q.offer(ne);
+                }
+            }
+        }
+        List<Boolean> res = new ArrayList<>();
+        for (List<Integer> query : queries) {
+            res.add(isPre[query.get(0)][query.get(1)]);
+        }
+        return res;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static List<Boolean> checkIfPrerequisite(int numCourses, List<List<Integer>> prerequisites, List<List<Integer>> queries) {
+        List<List<Integer>> g = new ArrayList<>(Collections.nCopies(numCourses, new ArrayList<>()));
+        int[] indgree = new int[numCourses];
+        boolean[][] isPre = new boolean[numCourses][numCourses];
+        for (List<Integer> p : prerequisites) {
+            ++indgree[p.get(1)];
+            g.get(p.get(0)).add(p.get(1));
+        }
+        Queue<Integer> q = new LinkedList<>();
+        for (int i = 0; i < numCourses; ++i) {
+            if (indgree[i] == 0) {
+                q.offer(i);
+            }
+        }
+        while (!q.isEmpty()) {
+            int cur = q.poll();
+            for (int ne : g.get(cur)) {
+                isPre[cur][ne] = true;
+                for (int i = 0; i < numCourses; ++i) {
+                    isPre[i][ne] = isPre[i][ne] || isPre[i][cur];
+                }
+                --indgree[ne];
+                if (indgree[ne] == 0) {
+                    q.offer(ne);
+                }
+            }
+        }
+        List<Boolean> res = new ArrayList<>();
+        for (List<Integer> query : queries) {
+            res.add(isPre[query.get(0)][query.get(1)]);
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[][] cannot be converted to List<List<Integer>>
+--- marked function ---
+     static List<Boolean> checkIfPrerequisite(int numCourses, List<List<Integer>> prerequisites, List<List<Integer>> queries) { // <Buggy Line>
+         List<List<Integer>> g = new ArrayList<>(Collections.nCopies(numCourses, new ArrayList<>()));
+         int[] indgree = new int[numCourses];
+         boolean[][] isPre = new boolean[numCourses][numCourses];
+         for (List<Integer> p : prerequisites) {
+             ++indgree[p.get(1)];
+             g.get(p.get(0)).add(p.get(1));
+         }
+         Queue<Integer> q = new LinkedList<>();
+         for (int i = 0; i < numCourses; ++i) {
+             if (indgree[i] == 0) {
+                 q.offer(i);
+             }
+         }
+         while (!q.isEmpty()) {
+             int cur = q.poll();
+             for (int ne : g.get(cur)) {
+                 isPre[cur][ne] = true;
+                 for (int i = 0; i < numCourses; ++i) {
+                     isPre[i][ne] = isPre[i][ne] || isPre[i][cur];
+                 }
+                 --indgree[ne];
+                 if (indgree[ne] == 0) {
+                     q.offer(ne);
+                 }
+             }
+         }
+         List<Boolean> res = new ArrayList<>();
+         for (List<Integer> query : queries) {
+             res.add(isPre[query.get(0)][query.get(1)]);
+         }
+         return res;
+     }

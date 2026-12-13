@@ -1,0 +1,16 @@
+{
+  "task_id": "possibleToStamp",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 308.5,
+      "prompt_tokens": 2759,
+      "output_tokens": 1124,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 308.5
+}

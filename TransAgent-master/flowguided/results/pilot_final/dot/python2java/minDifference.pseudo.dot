@@ -1,0 +1,20 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `minDifference` with parameters `n` (an integer), `arr` (a list of integers) and `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Set `ans` to `n + 1`"];
+  BLOCK_2 [shape=diamond, label="Iterate through each index `i` of the list `arr` from 0 to `n - 1`"];
+  BLOCK_3 [shape=diamond, label="Iterate through each index `j` of the list `arr` from `i + 1` to `n`"];
+  BLOCK_4 [shape=diamond, label="Check if the bitwise XOR of `arr[i]` and `arr[j]` is less than or equal to `x`"];
+  BLOCK_5 [shape=box, label="Update `ans` to the minimum between `ans` and the difference between `j` and `i`"];
+  BLOCK_6 [shape=box, label="If `ans` remains unchanged after the loop, return `-1`; otherwise, return `ans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_3 [label="no"];
+  BLOCK_5 -> BLOCK_3;
+  BLOCK_6 -> END;
+}

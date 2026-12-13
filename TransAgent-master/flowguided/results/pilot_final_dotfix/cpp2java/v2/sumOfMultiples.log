@@ -1,0 +1,127 @@
+# cpp2java v2 sumOfMultiples: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+int sumOfMultiples(int n) {
+        int res = 0;
+        for (int i = 1; i <= n; i++) {
+            if (i % 3 == 0 || i % 5 == 0 || i % 7 == 0) {
+                res += i;
+            }
+        }
+        return res;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="long long sumOfMultiples(int n) \{"];
+  BLOCK_1 [shape=box, label="long long res = 0;"];
+  BLOCK_2 [shape=diamond, label="for (int i = 1; i \<= n; i++) \{"];
+  BLOCK_3 [shape=diamond, label="if (i % 3 == 0 \|\| i % 5 == 0 \|\| i % 7 == 0) \{"];
+  BLOCK_4 [shape=box, label="res += i;"];
+  BLOCK_5 [shape=box, label="return res;"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_5 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_2;
+  BLOCK_5 -> END;
+}
+```
+
+Given the Test Cases:
+input1: n=0
+output1: 0
+
+input2: n=15
+output2: 81
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``sumOfMultiples`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+// BLOCK_0
+public static int sumOfMultiples(int n) {
+  // BLOCK_1
+  int res = 0;
+  // BLOCK_2
+  for (int i = 1; i <= n; i++) {
+    // BLOCK_3
+    if (i % 3 == 0 || i % 5 == 0 || i % 7 == 0) {
+      // BLOCK_4
+      res += i;
+    }
+  }
+  // BLOCK_5
+  return res;
+}
+```
+
+
+===== EXTRACTED CODE =====
+public static int sumOfMultiples(int n) {
+  
+  int res = 0;
+  
+  for (int i = 1; i <= n; i++) {
+    
+    if (i % 3 == 0 || i % 5 == 0 || i % 7 == 0) {
+      
+      res += i;
+    }
+  }
+  
+  return res;
+}
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":81}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":845988921}
+--------
+Expect_output:{"FINAL":0}

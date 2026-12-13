@@ -1,0 +1,20 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int minDifference(int n, vector\<int\> &arr, int x) \{"];
+  BLOCK_1 [shape=box, label="int ans=n+1;"];
+  BLOCK_2 [shape=diamond, label="for(int i=0;i\<n-1;i++)\{"];
+  BLOCK_3 [shape=diamond, label="for(int j=i+1;j\<n;j++)\{"];
+  BLOCK_4 [shape=diamond, label="if((arr[i]^arr[j]) \<= x)\{"];
+  BLOCK_5 [shape=box, label="ans = min(ans, j-i);"];
+  BLOCK_6 [shape=box, label="return (ans == n+1 ? -1 : ans);"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_6 [label="no"];
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_2 [label="no"];
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_3 [label="no"];
+  BLOCK_5 -> BLOCK_3;
+  BLOCK_6 -> END;
+}

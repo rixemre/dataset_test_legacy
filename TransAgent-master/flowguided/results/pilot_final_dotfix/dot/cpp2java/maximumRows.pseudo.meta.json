@@ -1,0 +1,16 @@
+{
+  "task_id": "maximumRows",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 199.4,
+      "prompt_tokens": 2400,
+      "output_tokens": 770,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 199.4
+}

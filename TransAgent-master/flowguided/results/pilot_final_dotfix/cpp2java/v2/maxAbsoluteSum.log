@@ -1,0 +1,151 @@
+# cpp2java v2 maxAbsoluteSum: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+int maxAbsoluteSum(vector<int>& nums) {
+        int positiveMax = 0, negativeMin = 0;
+        int positiveSum = 0, negativeSum = 0;
+        for (int num : nums) {
+            positiveSum += num;
+            positiveMax = max(positiveMax, positiveSum);
+            positiveSum = max(0, positiveSum);
+            negativeSum += num;
+            negativeMin = min(negativeMin, negativeSum);
+            negativeSum = min(0, negativeSum);
+        }
+        return max(positiveMax, -negativeMin);
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `maxAbsoluteSum` returning an integer, with parameters `nums` (a vector of integers, passed by reference, so the caller's vector is changed)"];
+  BLOCK_1 [shape=box, label="Initialize `positiveMax` to 0, `negativeMin` to 0;\nInitialize `positiveSum` to 0, `negativeSum` to 0"];
+  LOOP_11 [shape=diamond, label="Iterate `num` in `nums`"];
+  BLOCK_2 [shape=box, label="Add `num` to `positiveSum`"];
+  BLOCK_3 [shape=box, label="Update `positiveMax` to the maximum of `positiveMax` and `positiveSum`;\nUpdate `positiveSum` to the maximum of 0 and `positiveSum`;\nAdd `num` to `negativeSum`;\nUpdate `negativeMin` to the minimum of `negativeMin` and `negativeSum`"];
+  BLOCK_4 [shape=box, label="Update `negativeSum` to the minimum of 0 and `negativeSum`"];
+  BLOCK_5 [shape=box, label="Return the maximum of `positiveMax` and `-negativeMin`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> LOOP_11;
+  LOOP_11 -> BLOCK_2 [label="yes"];
+  LOOP_11 -> BLOCK_5 [label="no"];
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> LOOP_11;
+  BLOCK_5 -> END;
+}
+```
+
+Given the Test Cases:
+input1: nums=[1, 2, 3, 4, 5]
+output1: 15
+
+input2: nums=[-1, -2, -3, -4, -5]
+output2: 15
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``maxAbsoluteSum`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] nums1 = {1, 2, 3, 4, 5};
+        int[] nums2 = {-1, -2, -3, -4, -5};
+        System.out.println(maxAbsoluteSum(nums1)); // Expected output: 15
+        System.out.println(maxAbsoluteSum(nums2)); // Expected output: 15
+    }
+
+    // BLOCK_0
+    static int maxAbsoluteSum(int[] nums) {
+        int positiveMax = 0, negativeMin = 0;
+        int positiveSum = 0, negativeSum = 0;
+        // BLOCK_1
+        for (int num : nums) {
+            // BLOCK_2
+            positiveSum += num;
+            // BLOCK_3
+            positiveMax = Math.max(positiveMax, positiveSum);
+            positiveSum = Math.max(0, positiveSum);
+            // BLOCK_4
+            negativeSum += num;
+            negativeMin = Math.min(negativeMin, negativeSum);
+            negativeSum = Math.min(0, negativeSum);
+        }
+        // BLOCK_5
+        return Math.max(positiveMax, -negativeMin);
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int maxAbsoluteSum(int[] nums) {
+        int positiveMax = 0, negativeMin = 0;
+        int positiveSum = 0, negativeSum = 0;
+        
+        for (int num : nums) {
+            
+            positiveSum += num;
+            
+            positiveMax = Math.max(positiveMax, positiveSum);
+            positiveSum = Math.max(0, positiveSum);
+            
+            negativeSum += num;
+            negativeMin = Math.min(negativeMin, negativeSum);
+            negativeSum = Math.min(0, negativeSum);
+        }
+        
+        return Math.max(positiveMax, -negativeMin);
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":15}
+--------
+Expect_output:{"FINAL":15}
+--------
+Expect_output:{"FINAL":5}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":0}

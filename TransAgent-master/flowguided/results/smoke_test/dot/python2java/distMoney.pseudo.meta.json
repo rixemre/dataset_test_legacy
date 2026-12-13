@@ -1,0 +1,16 @@
+{
+  "task_id": "distMoney",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 215.2,
+      "prompt_tokens": 1981,
+      "output_tokens": 454,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 215.2
+}

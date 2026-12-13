@@ -1,0 +1,171 @@
+# cpp2java v0 findTheCity: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+int findTheCity(int n, vector<vector<int>> &edges, int distanceThreshold) {
+        pair<int, int> ans(INT_MAX / 2, -1);
+        vector<vector<int>> mp(n, vector<int>(n, INT_MAX / 2));
+        for (auto &eg: edges) {
+            int from = eg[0], to = eg[1], weight = eg[2];
+            mp[from][to] = mp[to][from] = weight;
+        }
+        for (int k = 0; k < n; ++k) {
+            mp[k][k] = 0;
+            for (int i = 0; i < n; ++i) {
+                for (int j = 0; j < n; ++j) {
+                    mp[i][j] = min(mp[i][j], mp[i][k] + mp[k][j]);
+                }
+            }
+        }
+        for (int i = 0; i < n; ++i) {
+            int cnt = 0;
+            for (int j = 0; j < n; ++j) {
+                if (mp[i][j] <= distanceThreshold) {
+                    cnt++;
+                }
+            }
+            if (cnt <= ans.first) {
+                ans = {cnt, i};
+            }
+        }
+        return ans.second;
+    }
+
+Given the Test Cases:
+input1: n=3, edges=[[0, 1, 5], [0, 2, 10]], distanceThreshold=6
+output1: 2
+
+input2: n=2, edges=[[0, 1, 1]], distanceThreshold=2
+output2: 1
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``findTheCity`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int n1 = 3;
+        int[][] edges1 = {{0, 1, 5}, {0, 2, 10}};
+        int distanceThreshold1 = 6;
+        System.out.println(findTheCity(n1, edges1, distanceThreshold1));  // Output: 2
+
+        int n2 = 2;
+        int[][] edges2 = {{0, 1, 1}};
+        int distanceThreshold2 = 2;
+        System.out.println(findTheCity(n2, edges2, distanceThreshold2));  // Output: 1
+    }
+
+    static int findTheCity(int n, int[][] edges, int distanceThreshold) {
+        int[][] mp = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i != j) {
+                    mp[i][j] = Integer.MAX_VALUE / 2;
+                }
+            }
+        }
+        for (int[] edge : edges) {
+            int from = edge[0], to = edge[1], weight = edge[2];
+            mp[from][to] = mp[to][from] = weight;
+        }
+        for (int k = 0; k < n; k++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    mp[i][j] = Math.min(mp[i][j], mp[i][k] + mp[k][j]);
+                }
+            }
+        }
+        int minNeighbors = Integer.MAX_VALUE;
+        int city = -1;
+        for (int i = 0; i < n; i++) {
+            int count = 0;
+            for (int j = 0; j < n; j++) {
+                if (mp[i][j] <= distanceThreshold) {
+                    count++;
+                }
+            }
+            if (count <= minNeighbors) {
+                minNeighbors = count;
+                city = i;
+            }
+        }
+        return city;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int findTheCity(int n, int[][] edges, int distanceThreshold) {
+        int[][] mp = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i != j) {
+                    mp[i][j] = Integer.MAX_VALUE / 2;
+                }
+            }
+        }
+        for (int[] edge : edges) {
+            int from = edge[0], to = edge[1], weight = edge[2];
+            mp[from][to] = mp[to][from] = weight;
+        }
+        for (int k = 0; k < n; k++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    mp[i][j] = Math.min(mp[i][j], mp[i][k] + mp[k][j]);
+                }
+            }
+        }
+        int minNeighbors = Integer.MAX_VALUE;
+        int city = -1;
+        for (int i = 0; i < n; i++) {
+            int count = 0;
+            for (int j = 0; j < n; j++) {
+                if (mp[i][j] <= distanceThreshold) {
+                    count++;
+                }
+            }
+            if (count <= minNeighbors) {
+                minNeighbors = count;
+                city = i;
+            }
+        }
+        return city;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":3}
+--------
+Expect_output:{"FINAL":4}

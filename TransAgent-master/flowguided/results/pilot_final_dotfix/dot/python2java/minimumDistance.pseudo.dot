@@ -1,0 +1,18 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `minimumDistance` with parameters `points` (a list of lists of integers) and return type `int`"];
+  BLOCK_1 [shape=box, label="Create a sorted list `sx` of differences between x and y coordinates of each point in `points` (sx[i] = points[i][0] - points[i][1])"];
+  BLOCK_2 [shape=box, label="Create a sorted list `sy` of sums of x and y coordinates of each point in `points` (sy[i] = points[i][0] + points[i][1])"];
+  BLOCK_3 [shape=box, label="Initialize `res` to infinity (float('inf'))"];
+  BLOCK_4 [shape=diamond, label="Iterate through each point `p` in `points`"];
+  BLOCK_5 [shape=box, label="Remove the current x-y difference and sum from `sx` and `sy`\nUpdate `res` to the minimum of its current value and the maximum difference between the last and first elements in `sx` and `sy`\nAdd the current x-y difference and sum back to `sx` and `sy`"];
+  BLOCK_6 [shape=box, label="Return `res`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_4;
+  BLOCK_6 -> END;
+}

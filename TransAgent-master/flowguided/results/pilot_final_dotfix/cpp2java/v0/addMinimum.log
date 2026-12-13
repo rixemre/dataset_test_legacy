@@ -1,0 +1,101 @@
+# cpp2java v0 addMinimum: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int addMinimum(string word) {
+        int n = word.size();
+        vector<int> d(n + 1);
+        for (int i = 1; i <= n; i++) {
+            d[i] = d[i - 1] + 2;
+            if (i > 1 && word[i - 1] > word[i - 2]) {
+                d[i] = d[i - 1] - 1;
+            }
+        }
+        return d[n];
+    }
+
+Given the Test Cases:
+input1: word="a"
+output1: 2
+
+input2: word="ab"
+output2: 1
+
+input3: word="ba"
+output3: 4
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``addMinimum`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(addMinimum("a")); // 2
+        System.out.println(addMinimum("ab")); // 1
+        System.out.println(addMinimum("ba")); // 4
+    }
+
+    static int addMinimum(String word) {
+        int n = word.length();
+        int[] d = new int[n + 1];
+        for (int i = 1; i <= n; i++) {
+            d[i] = d[i - 1] + 2;
+            if (i > 1 && word.charAt(i - 1) > word.charAt(i - 2)) {
+                d[i] = d[i - 1] - 1;
+            }
+        }
+        return d[n];
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static int addMinimum(String word) {
+        int n = word.length();
+        int[] d = new int[n + 1];
+        for (int i = 1; i <= n; i++) {
+            d[i] = d[i - 1] + 2;
+            if (i > 1 && word.charAt(i - 1) > word.charAt(i - 2)) {
+                d[i] = d[i - 1] - 1;
+            }
+        }
+        return d[n];
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":2}
+--------
+Expect_output:{"FINAL":1}
+--------
+Expect_output:{"FINAL":4}
+--------
+Expect_output:{"FINAL":0}
+--------
+Expect_output:{"FINAL":6}

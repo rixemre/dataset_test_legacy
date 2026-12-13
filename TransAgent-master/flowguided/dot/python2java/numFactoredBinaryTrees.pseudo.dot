@@ -1,0 +1,36 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `numFactoredBinaryTrees` with parameter `arr` (a list of integers)"];
+  BLOCK_1  [shape=box, label="Set `n` to the length of `arr`; sort `arr` in ascending order; initialize `dp` with `1`s of length `n`; set `res` and `mod` to 0 and 10**9 + 7 respectively"];
+  BLOCK_2  [shape=diamond, label="Iterate through each index `i` of `arr`"];
+  BLOCK_3  [shape=box, label="Set `left` and `right` to 0 and `i` - 1 respectively"];
+  BLOCK_4  [shape=diamond, label="While `left` is less than or equal to `right`:"];
+  BLOCK_5  [shape=diamond, label="While `right` is greater than or equal to `left` and `arr[left]` times `arr[right]` is greater than `arr[i]`:"];
+  BLOCK_6  [shape=box, label="Decrement `right` by 1"];
+  BLOCK_7  [shape=diamond, label="If `right` is greater than or equal to `left` and `arr[left]` times `arr[right]` equals `arr[i]`:"];
+  BLOCK_8  [shape=diamond, label="If `right` is not equal to `left`:"];
+  BLOCK_9  [shape=box, label="Update `dp[i]` as `(dp[i] + dp[left] times dp[right] times 2)` mod `mod`"];
+  BLOCK_10 [shape=box, label="Update `dp[i]` as `(dp[i] + dp[left] times dp[right])` mod `mod`"];
+  BLOCK_11 [shape=box, label="Increment `left` by 1"];
+  BLOCK_12 [shape=box, label="Update `res` as `(res + dp[i])` mod `mod`"];
+  BLOCK_13 [shape=box, label="Return `res`"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3  [label="yes"];
+  BLOCK_2  -> BLOCK_13  [label="no"];
+  BLOCK_3  -> BLOCK_4;
+  BLOCK_4  -> BLOCK_5  [label="yes"];
+  BLOCK_4  -> BLOCK_12  [label="no"];
+  BLOCK_5  -> BLOCK_6  [label="yes"];
+  BLOCK_5  -> BLOCK_7  [label="no"];
+  BLOCK_6  -> BLOCK_5;
+  BLOCK_7  -> BLOCK_8  [label="yes"];
+  BLOCK_7  -> BLOCK_11  [label="no"];
+  BLOCK_8  -> BLOCK_9  [label="yes"];
+  BLOCK_8  -> BLOCK_10  [label="no"];
+  BLOCK_9  -> BLOCK_11;
+  BLOCK_10 -> BLOCK_11;
+  BLOCK_11 -> BLOCK_4;
+  BLOCK_12 -> BLOCK_2;
+  BLOCK_13 -> END;
+}

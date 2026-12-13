@@ -1,0 +1,104 @@
+# cpp2java v0 AreEqual: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    bool AreEqual(string a, string b) {
+        int n = a.length();
+        bool flag = false;
+        for (int i = 0; i < n - 1; i++) {
+            if (a[i] == '0' && b[i + 1] == '1') {
+                if (a[i] == b[i] && a[i + 1] == b[i + 1]) {
+                    flag = true;
+                }
+            }
+        }
+        return flag;
+    }
+
+Given the Test Cases:
+input1: a="01", b="10"
+output1: false
+
+input2: a="101", b="010"
+output2: false
+
+input3: a="0000", b="0000"
+output3: false
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``AreEqual`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.lang.String;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(AreEqual("01", "10")); // false
+        System.out.println(AreEqual("101", "010")); // false
+        System.out.println(AreEqual("0000", "0000")); // false
+    }
+
+    static boolean AreEqual(String a, String b) {
+        int n = a.length();
+        boolean flag = false;
+        for (int i = 0; i < n - 1; i++) {
+            if (a.charAt(i) == '0' && b.charAt(i + 1) == '1') {
+                if (a.charAt(i) == b.charAt(i) && a.charAt(i + 1) == b.charAt(i + 1)) {
+                    flag = true;
+                }
+            }
+        }
+        return flag;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static boolean AreEqual(String a, String b) {
+        int n = a.length();
+        boolean flag = false;
+        for (int i = 0; i < n - 1; i++) {
+            if (a.charAt(i) == '0' && b.charAt(i + 1) == '1') {
+                if (a.charAt(i) == b.charAt(i) && a.charAt(i + 1) == b.charAt(i + 1)) {
+                    flag = true;
+                }
+            }
+        }
+        return flag;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":false}
+--------
+Expect_output:{"FINAL":false}
+--------
+Expect_output:{"FINAL":false}
+--------
+Expect_output:{"FINAL":false}
+--------
+Expect_output:{"FINAL":false}

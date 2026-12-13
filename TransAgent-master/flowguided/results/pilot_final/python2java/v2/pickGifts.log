@@ -1,0 +1,146 @@
+# python2java v2 pickGifts: pass (testResult=1)
+
+===== PROMPT =====
+
+### Example
+Python Code is as follows:
+def f_gold ( x ) :
+    return ( - ( ~ x ) ) ;
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` with parameter `x`"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Python Code is as follows:
+def pickGifts(gifts: List[int], k: int) -> int:
+    q = [-gift for gift in gifts]
+    heapify(q)
+    while k:
+        x = heappop(q)
+        heappush(q, -int(sqrt(-x)))
+        k -= 1
+    return -sum(q)
+
+The flowchart below, in DOT format, shows the control flow of the `Python Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `pickGifts` with parameters `gifts` (a list of integers) and `k` (an integer)"];
+  BLOCK_1 [shape=box, label="Convert each gift in `gifts` to its negative value and store them in a list `q`"];
+  BLOCK_2 [shape=box, label="Transform `q` into a heap (a binary tree-like structure)"];
+  BLOCK_3 [shape=diamond, label="While `k` is greater than 0:"];
+  BLOCK_4 [shape=box, label="Remove the smallest value from `q` (using `heappop(q)`)\nAdd the square root of the negative of the removed value to `q` (using `heappush(q, -int(sqrt(-x)))`)\nDecrease `k` by 1"];
+  BLOCK_5 [shape=box, label="Return the sum of all values in `q`, negated (since `q` was originally a list of negated gift values)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4 [label="yes"];
+  BLOCK_3 -> BLOCK_5 [label="no"];
+  BLOCK_4 -> BLOCK_3;
+  BLOCK_5 -> END;
+}
+```
+
+Given the Test Cases:
+input1: gifts=[4, 16, 25], k=0
+output1: 45
+
+input2: gifts=[1, 100, 10000], k=2
+output2: 111
+
+## Translate the `Python Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Python Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``pickGifts`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.PriorityQueue;
+import java.lang.Math;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(pickGifts(new int[]{4, 16, 25}, 0)); // 45
+        System.out.println(pickGifts(new int[]{1, 100, 10000}, 2)); // 111
+    }
+
+    // BLOCK_0
+    static int pickGifts(int[] gifts, int k) {
+        PriorityQueue<Integer> q = new PriorityQueue<>();
+        // BLOCK_1
+        for (int gift : gifts) {
+            q.add(-gift);
+        }
+        // BLOCK_3
+        while (k > 0) {
+            // BLOCK_4
+            int x = q.poll();
+            q.add(-(int)Math.sqrt(-x));
+            k -= 1;
+        }
+        // BLOCK_5
+        int sum = 0;
+        while (!q.isEmpty()) {
+            sum += q.poll();
+        }
+        return -sum;
+    }
+}
+```
+
+In this Java code, we use a PriorityQueue (implemented as a heap) to store the negated values of the gifts. The PriorityQueue automatically sorts the elements in ascending order, which is exactly what we need for our problem. The `poll()` method removes and returns the smallest element from the queue, which corresponds to the maximum gift value. The `add()` method adds an element to the queue. The `isEmpty()` method checks if the queue is empty.
+
+
+===== EXTRACTED CODE =====
+    static int pickGifts(int[] gifts, int k) {
+        PriorityQueue<Integer> q = new PriorityQueue<>();
+        
+        for (int gift : gifts) {
+            q.add(-gift);
+        }
+        
+        while (k > 0) {
+            
+            int x = q.poll();
+            q.add(-(int)Math.sqrt(-x));
+            k -= 1;
+        }
+        
+        int sum = 0;
+        while (!q.isEmpty()) {
+            sum += q.poll();
+        }
+        return -sum;
+    }
+
+===== EVALUATION =====
+STATE=Correct IOF=
+--- translated program output ---
+Expect_output:{"FINAL":45}
+--------
+Expect_output:{"FINAL":111}
+--------
+Expect_output:{"FINAL":13}
+--------
+Expect_output:{"FINAL":364}

@@ -1,0 +1,28 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `maxSumII` with parameters `n` (an integer), `arr` (a list of integers) and `brr` (a list of integers)"];
+  BLOCK_1 [shape=box, label="Initialize a list `ans` of size `n` with all elements as 0; set `ma` to 0; reverse `brr`; initialize a list `v` of size `n` with all elements as 0; initialize a list `vp` of size `n` with all elements as 0, 0; initialize an empty list `fans`"];
+  BLOCK_2 [shape=diamond, label="Iterate through each value `i` in the list `brr`"];
+  BLOCK_3 [shape=box, label="Append `ma` to `fans`; set `b` to `i - 1`; set `temp` to `arr[b]`; set `left` to `b`; set `right` to `b`"];
+  BLOCK_4 [shape=diamond, label="Check if `b - 1` is greater than or equal to 0 and `v[b - 1]` is not 0"];
+  BLOCK_5 [shape=box, label="Add `arr[b - 1]` to `temp`; set `left` to the minimum of `left` and `vp[b - 1][0]`"];
+  BLOCK_6 [shape=diamond, label="Check if `b + 1` is less than `n` and `v[b + 1]` is not 0"];
+  BLOCK_7 [shape=box, label="Add `arr[b + 1]` to `temp`; set `right` to the maximum of `right` and `vp[b + 1][1]`"];
+  BLOCK_8 [shape=box, label="Set `v[b]` to `arr[b]`"];
+  BLOCK_9 [shape=box, label="Set `ans[left]` and `ans[right]` to `temp`; set `vp[left]` and `vp[right]` to `(left, right)`; set `ma` to the maximum of `temp` and `ma`"];
+  BLOCK_10 [shape=box, label="Reverse `fans`; return `fans`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_10 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_8 [label="no"];
+  BLOCK_7 -> BLOCK_8;
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_2;
+  BLOCK_10 -> END;
+}

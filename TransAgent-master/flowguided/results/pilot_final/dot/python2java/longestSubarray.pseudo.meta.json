@@ -1,0 +1,16 @@
+{
+  "task_id": "longestSubarray",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 129.1,
+      "prompt_tokens": 1939,
+      "output_tokens": 491,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 129.1
+}

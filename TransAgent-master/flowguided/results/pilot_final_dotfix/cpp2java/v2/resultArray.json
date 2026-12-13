@@ -1,0 +1,40 @@
+{
+  "direction": "cpp2java",
+  "variant": "v2",
+  "task_id": "resultArray",
+  "source_Lan": "cpp###resultArray.cpp",
+  "pass": false,
+  "error_type": "compile_error",
+  "testResult": 0,
+  "compileResult": 0,
+  "state": null,
+  "iof": null,
+  "prompt_tokens": 1168,
+  "output_tokens": 404,
+  "seconds": 92.0,
+  "done_reason": "stop",
+  "prompt_chars": 3194,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS and lone non-ASCII bytes banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "found": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "compliance": 0.8
+  },
+  "paper_ict_testResult": 0,
+  "finished_at": "2026-12-13 04:43:40"
+}

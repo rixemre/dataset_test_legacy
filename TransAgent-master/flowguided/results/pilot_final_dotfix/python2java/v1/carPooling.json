@@ -1,0 +1,47 @@
+{
+  "direction": "python2java",
+  "variant": "v1",
+  "task_id": "carPooling",
+  "source_Lan": "python###carPooling.py",
+  "pass": false,
+  "error_type": "compile_error",
+  "testResult": 0,
+  "compileResult": 0,
+  "state": null,
+  "iof": null,
+  "prompt_tokens": 1374,
+  "output_tokens": 365,
+  "seconds": 120.4,
+  "done_reason": "stop",
+  "prompt_chars": 3699,
+  "near_ctx_limit": false,
+  "num_ctx": 6144,
+  "model": "deepseek-coder:6.7b-instruct",
+  "tokenizer": "deepseek-coder, BOS banned in output",
+  "block_compliance": {
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra": [],
+    "compliance": 0.455
+  },
+  "paper_ict_testResult": 1,
+  "finished_at": "2026-12-12 19:43:48"
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "minDifference",
+  "status": "ok",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "",
+      "seconds": 106.9,
+      "prompt_tokens": 1891,
+      "output_tokens": 461,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 1,
+  "seconds": 106.9
+}

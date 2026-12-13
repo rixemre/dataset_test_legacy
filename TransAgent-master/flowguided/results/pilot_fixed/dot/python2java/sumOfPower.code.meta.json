@@ -1,0 +1,30 @@
+{
+  "task_id": "sumOfPower",
+  "blocks": 12,
+  "block_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "loop_nodes": [],
+  "edges": 16,
+  "diamonds": 4,
+  "branches_labelled": 4,
+  "branches_unlabelled": 0,
+  "entry_block": 0,
+  "untagged_lines": [],
+  "joern_dir": "/home/uraldagistan/transagent/flowguided_work/cfg/python2java/sumOfPower_1797017940510",
+  "valid": true,
+  "validate_error": "",
+  "seconds": 7.0,
+  "status": "ok"
+}

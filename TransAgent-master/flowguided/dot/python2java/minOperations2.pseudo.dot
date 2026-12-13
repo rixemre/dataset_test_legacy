@@ -1,0 +1,17 @@
+digraph FlowChart  {
+  BLOCK_0  [shape=ellipse, label="Define function `minOperations2` with parameter `nums` (a list of integers) -> int"];
+  BLOCK_1  [shape=box, label="Set `ans` to 0"];
+  BLOCK_2  [shape=diamond, label="Iterate through `nums` with index `i` from 0 to len(nums) - 3"];
+  BLOCK_3  [shape=diamond, label="Check if `nums[i]` equals 0"];
+  BLOCK_4  [shape=box, label="Flip the values of `nums[i + 1]` and `nums[i + 2]` using bitwise XOR operation\nIncrement `ans` by 1"];
+  BLOCK_5  [shape=box, label="If `nums[-2]` and `nums[-1]` are both non-zero, return `ans`\nElse, return -1"];
+  END  [shape=Msquare, label="End"];
+  BLOCK_0  -> BLOCK_1;
+  BLOCK_1  -> BLOCK_2;
+  BLOCK_2  -> BLOCK_3  [label="yes"];
+  BLOCK_2  -> BLOCK_5  [label="no"];
+  BLOCK_3  -> BLOCK_4  [label="yes"];
+  BLOCK_3  -> BLOCK_2  [label="no"];
+  BLOCK_4  -> BLOCK_2;
+  BLOCK_5  -> END;
+}

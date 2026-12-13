@@ -1,0 +1,222 @@
+# cpp2java v2 numFactoredBinaryTrees: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="Define function `f_gold` returning an integer (`int`), with parameter `x` (an integer)"];
+  BLOCK_1 [shape=box, label="Return the negation of the bitwise NOT of `x` (this equals `x + 1` for integers)"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> END;
+}
+```
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+// BLOCK_0
+static int f_gold ( int x ) {
+  // BLOCK_1
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+int numFactoredBinaryTrees(vector<int>& arr) {
+        sort(arr.begin(), arr.end());
+        int n = arr.size();
+        vector<long long> dp(n);
+        long long res = 0, mod = 1e9 + 7;
+        for (int i = 0; i < n; i++) {
+            dp[i] = 1;
+            for (int left = 0, right = i - 1; left <= right; left++) {
+                while (right >= left && (long long)arr[left] * arr[right] > arr[i]) {
+                    right--;
+                }
+                if (right >= left && (long long)arr[left] * arr[right] == arr[i]) {
+                    if (right != left) {
+                        dp[i] = (dp[i] + dp[left] * dp[right] * 2) % mod;
+                    } else {
+                        dp[i] = (dp[i] + dp[left] * dp[right]) % mod;
+                    }
+                }
+            }
+            res = (res + dp[i]) % mod;
+        }
+        return res;
+    }
+
+The flowchart below, in DOT format, shows the control flow of the `Cpp Code`: each node is one block of the code (`BLOCK_k`) described in natural language, and the edges show how control moves between the blocks.
+```dot
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int numFactoredBinaryTrees(vector<int>& arr) {"];
+  BLOCK_1 [shape=box, label="Sort the local copy `arr` in ascending order; set `n` to the size of `arr`; create `dp` as a vector of 64-bit integers of size `n`, set to 1; set `res` and `mod` to 0 and 1e9 + 7 respectively"];
+  BLOCK_2 [shape=diamond, label="Iterate index `i` from 0 while `i` is less than `n`, increasing `i` by 1"];
+  BLOCK_3 [shape=box, label="Set `dp[i]` to 1"];
+  BLOCK_4 [shape=diamond, label="Iterate `left` from 0 and `right` to `i - 1` while `left` is less than or equal to `right`, increasing `left` by 1"];
+  BLOCK_5 [shape=diamond, label="While `right` is greater than or equal to `left` and the product of `arr[left]` and `arr[right]` is greater than `arr[i]`, decrease `right` by 1"];
+  BLOCK_6 [shape=box, label="Decrease `right` by 1"];
+  BLOCK_7 [shape=diamond, label="If `right` is greater than or equal to `left` and the product of `arr[left]` and `arr[right]` equals `arr[i]`"];
+  BLOCK_8 [shape=diamond, label="If `right` is not equal to `left`"];
+  BLOCK_9 [shape=box, label="Add `dp[left]`, `dp[right]`, and 2 to `dp[i]` (integer division, truncating toward zero), then take modulo `mod` and assign it back to `dp[i]`"];
+  BLOCK_10 [shape=box, label="Add `dp[left]` and `dp[right]` to `dp[i]` (integer division, truncating toward zero), then take modulo `mod` and assign it back to `dp[i]`"];
+  BLOCK_11 [shape=box, label="Add `dp[i]` to `res`, then take modulo `mod` and assign it back to `res`"];
+  BLOCK_12 [shape=box, label="Return `res`"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3 [label="yes"];
+  BLOCK_2 -> BLOCK_12 [label="no"];
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_11 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_7 [label="no"];
+  BLOCK_6 -> BLOCK_5;
+  BLOCK_7 -> BLOCK_8 [label="yes"];
+  BLOCK_7 -> BLOCK_4 [label="no"];
+  BLOCK_8 -> BLOCK_9 [label="yes"];
+  BLOCK_8 -> BLOCK_10 [label="no"];
+  BLOCK_9 -> BLOCK_4;
+  BLOCK_10 -> BLOCK_4;
+  BLOCK_11 -> BLOCK_2;
+  BLOCK_12 -> END;
+}
+```
+
+Given the Test Cases:
+input1: arr=[]
+output1: 0
+
+input2: arr=[1]
+output2: 1
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. The `Cpp Code` is the authoritative reference; the flowchart only helps with its structure and meaning. At the start of each block in the translated code, add a comment `// BLOCK_k` naming the matching flowchart node. NOTE: The translated Java function Code should use  ``numFactoredBinaryTrees`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Arrays;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> arr = Arrays.asList(2, 4);
+        System.out.println(numFactoredBinaryTrees(arr));  // Output: 3
+    }
+
+    static long numFactoredBinaryTrees(List<Integer> arr) {
+        // BLOCK_1
+        arr.sort(Integer::compareTo);
+        int n = arr.size();
+        long[] dp = new long[n];
+        long res = 0, mod = (long)Math.pow(10, 9) + 7;
+        // BLOCK_2
+        for (int i = 0; i < n; i++) {
+            // BLOCK_3
+            dp[i] = 1;
+            // BLOCK_4
+            for (int left = 0, right = i - 1; left <= right; left++) {
+                // BLOCK_5
+                while (right >= left && (long)arr.get(left) * arr.get(right) > arr.get(i)) {
+                    // BLOCK_6
+                    right--;
+                }
+                // BLOCK_7
+                if (right >= left && (long)arr.get(left) * arr.get(right) == arr.get(i)) {
+                    // BLOCK_8
+                    if (right != left) {
+                        // BLOCK_9
+                        dp[i] = (dp[i] + dp[left] * dp[right] * 2) % mod;
+                    } else {
+                        // BLOCK_10
+                        dp[i] = (dp[i] + dp[left] * dp[right]) % mod;
+                    }
+                }
+            }
+            // BLOCK_11
+            res = (res + dp[i]) % mod;
+        }
+        return res;
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    static long numFactoredBinaryTrees(List<Integer> arr) {
+        
+        arr.sort(Integer::compareTo);
+        int n = arr.size();
+        long[] dp = new long[n];
+        long res = 0, mod = (long)Math.pow(10, 9) + 7;
+        
+        for (int i = 0; i < n; i++) {
+            
+            dp[i] = 1;
+            
+            for (int left = 0, right = i - 1; left <= right; left++) {
+                
+                while (right >= left && (long)arr.get(left) * arr.get(right) > arr.get(i)) {
+                    
+                    right--;
+                }
+                
+                if (right >= left && (long)arr.get(left) * arr.get(right) == arr.get(i)) {
+                    
+                    if (right != left) {
+                        
+                        dp[i] = (dp[i] + dp[left] * dp[right] * 2) % mod;
+                    } else {
+                        
+                        dp[i] = (dp[i] + dp[left] * dp[right]) % mod;
+                    }
+                }
+            }
+            
+            res = (res + dp[i]) % mod;
+        }
+        return res;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to List<Integer>
+--- marked function ---
+     static long numFactoredBinaryTrees(List<Integer> arr) { // <Buggy Line>
+         arr.sort(Integer::compareTo);
+         int n = arr.size();
+         long[] dp = new long[n];
+         long res = 0, mod = (long)Math.pow(10, 9) + 7;
+         for (int i = 0; i < n; i++) {
+             dp[i] = 1;
+             for (int left = 0, right = i - 1; left <= right; left++) {
+                 while (right >= left && (long)arr.get(left) * arr.get(right) > arr.get(i)) {
+                     right--;
+                 }
+                 if (right >= left && (long)arr.get(left) * arr.get(right) == arr.get(i)) {
+                     if (right != left) {
+                         dp[i] = (dp[i] + dp[left] * dp[right] * 2) % mod;
+                     } else {
+                         dp[i] = (dp[i] + dp[left] * dp[right]) % mod;
+                     }
+                 }
+             }
+             res = (res + dp[i]) % mod;
+         }
+         return res;
+     }

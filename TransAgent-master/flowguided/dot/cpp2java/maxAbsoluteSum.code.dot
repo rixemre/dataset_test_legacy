@@ -1,0 +1,18 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="int maxAbsoluteSum(vector\<int\>& nums) \{"];
+  BLOCK_1 [shape=box, label="int positiveMax = 0, negativeMin = 0;\nint positiveSum = 0, negativeSum = 0;"];
+  LOOP_11 [shape=diamond, label="for (int num : nums) \{"];
+  BLOCK_2 [shape=box, label="positiveSum += num;"];
+  BLOCK_3 [shape=box, label="positiveMax = max(positiveMax, positiveSum);\npositiveSum = max(0, positiveSum);\nnegativeSum += num;\nnegativeMin = min(negativeMin, negativeSum);"];
+  BLOCK_4 [shape=box, label="negativeSum = min(0, negativeSum);"];
+  BLOCK_5 [shape=box, label="return max(positiveMax, -negativeMin);"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> LOOP_11;
+  LOOP_11 -> BLOCK_2 [label="yes"];
+  LOOP_11 -> BLOCK_5 [label="no"];
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> LOOP_11;
+  BLOCK_5 -> END;
+}

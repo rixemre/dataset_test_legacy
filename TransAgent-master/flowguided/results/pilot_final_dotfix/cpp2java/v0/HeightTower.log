@@ -1,0 +1,157 @@
+# cpp2java v0 HeightTower: compile_error (testResult=0)
+
+===== PROMPT =====
+
+### Example
+Cpp Code is as follows:
+int f_gold ( int x ) {
+  return ( - ( ~ x ) );
+}
+
+Given the Test Cases:
+Input: (x)= (96,)
+Expected_output: 97
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``f_gold`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+```Java
+static int f_gold ( int x ) {
+  return ( - ( ~ x ) ) ;
+}
+```
+
+### Task
+Cpp Code is as follows:
+    int HeightTower(int n, int k, vector<int>& a) {
+        
+        stack<int> st;
+        int totalHeight = 0;
+        int i = 0;
+        
+        for (int j = 0; j < n; j++) {
+            totalHeight += a[j];
+            st.push(a[j]);
+            
+            if (totalHeight > k) {
+                
+                int removeBoxes = i + 1;
+                while (removeBoxes > 0 && !st.empty()) {
+                    totalHeight -= st.top();
+                    st.pop();
+                    removeBoxes--;
+                }
+                i++;
+            }
+        }
+        
+        return totalHeight;
+    }
+
+Given the Test Cases:
+input1: n=0, k=10, arr=[]
+output1: 0
+
+input2: n=5, k=20, arr=[1, 2, 3, 4, 5]
+output2: 15
+
+input3: n=5, k=6, arr=[2, 5, 3, 1, 2]
+output3: 5
+
+## Translate the `Cpp Code` into the equivalent Java function code (only one equivalent function), and ensure the translated function code can pass all given test cases. NOTE: The translated Java function Code should use  ``HeightTower`` as method name (Include the necessary import statement), and be wrapped within ``` ```!!! ##
+## Output:
+
+
+===== RESPONSE =====
+```Java
+import java.util.Stack;
+import java.util.List;
+
+public class Main {
+    public static int HeightTower(int n, int k, List<Integer> a) {
+        
+        Stack<Integer> st = new Stack<>();
+        int totalHeight = 0;
+        int i = 0;
+        
+        for (int j = 0; j < n; j++) {
+            totalHeight += a.get(j);
+            st.push(a.get(j));
+            
+            if (totalHeight > k) {
+                
+                int removeBoxes = i + 1;
+                while (removeBoxes > 0 && !st.empty()) {
+                    totalHeight -= st.peek();
+                    st.pop();
+                    removeBoxes--;
+                }
+                i++;
+            }
+        }
+        
+        return totalHeight;
+    }
+
+    public static void main(String[] args) {
+        // Test case 1
+        System.out.println(HeightTower(0, 10, List.of())); // 0
+
+        // Test case 2
+        System.out.println(HeightTower(5, 20, List.of(1, 2, 3, 4, 5))); // 15
+
+        // Test case 3
+        System.out.println(HeightTower(5, 6, List.of(2, 5, 3, 1, 2))); // 5
+    }
+}
+```
+
+
+===== EXTRACTED CODE =====
+    public static int HeightTower(int n, int k, List<Integer> a) {
+        
+        Stack<Integer> st = new Stack<>();
+        int totalHeight = 0;
+        int i = 0;
+        
+        for (int j = 0; j < n; j++) {
+            totalHeight += a.get(j);
+            st.push(a.get(j));
+            
+            if (totalHeight > k) {
+                
+                int removeBoxes = i + 1;
+                while (removeBoxes > 0 && !st.empty()) {
+                    totalHeight -= st.peek();
+                    st.pop();
+                    removeBoxes--;
+                }
+                i++;
+            }
+        }
+        
+        return totalHeight;
+    }
+
+===== EVALUATION =====
+errors=10
+ incompatible types: int[] cannot be converted to List<Integer>
+--- marked function ---
+     public static int HeightTower(int n, int k, List<Integer> a) { // <Buggy Line>
+         Stack<Integer> st = new Stack<>();
+         int totalHeight = 0;
+         int i = 0;
+         for (int j = 0; j < n; j++) {
+             totalHeight += a.get(j);
+             st.push(a.get(j));
+             if (totalHeight > k) {
+                 int removeBoxes = i + 1;
+                 while (removeBoxes > 0 && !st.empty()) {
+                     totalHeight -= st.peek();
+                     st.pop();
+                     removeBoxes--;
+                 }
+                 i++;
+             }
+         }
+         return totalHeight;
+     }

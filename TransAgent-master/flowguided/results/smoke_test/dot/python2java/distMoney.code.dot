@@ -1,0 +1,19 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def distMoney( money: int, children: int) -\> int:"];
+  BLOCK_1 [shape=diamond, label="if money \< children:"];
+  BLOCK_2 [shape=box, label="return -1"];
+  BLOCK_3 [shape=box, label="money -= children\ncnt = min(money // 7, children)\nmoney -= cnt * 7\nchildren -= cnt"];
+  BLOCK_4 [shape=diamond, label="if (children == 0 and money \> 0) or (children == 1 and money == 3):"];
+  BLOCK_5 [shape=box, label="cnt -= 1"];
+  BLOCK_6 [shape=box, label="return cnt"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2 [label="yes"];
+  BLOCK_1 -> BLOCK_3 [label="no"];
+  BLOCK_2 -> END;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_6 [label="no"];
+  BLOCK_5 -> BLOCK_6;
+  BLOCK_6 -> END;
+}

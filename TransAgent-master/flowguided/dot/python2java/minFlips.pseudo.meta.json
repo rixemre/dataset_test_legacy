@@ -1,0 +1,40 @@
+{
+  "task_id": "minFlips",
+  "status": "v2_failed",
+  "attempts": [
+    {
+      "attempt": 0,
+      "reason": "nodes missing: BLOCK_10, BLOCK_11; shapes changed on: BLOCK_4, BLOCK_6, BLOCK_8, BLOCK_9; edges differ; missing BLOCK_10->BLOCK_8, BLOCK_11->END, BLOCK_2->BLOCK_6 [no], BLOCK_4->BLOCK_3 [no], BLOCK_4->BLOCK_5 [yes], BLOCK_5->BLOCK_3; added BLOCK_2->BLOCK_5 [no], BLOCK_4->BLOCK_2, BLOCK_5->BLOCK_6, BLOCK_6->BLOCK_7 [yes], BLOCK_6->BLOCK_9 [no], BLOCK_7->BLOCK_6 [no]",
+      "seconds": 315.7,
+      "prompt_tokens": 2271,
+      "output_tokens": 646,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 1,
+      "reason": "nodes missing: BLOCK_10, BLOCK_11; shapes changed on: BLOCK_4, BLOCK_6, BLOCK_8, BLOCK_9; edges differ; missing BLOCK_10->BLOCK_8, BLOCK_11->END, BLOCK_2->BLOCK_6 [no], BLOCK_4->BLOCK_3 [no], BLOCK_4->BLOCK_5 [yes], BLOCK_5->BLOCK_3; added BLOCK_2->BLOCK_5 [no], BLOCK_4->BLOCK_2, BLOCK_5->BLOCK_6, BLOCK_6->BLOCK_7 [yes], BLOCK_6->BLOCK_9 [no], BLOCK_7->BLOCK_6",
+      "seconds": 347.4,
+      "prompt_tokens": 2510,
+      "output_tokens": 629,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 2,
+      "reason": "edges differ; missing BLOCK_2->BLOCK_3 [yes], BLOCK_2->BLOCK_6 [no], BLOCK_3->BLOCK_2 [no], BLOCK_3->BLOCK_4 [yes], BLOCK_4->BLOCK_3 [no], BLOCK_4->BLOCK_5 [yes]; added BLOCK_10->BLOCK_2, BLOCK_2->BLOCK_3, BLOCK_2->BLOCK_6, BLOCK_3->BLOCK_4, BLOCK_4->BLOCK_5, BLOCK_7->BLOCK_8",
+      "seconds": 318.9,
+      "prompt_tokens": 2507,
+      "output_tokens": 636,
+      "done_reason": "stop"
+    },
+    {
+      "attempt": 3,
+      "reason": "nodes missing: BLOCK_10, BLOCK_11; shapes changed on: BLOCK_4, BLOCK_6, BLOCK_8, BLOCK_9; edges differ; missing BLOCK_10->BLOCK_8, BLOCK_11->END, BLOCK_2->BLOCK_3 [yes], BLOCK_2->BLOCK_6 [no], BLOCK_3->BLOCK_2 [no], BLOCK_3->BLOCK_4 [yes]; added BLOCK_2->BLOCK_3, BLOCK_2->BLOCK_5, BLOCK_3->BLOCK_4, BLOCK_4->BLOCK_2, BLOCK_5->BLOCK_6, BLOCK_5->BLOCK_9",
+      "seconds": 346.3,
+      "prompt_tokens": 2470,
+      "output_tokens": 559,
+      "done_reason": "stop"
+    }
+  ],
+  "calls": 4,
+  "seconds": 1328.3
+}

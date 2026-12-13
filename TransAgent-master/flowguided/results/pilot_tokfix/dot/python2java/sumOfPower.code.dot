@@ -1,0 +1,31 @@
+digraph FlowChart {
+  BLOCK_0 [shape=ellipse, label="def sumOfPower( nums: List[int], k: int) -\> int:"];
+  BLOCK_1 [shape=box, label="MOD = 1_000_000_007\nn = len(nums)"];
+  BLOCK_2 [shape=box, label="f = [[0] * (n + 1) for _ in range(k + 1)]"];
+  BLOCK_3 [shape=box, label="f[0][0] = 1"];
+  BLOCK_4 [shape=diamond, label="for i, x in enumerate(nums):"];
+  BLOCK_5 [shape=diamond, label="for j in range(k, x - 1, -1):"];
+  BLOCK_6 [shape=diamond, label="for c in range(i + 1, 0, -1):"];
+  BLOCK_7 [shape=box, label="f[j][c] = (f[j][c] + f[j - x][c - 1]) % MOD"];
+  BLOCK_8 [shape=box, label="ans = 0\npow2 = 1"];
+  BLOCK_9 [shape=diamond, label="for i in range(n, 0, -1):"];
+  BLOCK_10 [shape=box, label="ans = (ans + f[k][i] * pow2) % MOD\npow2 = pow2 * 2 % MOD"];
+  BLOCK_11 [shape=box, label="return ans"];
+  END [shape=Msquare, label="End"];
+  BLOCK_0 -> BLOCK_1;
+  BLOCK_1 -> BLOCK_2;
+  BLOCK_2 -> BLOCK_3;
+  BLOCK_3 -> BLOCK_4;
+  BLOCK_4 -> BLOCK_5 [label="yes"];
+  BLOCK_4 -> BLOCK_8 [label="no"];
+  BLOCK_5 -> BLOCK_6 [label="yes"];
+  BLOCK_5 -> BLOCK_4 [label="no"];
+  BLOCK_6 -> BLOCK_7 [label="yes"];
+  BLOCK_6 -> BLOCK_5 [label="no"];
+  BLOCK_7 -> BLOCK_6;
+  BLOCK_8 -> BLOCK_9;
+  BLOCK_9 -> BLOCK_10 [label="yes"];
+  BLOCK_9 -> BLOCK_11 [label="no"];
+  BLOCK_10 -> BLOCK_9;
+  BLOCK_11 -> END;
+}
